@@ -40,6 +40,14 @@ namespace PupsGame
             walkTime = 0f;
         }
 
+        internal void FaceRight()
+        {
+            facing = east;
+            previousPosition = transform.position;
+            walkTime = 0f;
+            ShowFrame(0);
+        }
+
         private void LateUpdate()
         {
             Vector2 position = transform.position;

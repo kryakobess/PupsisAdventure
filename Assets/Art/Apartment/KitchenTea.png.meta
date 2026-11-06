@@ -1,0 +1,100 @@
+fileFormatVersion: 2
+guid: 964391603d0a4f70994744bc59d99a08
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 365
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xusha_Holding
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 687
+        width: 276
+        height: 572
+      alignment: 9
+      pivot: {x: 0.67, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 1e1b981d668a40658365f8af25dd4aaf
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Xusha_Sipping
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 687
+        width: 276
+        height: 572
+      alignment: 9
+      pivot: {x: 0.67, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: f30cb3fdff33490082f628507dfc3ed7
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Kurita_Holding
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 55
+        width: 276
+        height: 554
+      alignment: 9
+      pivot: {x: 0.67, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 8d616732474845019b542dea833834ee
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Kurita_Sipping
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 55
+        width: 276
+        height: 554
+      alignment: 9
+      pivot: {x: 0.67, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 662d56e8a8db4c3ca3e60a033039f409
+      internalID: 21300006
+    nameFileIdTable:
+      Xusha_Holding: 21300000
+      Xusha_Sipping: 21300002
+      Kurita_Holding: 21300004
+      Kurita_Sipping: 21300006

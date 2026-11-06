@@ -33,6 +33,7 @@ namespace PupsGame
 
         public virtual string Prompt => prompt;
         public Collider2D Area { get; private set; }
+        internal event Action<PlayerInteraction> DialogueFinished;
 
         protected virtual void OnEnable()
         {
@@ -45,13 +46,20 @@ namespace PupsGame
             Active.Remove(this);
         }
 
+        internal void SetDialogueLines(DialogueLine[] lines)
+        {
+            dialogueLines = lines;
+            dialogue = null;
+        }
+
         public virtual void Interact(PlayerInteraction player)
         {
-            if (player.TryShowDialogue(dialogueLines))
+            Action onFinished = DialogueFinished != null ? () => DialogueFinished?.Invoke(player) : null;
+            if (player.TryShowDialogue(dialogueLines, onFinished, completeOnSkip: false))
                 return;
 
             if (!string.IsNullOrWhiteSpace(dialogue))
-                player.ShowDialogue(dialogue);
+                player.TryShowDialogue(new[] { new DialogueLine(null, dialogue) }, onFinished, completeOnSkip: false);
             else
                 action?.Invoke();
         }

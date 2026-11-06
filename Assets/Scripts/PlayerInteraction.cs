@@ -23,6 +23,7 @@ namespace PupsGame
         private bool showFullLine;
         private bool dialogueOwnsActivity;
         private Action dialogueClosed;
+        private bool completeDialogueOnSkip;
         private string activityPrompt;
         private Action finishActivity;
 
@@ -40,7 +41,7 @@ namespace PupsGame
                 if (keyboard == null)
                     return;
                 if (dialogueLines != null && keyboard.escapeKey.wasPressedThisFrame)
-                    CloseDialogue();
+                    CloseDialogue(skipped: true);
                 else if (dialogueLines != null && keyboard.eKey.wasPressedThisFrame &&
                          VisibleCharacterCount() < dialogueLines[dialogueIndex].Text.Length)
                     showFullLine = true;
@@ -114,7 +115,7 @@ namespace PupsGame
             TryShowDialogue(new[] { new DialogueLine(null, text) });
         }
 
-        public bool TryShowDialogue(DialogueLine[] lines, Action onClosed = null)
+        public bool TryShowDialogue(DialogueLine[] lines, Action onClosed = null, bool completeOnSkip = true)
         {
             int first = FindNextLine(lines, 0);
             if (first < 0 || dialogueLines != null || (busy && onClosed == null))
@@ -124,14 +125,15 @@ namespace PupsGame
             if (dialogueOwnsActivity)
                 BeginActivity();
             dialogueClosed = onClosed;
+            completeDialogueOnSkip = completeOnSkip;
             dialogueLines = lines;
             ShowLine(first);
             return true;
         }
 
-        private void CloseDialogue()
+        private void CloseDialogue(bool skipped)
         {
-            Action closed = dialogueClosed;
+            Action closed = !skipped || completeDialogueOnSkip ? dialogueClosed : null;
             if (dialogueOwnsActivity)
                 EndActivity();
             else
@@ -151,7 +153,7 @@ namespace PupsGame
             showFullLine = false;
             int next = FindNextLine(dialogueLines, index + 1);
             if (next < 0)
-                SetActivityExit("закрыть", CloseDialogue);
+                SetActivityExit("закрыть", () => CloseDialogue(skipped: false));
             else
                 SetActivityExit("дальше", () => ShowLine(next));
         }

@@ -8,6 +8,7 @@ namespace PupsGame
         [SerializeField] private PlayerInteraction player;
         [SerializeField] private BedInteraction bed;
         [SerializeField] private GameObject kuritaPrefab;
+        [SerializeField] private KitchenTea kitchenTea;
         [SerializeField] private Vector2 kuritaStart;
         [SerializeField] private Vector2 wakePosition;
         [SerializeField] private DialogueLine[] openingDialogue;
@@ -46,6 +47,10 @@ namespace PupsGame
                     yield return null;
                 }
             }
+            if (kurita.TryGetComponent(out NpcDirectionalAnimation animation))
+                animation.FaceRight();
+            if (kitchenTea != null)
+                kitchenTea.EnableFor(kurita.GetComponent<ApartmentInteractable>());
         }
     }
 }
