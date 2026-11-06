@@ -1,0 +1,356 @@
+fileFormatVersion: 2
+guid: b2d00dd1108a4e7495cb136ced67e771
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 157
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: South_Idle
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 969
+        width: 124
+        height: 269
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 4f6169f3760b43d49cab1a4cf06cb675
+      internalID: 21300000
+    - serializedVersion: 2
+      name: South_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 964
+        width: 124
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 6fbe878118ce46478c29bc86c734cf8a
+      internalID: 21300002
+    - serializedVersion: 2
+      name: South_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 964
+        width: 124
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 5a3d5bf3d8584442b5243ef74b34080e
+      internalID: 21300004
+    - serializedVersion: 2
+      name: South_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 964
+        width: 124
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: bebfc10b8aa942c1a0fdcc3b5915773f
+      internalID: 21300006
+    - serializedVersion: 2
+      name: South_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 965
+        width: 123
+        height: 273
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007326}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 6daef0ec302b4796a25083c5ed539e6d
+      internalID: 21300008
+    - serializedVersion: 2
+      name: West_Idle
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 679
+        width: 120
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 66969100007447b7a1823dbac398e6a7
+      internalID: 21300010
+    - serializedVersion: 2
+      name: West_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 678
+        width: 129
+        height: 261
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 09dc07b7cc8548ceb197bcc8f74b35ae
+      internalID: 21300012
+    - serializedVersion: 2
+      name: West_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 677
+        width: 120
+        height: 263
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 2b96ba62c0a44370a9b240cef92937b1
+      internalID: 21300014
+    - serializedVersion: 2
+      name: West_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 677
+        width: 125
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: c7df9c3a00964b60816b67472699ecf8
+      internalID: 21300016
+    - serializedVersion: 2
+      name: West_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 680
+        width: 119
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 1738b8a155184fd78dfc7f4ffbe1107f
+      internalID: 21300018
+    - serializedVersion: 2
+      name: East_Idle
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 390
+        width: 120
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: e8ce22eabda0436583a68c1a5450673b
+      internalID: 21300020
+    - serializedVersion: 2
+      name: East_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 391
+        width: 130
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 270085720b5b4b97ba82d4f561075731
+      internalID: 21300022
+    - serializedVersion: 2
+      name: East_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 387
+        width: 121
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 63a5dee8ee0b4ace865b4edf2b054a64
+      internalID: 21300024
+    - serializedVersion: 2
+      name: East_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 388
+        width: 127
+        height: 263
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 86a70266b8654cd8a2fa60ef884aa75b
+      internalID: 21300026
+    - serializedVersion: 2
+      name: East_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 388
+        width: 119
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: c4acc693303042f6bec1a6e5d929b24a
+      internalID: 21300028
+    - serializedVersion: 2
+      name: North_Idle
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 82
+        width: 125
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: cfc8b20272b24ec38f4a9c5eacf028c2
+      internalID: 21300030
+    - serializedVersion: 2
+      name: North_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 79
+        width: 124
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: dbb900b4b9d64ee3887ce7b8e56c7b5b
+      internalID: 21300032
+    - serializedVersion: 2
+      name: North_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 78
+        width: 124
+        height: 275
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 1c47510529c4458cad714c66a51258a0
+      internalID: 21300034
+    - serializedVersion: 2
+      name: North_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 77
+        width: 123
+        height: 276
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 38c6f90b244440a6a58eb5da9bd6de7f
+      internalID: 21300036
+    - serializedVersion: 2
+      name: North_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 79
+        width: 123
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: fa09d733f8c04a2cb4ec610622dfc5d9
+      internalID: 21300038
+    nameFileIdTable:
+      South_Idle: 21300000
+      South_Walk_1: 21300002
+      South_Walk_2: 21300004
+      South_Walk_3: 21300006
+      South_Walk_4: 21300008
+      West_Idle: 21300010
+      West_Walk_1: 21300012
+      West_Walk_2: 21300014
+      West_Walk_3: 21300016
+      West_Walk_4: 21300018
+      East_Idle: 21300020
+      East_Walk_1: 21300022
+      East_Walk_2: 21300024
+      East_Walk_3: 21300026
+      East_Walk_4: 21300028
+      North_Idle: 21300030
+      North_Walk_1: 21300032
+      North_Walk_2: 21300034
+      North_Walk_3: 21300036
+      North_Walk_4: 21300038

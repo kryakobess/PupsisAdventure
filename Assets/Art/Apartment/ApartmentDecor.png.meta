@@ -1,0 +1,116 @@
+fileFormatVersion: 2
+guid: f330783535d7495493fd71f83d4d0f75
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 256
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dining_Table_Treats
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 601
+        width: 477
+        height: 267
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 56f7febeddec48879a9e860b60838cc3
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Round_Figure_Table
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 600
+        width: 319
+        height: 347
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 098614830458427cb875b26040880465
+      internalID: 21300002
+    - serializedVersion: 2
+      name: PS5_Horizontal
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 672
+        width: 330
+        height: 161
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 85556a2ed269457cacc6d6edf97baaac
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Laundry_Rack_No_Plant
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 172
+        width: 424
+        height: 213
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: b0964a58cb6f46e0ab9d130bb3646acd
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Piano_Desk_Monster_High
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 63
+        width: 291
+        height: 439
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 534ce5087a534122bb10fbdfeb45c1e1
+      internalID: 21300008
+    nameFileIdTable:
+      Dining_Table_Treats: 21300000
+      Round_Figure_Table: 21300002
+      PS5_Horizontal: 21300004
+      Laundry_Rack_No_Plant: 21300006
+      Piano_Desk_Monster_High: 21300008

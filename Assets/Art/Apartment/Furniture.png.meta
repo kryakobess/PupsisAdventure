@@ -1,0 +1,420 @@
+fileFormatVersion: 2
+guid: 0bb722065de346a0a5ad0d9488dfc97e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 96
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Kitchen_Sofa
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 978
+        width: 201
+        height: 233
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: b06293515f8b4b788a652f5d40b6e295
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Kitchen_Table
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 998
+        width: 181
+        height: 181
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: b4f4f6bec6414b6185963d3cadd6c81d
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Kitchen_Fridge_East
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 990
+        width: 131
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 516e04fc0cc14cd6a87fa895543fc42d
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Kitchen_Oven_South
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 1011
+        width: 130
+        height: 168
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 732c8ec82d3d42b492e70359e264ac70
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Kitchen_Counter_Board
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 991
+        width: 110
+        height: 208
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 7059f360645f40b8a31f9881bcdc9015
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Kitchen_Counter_DishRack
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 747
+        width: 104
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 12db64fef7444f2092596c8746f66bc5
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Kitchen_Counter_Sink
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 745
+        width: 107
+        height: 215
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 087747575a144b9a81bc60756b098076
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Kitchen_Counter_Kettle
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 778
+        width: 217
+        height: 136
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: c3bfe3783e8d4b91ac04d95e0198f330
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Bathroom_Washer
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 767
+        width: 139
+        height: 172
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 50ba23943f0f4bb2a1753f71affb5da0
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Bathroom_Tub_Shower
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 763
+        width: 238
+        height: 184
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: d02d0730e9404b1c975cb6f738e80cf1
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Bathroom_Basin
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 540
+        width: 129
+        height: 154
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: acee6e696e5e41149a6aa350805a1e7e
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Bathroom_Toilet
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 539
+        width: 97
+        height: 145
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 62a982e87d67443c8cfeaf3d35c4b921
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Living_Sofa
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 543
+        width: 285
+        height: 141
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 82eccbbbea1c496a9779a9b35711977a
+      internalID: 21300024
+    - serializedVersion: 2
+      name: Living_TV
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 536
+        width: 184
+        height: 149
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: e47ae3606fb640219683bbd33d9b9216
+      internalID: 21300026
+    - serializedVersion: 2
+      name: Living_Cabinet_East
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 503
+        width: 102
+        height: 237
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: cac889080a5e46318d519a5bc6b5290f
+      internalID: 21300028
+    - serializedVersion: 2
+      name: Living_Piano_Desk_West
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 261
+        width: 148
+        height: 241
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: d0922a2f82df41c9ac0665e1ac1584b3
+      internalID: 21300030
+    - serializedVersion: 2
+      name: Living_Doll_Shelf_West
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 251
+        width: 120
+        height: 238
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 141048f8546740bfa8658cff4d27f169
+      internalID: 21300032
+    - serializedVersion: 2
+      name: Living_Bed
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 259
+        width: 209
+        height: 231
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: dd7897fb776d4ffb936806cef752e14e
+      internalID: 21300034
+    - serializedVersion: 2
+      name: Storage_North_Wardrobe
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 308
+        width: 238
+        height: 124
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 3a8ddb6063d2472988baf420f043fe00
+      internalID: 21300036
+    - serializedVersion: 2
+      name: Storage_West_Wardrobe
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 262
+        width: 110
+        height: 217
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: ed0e6ae2d6264d2fa0acb0a47c7e44cd
+      internalID: 21300038
+    - serializedVersion: 2
+      name: Storage_Electronic_Drums
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 26
+        width: 196
+        height: 196
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: c9753f1208264533bd5089c29edb91a0
+      internalID: 21300040
+    - serializedVersion: 2
+      name: Hall_Router_Console_North
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 61
+        width: 216
+        height: 131
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 4015076145e24cc19d31f13631b8afd0
+      internalID: 21300042
+    - serializedVersion: 2
+      name: Hall_Shoe_Mat
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 73
+        width: 234
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 475f866b610f449caec29e97822e5ced
+      internalID: 21300044
+    - serializedVersion: 2
+      name: Balcony_Laundry_Rack
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 58
+        width: 243
+        height: 135
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 8215342162fe4c6a9d9a72e302e1aa32
+      internalID: 21300046
+    nameFileIdTable:
+      Kitchen_Sofa: 21300000
+      Kitchen_Table: 21300002
+      Kitchen_Fridge_East: 21300004
+      Kitchen_Oven_South: 21300006
+      Kitchen_Counter_Board: 21300008
+      Kitchen_Counter_DishRack: 21300010
+      Kitchen_Counter_Sink: 21300012
+      Kitchen_Counter_Kettle: 21300014
+      Bathroom_Washer: 21300016
+      Bathroom_Tub_Shower: 21300018
+      Bathroom_Basin: 21300020
+      Bathroom_Toilet: 21300022
+      Living_Sofa: 21300024
+      Living_TV: 21300026
+      Living_Cabinet_East: 21300028
+      Living_Piano_Desk_West: 21300030
+      Living_Doll_Shelf_West: 21300032
+      Living_Bed: 21300034
+      Storage_North_Wardrobe: 21300036
+      Storage_West_Wardrobe: 21300038
+      Storage_Electronic_Drums: 21300040
+      Hall_Router_Console_North: 21300042
+      Hall_Shoe_Mat: 21300044
+      Balcony_Laundry_Rack: 21300046

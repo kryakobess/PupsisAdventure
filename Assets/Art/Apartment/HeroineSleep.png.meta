@@ -1,0 +1,68 @@
+fileFormatVersion: 2
+guid: 14dd68993fc045df878faca8d2c080b4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 480
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reclining
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 105
+        width: 467
+        height: 728
+      alignment: 9
+      pivot: {x: 0.5, y: 0.002747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 8f5735f3e9e34f00a91c24e4f9ca1f4d
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Asleep
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 51
+        width: 324
+        height: 782
+      alignment: 9
+      pivot: {x: 0.5, y: 0.002558}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: cca710434bd24078a6fb967b1b61268f
+      internalID: 21300002
+    nameFileIdTable:
+      Reclining: 21300000
+      Asleep: 21300002

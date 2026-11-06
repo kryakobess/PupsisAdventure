@@ -1,0 +1,132 @@
+fileFormatVersion: 2
+guid: 8f15ac6d27164bd9a28e4dd2ad38a020
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 256
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Worktop_L
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 77
+        width: 780
+        height: 699
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: a07d2efc593c48d5adb9ba97be0b96cb
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Cutting_Board
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 673
+        width: 123
+        height: 176
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 37da2f8f04794213a123c98ed64d3ed6
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Dish_Rack
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 672
+        width: 158
+        height: 172
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 2460044bc6d74271a5bc6f777955e0aa
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Kitchen_Sink
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 466
+        width: 184
+        height: 182
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 345e1ebba10748918639815c460f2344
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Electric_Kettle
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 475
+        width: 156
+        height: 159
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: a599de3ec2434587b7dc56c739bbb335
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Dining_Table_Long
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 31
+        width: 244
+        height: 416
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 41667725074544dfb6843ca0e32a28d6
+      internalID: 21300010
+    nameFileIdTable:
+      Worktop_L: 21300000
+      Cutting_Board: 21300002
+      Dish_Rack: 21300004
+      Kitchen_Sink: 21300006
+      Electric_Kettle: 21300008
+      Dining_Table_Long: 21300010

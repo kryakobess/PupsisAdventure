@@ -1,0 +1,100 @@
+fileFormatVersion: 2
+guid: afd472fca31f4ad5b57bcbe73b22ac45
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 398
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Idle_South
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 788
+        width: 245
+        height: 619
+      alignment: 9
+      pivot: {x: 0.5, y: 0.003231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: f42fc6aefdd74545bacef4ed0f8a72b4
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Idle_West
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 788
+        width: 233
+        height: 619
+      alignment: 9
+      pivot: {x: 0.5, y: 0.003231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 377c3c0bfeb245a984a4beb48bc21956
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Idle_East
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 64
+        width: 230
+        height: 620
+      alignment: 9
+      pivot: {x: 0.5, y: 0.003226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 7c6318e7f38842138b7ec212882ed6e0
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Idle_North
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 64
+        width: 238
+        height: 617
+      alignment: 9
+      pivot: {x: 0.5, y: 0.003241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: d0eb9af07516468aa4a9d9c6cc589987
+      internalID: 21300006
+    nameFileIdTable:
+      Idle_South: 21300000
+      Idle_West: 21300002
+      Idle_East: 21300004
+      Idle_North: 21300006

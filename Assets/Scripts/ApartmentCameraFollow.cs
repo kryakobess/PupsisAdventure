@@ -1,0 +1,79 @@
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+namespace PupsGame
+{
+    [RequireComponent(typeof(PixelPerfectCamera))]
+    public sealed class ApartmentCameraFollow : MonoBehaviour
+    {
+        [SerializeField] private Transform target;
+        [SerializeField] private SpriteRenderer apartment;
+        [SerializeField] private BoxCollider2D apartmentNorthWall;
+        [SerializeField] private BoxCollider2D balconyNorthWall;
+        [SerializeField] private SpriteRenderer balconyStreet;
+        [SerializeField] private float verticalOffset = 0.65f;
+
+        private PixelPerfectCamera pixelCamera;
+        private int normalPixelsPerUnit;
+
+        private void Awake()
+        {
+            pixelCamera = GetComponent<PixelPerfectCamera>();
+            normalPixelsPerUnit = pixelCamera.assetsPPU;
+            Follow();
+        }
+
+        public void SetFocusZoom(float progress)
+        {
+            pixelCamera.assetsPPU = Mathf.RoundToInt(Mathf.Lerp(normalPixelsPerUnit, normalPixelsPerUnit * 1.8f, progress));
+        }
+
+        private void LateUpdate()
+        {
+            Follow();
+        }
+
+        private void Follow()
+        {
+            if (target == null || apartment == null)
+                return;
+
+            Bounds bounds = apartment.bounds;
+            // The Windowbox crop uses the reference resolution as the visible frame.
+            float halfWidth = pixelCamera.refResolutionX / (2f * pixelCamera.assetsPPU);
+            float halfHeight = pixelCamera.refResolutionY / (2f * pixelCamera.assetsPPU);
+            float indoorNorthEdge = apartmentNorthWall != null ? apartmentNorthWall.bounds.max.y : bounds.max.y;
+            float northEdge = GetNorthEdge(indoorNorthEdge);
+            if (balconyStreet != null)
+                balconyStreet.enabled = northEdge > indoorNorthEdge;
+
+            transform.position = new Vector3(
+                ClampAxis(target.position.x, bounds.min.x, bounds.max.x, halfWidth),
+                ClampAxis(target.position.y + verticalOffset, bounds.min.y, northEdge, halfHeight),
+                transform.position.z);
+        }
+
+        private float GetNorthEdge(float indoorNorthEdge)
+        {
+            if (balconyNorthWall == null)
+                return indoorNorthEdge;
+
+            Bounds wall = balconyNorthWall.bounds;
+            if (target.position.x < wall.min.x || target.position.x > wall.max.x)
+                return indoorNorthEdge;
+
+            float scale = Mathf.Abs(balconyNorthWall.transform.lossyScale.y);
+            float entranceY = wall.max.y - 1.5f * scale;
+            float progress = Mathf.InverseLerp(entranceY, entranceY + 0.5f * scale, target.position.y);
+            return Mathf.SmoothStep(indoorNorthEdge, wall.max.y + 2f * scale, progress);
+        }
+
+        private static float ClampAxis(float position, float min, float max, float halfExtent)
+        {
+            if (max - min <= 2f * halfExtent)
+                return (min + max) * 0.5f;
+
+            return Mathf.Clamp(position, min + halfExtent, max - halfExtent);
+        }
+    }
+}

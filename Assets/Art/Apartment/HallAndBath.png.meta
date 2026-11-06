@@ -1,0 +1,68 @@
+fileFormatVersion: 2
+guid: 035827b36d8840acac71e76a57ccf7c7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 256
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hall_Coat_Rack
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 155
+        width: 481
+        height: 415
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 265fb25bf5c347c9b8092a00325e1451
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Bathroom_Gray_Mat
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 202
+        width: 579
+        height: 311
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 04e899351d214381b87cc5c0e13bafe3
+      internalID: 21300002
+    nameFileIdTable:
+      Hall_Coat_Rack: 21300000
+      Bathroom_Gray_Mat: 21300002
