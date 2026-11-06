@@ -9,10 +9,13 @@ namespace PupsGame
         [SerializeField] private Sprite[] west;
         [SerializeField] private Sprite[] east;
         [SerializeField] private Sprite[] north;
+        [SerializeField] private int foregroundOrder = 1002;
 
         private const int WalkFrameCount = 4;
         private const float FramesPerSecond = 8f;
         private SpriteRenderer appearance;
+        private Transform player;
+        private int normalOrder;
         private Sprite[] facing;
         private Vector2 previousPosition;
         private float walkTime;
@@ -20,7 +23,15 @@ namespace PupsGame
         private void Awake()
         {
             appearance = GetComponent<SpriteRenderer>();
+            normalOrder = appearance.sortingOrder;
             facing = south;
+        }
+
+        private void Start()
+        {
+            var movement = FindAnyObjectByType<ApartmentMovement>();
+            if (movement != null)
+                player = movement.transform;
         }
 
         private void OnEnable()
@@ -32,6 +43,9 @@ namespace PupsGame
         private void LateUpdate()
         {
             Vector2 position = transform.position;
+            if (player != null)
+                appearance.sortingOrder = player.position.y > position.y ? foregroundOrder : normalOrder;
+
             Vector2 displacement = position - previousPosition;
             previousPosition = position;
 

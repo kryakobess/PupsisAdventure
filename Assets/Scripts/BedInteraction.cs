@@ -38,20 +38,41 @@ namespace PupsGame
 
         public override void Interact(PlayerInteraction player)
         {
+            if (PrepareSleep(player, player.transform.position))
+                sleepTransition = StartCoroutine(FallAsleep());
+        }
+
+        internal bool StartAsleep(PlayerInteraction player, Vector3 wakePosition)
+        {
+            if (!PrepareSleep(player, wakePosition))
+                return false;
+
+            ApplyPose(1f, 1f);
+            return true;
+        }
+
+        internal void AllowWake()
+        {
+            if (sleeper != null)
+                sleeper.SetActivityExit("встать", Wake);
+        }
+
+        private bool PrepareSleep(PlayerInteraction player, Vector3 wakePosition)
+        {
             if (sleeper != null || cameraFollow == null || sleepingPose == null)
-                return;
+                return false;
 
             sleeper = player;
             body = player.GetComponent<Rigidbody2D>();
             heroine = player.GetComponent<SpriteRenderer>();
-            entryPosition = player.transform.position;
+            entryPosition = wakePosition;
             standingPose = heroine.sprite;
             standingOrder = heroine.sortingOrder;
             player.BeginActivity();
             body.simulated = false;
             CreateDimmer();
             heroine.sortingOrder = DimOrder + 1;
-            sleepTransition = StartCoroutine(FallAsleep());
+            return true;
         }
 
         private void Wake()
@@ -75,14 +96,14 @@ namespace PupsGame
                 ApplyPose(pose, focus);
                 if (!canWake && pose >= BedArrival)
                 {
-                    sleeper.SetActivityExit("встать", Wake);
+                    AllowWake();
                     canWake = true;
                 }
                 yield return null;
             }
 
             ApplyPose(1f, 1f);
-            sleeper.SetActivityExit("встать", Wake);
+            AllowWake();
             sleepTransition = null;
         }
 

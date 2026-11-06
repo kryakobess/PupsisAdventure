@@ -1,15 +1,33 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
 namespace PupsGame
 {
+    [Serializable]
+    public struct DialogueLine
+    {
+        [SerializeField] private string speaker;
+        [SerializeField, TextArea(2, 5)] private string text;
+
+        public string Speaker => speaker;
+        public string Text => text;
+
+        public DialogueLine(string speaker, string text)
+        {
+            this.speaker = speaker;
+            this.text = text;
+        }
+    }
+
     [RequireComponent(typeof(Collider2D))]
     public class ApartmentInteractable : MonoBehaviour
     {
         internal static readonly HashSet<ApartmentInteractable> Active = new();
 
         [SerializeField] private string prompt;
+        [SerializeField] private DialogueLine[] dialogueLines;
         [SerializeField, TextArea] private string dialogue;
         [SerializeField] private UnityEvent action;
 
@@ -29,6 +47,9 @@ namespace PupsGame
 
         public virtual void Interact(PlayerInteraction player)
         {
+            if (player.TryShowDialogue(dialogueLines))
+                return;
+
             if (!string.IsNullOrWhiteSpace(dialogue))
                 player.ShowDialogue(dialogue);
             else

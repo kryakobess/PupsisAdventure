@@ -10,13 +10,19 @@ namespace PupsGame
     {
         [SerializeField] private Font pixelFont;
         [SerializeField, Min(0)] private float reach = 0.75f;
+        [SerializeField, Min(1f)] private float dialogueCharactersPerSecond = 30f;
 
         private readonly List<RaycastHit2D> hits = new();
         private ApartmentMovement movement;
         private Collider2D bodyCollider;
         private ApartmentInteractable nearby;
         private bool busy;
-        private string dialogue;
+        private DialogueLine[] dialogueLines;
+        private int dialogueIndex;
+        private float lineStartedAt;
+        private bool showFullLine;
+        private bool dialogueOwnsActivity;
+        private Action dialogueClosed;
         private string activityPrompt;
         private Action finishActivity;
 
@@ -31,7 +37,14 @@ namespace PupsGame
             var keyboard = Keyboard.current;
             if (busy)
             {
-                if (keyboard != null && (keyboard.eKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame))
+                if (keyboard == null)
+                    return;
+                if (dialogueLines != null && keyboard.escapeKey.wasPressedThisFrame)
+                    CloseDialogue();
+                else if (dialogueLines != null && keyboard.eKey.wasPressedThisFrame &&
+                         VisibleCharacterCount() < dialogueLines[dialogueIndex].Text.Length)
+                    showFullLine = true;
+                else if (keyboard.eKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame)
                     finishActivity?.Invoke();
                 return;
             }
@@ -48,7 +61,7 @@ namespace PupsGame
             Vector2 origin = bodyCollider.bounds.center;
             foreach (ApartmentInteractable candidate in ApartmentInteractable.Active)
             {
-                if (!candidate.Area.enabled || string.IsNullOrWhiteSpace(candidate.Prompt))
+                if (candidate.Area == null || !candidate.Area.enabled || string.IsNullOrWhiteSpace(candidate.Prompt))
                     continue;
 
                 Vector2 point = candidate.Area.ClosestPoint(origin);
@@ -88,7 +101,9 @@ namespace PupsGame
 
         public void EndActivity()
         {
-            dialogue = null;
+            dialogueLines = null;
+            dialogueIndex = 0;
+            dialogueClosed = null;
             SetActivityExit(null, null);
             movement.SetControlsLocked(false);
             busy = false;
@@ -96,9 +111,69 @@ namespace PupsGame
 
         public void ShowDialogue(string text)
         {
-            BeginActivity();
-            dialogue = text;
-            SetActivityExit("закрыть", EndActivity);
+            TryShowDialogue(new[] { new DialogueLine(null, text) });
+        }
+
+        public bool TryShowDialogue(DialogueLine[] lines, Action onClosed = null)
+        {
+            int first = FindNextLine(lines, 0);
+            if (first < 0 || dialogueLines != null || (busy && onClosed == null))
+                return false;
+
+            dialogueOwnsActivity = !busy;
+            if (dialogueOwnsActivity)
+                BeginActivity();
+            dialogueClosed = onClosed;
+            dialogueLines = lines;
+            ShowLine(first);
+            return true;
+        }
+
+        private void CloseDialogue()
+        {
+            Action closed = dialogueClosed;
+            if (dialogueOwnsActivity)
+                EndActivity();
+            else
+            {
+                dialogueLines = null;
+                dialogueIndex = 0;
+                dialogueClosed = null;
+                SetActivityExit(null, null);
+            }
+            closed?.Invoke();
+        }
+
+        private void ShowLine(int index)
+        {
+            dialogueIndex = index;
+            lineStartedAt = Time.unscaledTime;
+            showFullLine = false;
+            int next = FindNextLine(dialogueLines, index + 1);
+            if (next < 0)
+                SetActivityExit("закрыть", CloseDialogue);
+            else
+                SetActivityExit("дальше", () => ShowLine(next));
+        }
+
+        private int VisibleCharacterCount()
+        {
+            int length = dialogueLines[dialogueIndex].Text.Length;
+            if (showFullLine)
+                return length;
+
+            return Mathf.Min(length, Mathf.FloorToInt((Time.unscaledTime - lineStartedAt) * dialogueCharactersPerSecond));
+        }
+
+        private static int FindNextLine(DialogueLine[] lines, int start)
+        {
+            if (lines == null)
+                return -1;
+
+            for (int i = start; i < lines.Length; i++)
+                if (!string.IsNullOrWhiteSpace(lines[i].Text))
+                    return i;
+            return -1;
         }
 
         private void OnGUI()
@@ -118,19 +193,31 @@ namespace PupsGame
                 normal = { textColor = new Color(1f, 0.94f, 0.84f) }
             };
             string text = "E " + prompt;
+            DialogueLine line = dialogueLines != null ? dialogueLines[dialogueIndex] : default;
             float width = Mathf.Min(Screen.width - 24f, Mathf.Max(96f * scale, style.CalcSize(new GUIContent(text)).x + 24f * scale));
-            if (dialogue != null)
+            if (dialogueLines != null)
                 width = Mathf.Min(Screen.width - 24f, 480f * scale);
-            float dialogueHeight = dialogue == null ? 0f : style.CalcHeight(new GUIContent(dialogue), width - 24f * scale) + 16f * scale;
-            var panel = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.9f - 24f * scale - dialogueHeight,
-                width, 24f * scale + dialogueHeight);
+            float textWidth = width - 24f * scale;
+            float speakerHeight = string.IsNullOrWhiteSpace(line.Speaker) ? 0f : 18f * scale;
+            float dialogueHeight = dialogueLines == null ? 0f : style.CalcHeight(new GUIContent(line.Text), textWidth) + 16f * scale;
+            float contentHeight = speakerHeight + dialogueHeight;
+            var panel = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.9f - 24f * scale - contentHeight,
+                width, 24f * scale + contentHeight);
             Color previous = GUI.color;
             GUI.color = new Color(0.13f, 0.085f, 0.09f, 0.93f);
             GUI.DrawTexture(panel, Texture2D.whiteTexture);
             GUI.color = previous;
-            if (dialogue != null)
-                GUI.Label(new Rect(panel.x + 12f * scale, panel.y, panel.width - 24f * scale, dialogueHeight), dialogue, style);
-            GUI.Label(new Rect(panel.x, panel.y + dialogueHeight, panel.width, 24f * scale), text, style);
+            if (speakerHeight > 0f)
+            {
+                var nameStyle = new GUIStyle(style) { normal = { textColor = new Color(1f, 0.73f, 0.78f) } };
+                GUI.Label(new Rect(panel.x + 12f * scale, panel.y + 4f * scale, textWidth, speakerHeight), line.Speaker, nameStyle);
+            }
+            if (dialogueLines != null)
+            {
+                string visibleText = line.Text.Substring(0, VisibleCharacterCount());
+                GUI.Label(new Rect(panel.x + 12f * scale, panel.y + speakerHeight, textWidth, dialogueHeight), visibleText, style);
+            }
+            GUI.Label(new Rect(panel.x, panel.y + contentHeight, panel.width, 24f * scale), text, style);
         }
     }
 }
