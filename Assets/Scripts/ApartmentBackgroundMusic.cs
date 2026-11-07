@@ -24,7 +24,7 @@ namespace PupsGame
 
         private void OnEnable()
         {
-            if (track != null)
+            if (source.clip != null)
                 source.Play();
         }
 
@@ -38,6 +38,18 @@ namespace PupsGame
         internal void SetPianoPlaying(bool playing)
         {
             pianoPlaying = playing;
+        }
+
+        internal void PlayTrack(AudioClip nextTrack)
+        {
+            if (nextTrack == null || source.clip == nextTrack)
+                return;
+
+            source.Stop();
+            source.clip = nextTrack;
+            source.volume = 0f;
+            if (isActiveAndEnabled)
+                source.Play();
         }
 
         private void OnDisable()

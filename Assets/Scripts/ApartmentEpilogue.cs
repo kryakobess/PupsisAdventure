@@ -7,6 +7,8 @@ namespace PupsGame
     {
         [SerializeField] private GameObject strangerPrefab;
         [SerializeField] private ApartmentCameraFollow cameraFollow;
+        [SerializeField] private ApartmentBackgroundMusic backgroundMusic;
+        [SerializeField] private AudioClip strangerMusic;
         [SerializeField] private Vector2 entrance;
         [SerializeField] private Vector2[] entranceRoute;
         [SerializeField] private Vector2 livingRoomStop;
@@ -26,6 +28,8 @@ namespace PupsGame
             Transform stranger = Instantiate(strangerPrefab, entrance, Quaternion.identity).transform;
             stranger.name = "Stranger";
             cameraFollow.SetTarget(stranger);
+            if (backgroundMusic != null)
+                backgroundMusic.PlayTrack(strangerMusic);
 
             foreach (Vector2 point in entranceRoute)
                 yield return WalkTo(stranger, point);

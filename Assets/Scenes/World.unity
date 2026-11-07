@@ -7338,6 +7338,8 @@ MonoBehaviour:
   - speaker: "Доктор"
     text: "Хотите зайти и посмотреть?"
   epilogue: {fileID: 850000032}
+  backgroundMusic: {fileID: 850000002}
+  arrivalMusic: {fileID: 8300000, guid: 8e405fa5aa324dca956a36e8e8befc57, type: 3}
 --- !u!1 &850000030
 GameObject:
   m_ObjectHideFlags: 0
@@ -7378,6 +7380,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   strangerPrefab: {fileID: 100, guid: 700acb9d3c4c45319fd3be2b95ece9b2, type: 3}
+  backgroundMusic: {fileID: 850000002}
+  strangerMusic: {fileID: 8300000, guid: 66c82b0f7953451eabfd8a14fedaf11c, type: 3}
   cameraFollow: {fileID: 519420034}
   entrance: {x: -4.7, y: -5.58}
   entranceRoute:

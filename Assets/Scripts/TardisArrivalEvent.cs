@@ -17,6 +17,8 @@ namespace PupsGame
         [SerializeField] private DialogueLine[] doctorDialogue;
         [SerializeField] private DialogueLine[] doctorFollowUpDialogue;
         [SerializeField] private ApartmentEpilogue epilogue;
+        [SerializeField] private ApartmentBackgroundMusic backgroundMusic;
+        [SerializeField] private AudioClip arrivalMusic;
 
         private const float RunSpeed = 4.2f;
         private const float FlickerBuildSeconds = 6f;
@@ -50,6 +52,8 @@ namespace PupsGame
             started = true;
             kitchenTea.EnableFor(null);
             kurita.enabled = false;
+            if (backgroundMusic != null)
+                backgroundMusic.PlayTrack(arrivalMusic);
             StartCoroutine(Arrive());
         }
 
