@@ -33,6 +33,8 @@ namespace PupsGame
         private float activityScreenOpacity;
         private string activityScreenText;
 
+        internal Font PixelFont => pixelFont;
+
         private void Awake()
         {
             movement = GetComponent<TopDownMovement>();

@@ -1883,10 +1883,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 860000310}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 755a1569746f46ff907eb03b79a9597b, type: 3}
+  m_Script: {fileID: 11500000, guid: fdfc3678c23c4d8b8bd834bb66c90700, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  prompt: "осмотреть ядро"
+  prompt: "осмотреть центр управления"
   dialogueLines:
   - speaker: "Ксюша"
     text: "Бирюзовый свет поднимается внутри колонны. В такт ему тихо гудит пульт."
@@ -1894,6 +1894,8 @@ MonoBehaviour:
   action:
     m_PersistentCalls:
       m_Calls: []
+  powerPanel: {fileID: 860000321}
+  requiresControlCenterPower: 1
 --- !u!212 &860000346
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1931,7 +1933,7 @@ GameObject:
   - component: {fileID: 860000316}
   - component: {fileID: 860000317}
   m_Layer: 0
-  m_Name: Port Computer
+  m_Name: Port Signal Decoder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1974,17 +1976,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 860000314}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 755a1569746f46ff907eb03b79a9597b, type: 3}
+  m_Script: {fileID: 11500000, guid: fdfc3678c23c4d8b8bd834bb66c90700, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  prompt: "осмотреть компьютер"
+  prompt: "открыть дешифратор"
   dialogueLines:
   - speaker: "Ксюша"
-    text: "По экрану бежит волна. Ни одна кнопка не подписана знакомыми буквами."
+    text: "Дешифратор включился. Теперь он может принимать сигналы."
   dialogue:
   action:
     m_PersistentCalls:
       m_Calls: []
+  powerPanel: {fileID: 860000321}
+  requiresControlCenterPower: 0
 --- !u!1 &860000318
 GameObject:
   m_ObjectHideFlags: 0
@@ -1997,7 +2001,7 @@ GameObject:
   - component: {fileID: 860000320}
   - component: {fileID: 860000321}
   m_Layer: 0
-  m_Name: Starboard Computer
+  m_Name: Starboard Power Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2040,13 +2044,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 860000318}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 755a1569746f46ff907eb03b79a9597b, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f8e119b49d545f1a592ffbde13859e7, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  prompt: "осмотреть компьютер"
-  dialogueLines:
-  - speaker: "Ксюша"
-    text: "На экране мерцают концентрические кольца и меняются координаты."
+  prompt: "переключить питание"
+  dialogueLines: []
   dialogue:
   action:
     m_PersistentCalls:
