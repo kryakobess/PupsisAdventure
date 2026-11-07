@@ -24,6 +24,10 @@ namespace PupsGame
         private bool dialogueOwnsActivity;
         private Action dialogueClosed;
         private bool completeDialogueOnSkip;
+        private string[] dialogueChoices;
+        private Action<int> choicePicked;
+        private int selectedChoice;
+        private bool lastDialogueLine;
         private string activityPrompt;
         private Action finishActivity;
         private float activityScreenOpacity;
@@ -42,11 +46,19 @@ namespace PupsGame
             {
                 if (keyboard == null)
                     return;
+                if (ShowingChoices)
+                {
+                    int direction = (keyboard.downArrowKey.wasPressedThisFrame ? 1 : 0) -
+                        (keyboard.upArrowKey.wasPressedThisFrame ? 1 : 0);
+                    selectedChoice = (selectedChoice + direction + dialogueChoices.Length) % dialogueChoices.Length;
+                }
                 if (dialogueLines != null && keyboard.escapeKey.wasPressedThisFrame)
                     CloseDialogue(skipped: true);
                 else if (dialogueLines != null && keyboard.eKey.wasPressedThisFrame &&
                          VisibleCharacterCount() < dialogueLines[dialogueIndex].Text.Length)
                     showFullLine = true;
+                else if (ShowingChoices && keyboard.eKey.wasPressedThisFrame)
+                    PickChoice(selectedChoice);
                 else if (keyboard.eKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame)
                     finishActivity?.Invoke();
                 return;
@@ -113,6 +125,8 @@ namespace PupsGame
             dialogueLines = null;
             dialogueIndex = 0;
             dialogueClosed = null;
+            dialogueChoices = null;
+            choicePicked = null;
             SetActivityScreen(0f);
             SetActivityExit(null, null);
             movement.SetControlsLocked(false);
@@ -140,6 +154,27 @@ namespace PupsGame
             return true;
         }
 
+        internal bool TryShowDialogueWithChoices(DialogueLine[] lines, string[] choices, int initialSelection, Action<int> onChosen)
+        {
+            if (choices == null || choices.Length == 0 || !TryShowDialogue(lines))
+                return false;
+
+            dialogueChoices = choices;
+            selectedChoice = Mathf.Clamp(initialSelection, 0, choices.Length - 1);
+            choicePicked = onChosen;
+            return true;
+        }
+
+        private bool ShowingChoices => dialogueChoices != null && lastDialogueLine &&
+            VisibleCharacterCount() == dialogueLines[dialogueIndex].Text.Length;
+
+        private void PickChoice(int index)
+        {
+            Action<int> chosen = choicePicked;
+            CloseDialogue(skipped: false);
+            chosen?.Invoke(index);
+        }
+
         private void CloseDialogue(bool skipped)
         {
             Action closed = !skipped || completeDialogueOnSkip ? dialogueClosed : null;
@@ -161,7 +196,8 @@ namespace PupsGame
             lineStartedAt = Time.unscaledTime;
             showFullLine = false;
             int next = FindNextLine(dialogueLines, index + 1);
-            if (next < 0)
+            lastDialogueLine = next < 0;
+            if (lastDialogueLine)
                 SetActivityExit("закрыть", () => CloseDialogue(skipped: false));
             else
                 SetActivityExit("дальше", () => ShowLine(next));
@@ -190,7 +226,8 @@ namespace PupsGame
         private void OnGUI()
         {
             string prompt = busy ? activityPrompt : nearby != null ? nearby.Prompt : null;
-            if (Event.current.type != EventType.Repaint ||
+            bool showingChoices = ShowingChoices;
+            if ((!showingChoices && Event.current.type != EventType.Repaint) ||
                 (activityScreenOpacity <= 0f && string.IsNullOrEmpty(prompt)))
                 return;
 
@@ -221,7 +258,7 @@ namespace PupsGame
             if (string.IsNullOrEmpty(prompt))
                 return;
 
-            string text = "E " + prompt;
+            string text = showingChoices ? "↑ ↓ выбрать    E подтвердить" : "E " + prompt;
             DialogueLine line = dialogueLines != null ? dialogueLines[dialogueIndex] : default;
             float width = Mathf.Min(Screen.width - 24f, Mathf.Max(96f * scale, style.CalcSize(new GUIContent(text)).x + 24f * scale));
             if (dialogueLines != null)
@@ -230,8 +267,10 @@ namespace PupsGame
             float speakerHeight = string.IsNullOrWhiteSpace(line.Speaker) ? 0f : 18f * scale;
             float dialogueHeight = dialogueLines == null ? 0f : style.CalcHeight(new GUIContent(line.Text), textWidth) + 16f * scale;
             float contentHeight = speakerHeight + dialogueHeight;
-            var panel = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.9f - 24f * scale - contentHeight,
-                width, 24f * scale + contentHeight);
+            float choiceHeight = 20f * scale;
+            float choicesHeight = showingChoices ? dialogueChoices.Length * choiceHeight : 0f;
+            float panelHeight = 24f * scale + contentHeight + choicesHeight;
+            var panel = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.9f - panelHeight, width, panelHeight);
             Color previous = GUI.color;
             GUI.color = new Color(0.13f, 0.085f, 0.09f, 0.93f);
             GUI.DrawTexture(panel, Texture2D.whiteTexture);
@@ -246,7 +285,21 @@ namespace PupsGame
                 string visibleText = line.Text.Substring(0, VisibleCharacterCount());
                 GUI.Label(new Rect(panel.x + 12f * scale, panel.y + speakerHeight, textWidth, dialogueHeight), visibleText, style);
             }
-            GUI.Label(new Rect(panel.x, panel.y + contentHeight, panel.width, 24f * scale), text, style);
+            if (showingChoices)
+            {
+                var selectedStyle = new GUIStyle(style) { normal = { textColor = new Color(1f, 0.73f, 0.78f) } };
+                for (int i = 0; i < dialogueChoices.Length; i++)
+                {
+                    bool selected = i == selectedChoice;
+                    var row = new Rect(panel.x + 12f * scale, panel.y + contentHeight + i * choiceHeight, textWidth, choiceHeight);
+                    if (GUI.Button(row, selected ? "> " + dialogueChoices[i] : dialogueChoices[i], selected ? selectedStyle : style))
+                    {
+                        PickChoice(i);
+                        return;
+                    }
+                }
+            }
+            GUI.Label(new Rect(panel.x, panel.y + contentHeight + choicesHeight, panel.width, 24f * scale), text, style);
         }
     }
 }

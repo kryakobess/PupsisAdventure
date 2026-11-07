@@ -28,6 +28,11 @@ namespace PupsGame
             pixelCamera.assetsPPU = Mathf.RoundToInt(Mathf.Lerp(normalPixelsPerUnit, normalPixelsPerUnit * 1.8f, progress));
         }
 
+        internal void SetTarget(Transform newTarget)
+        {
+            target = newTarget;
+        }
+
         private void LateUpdate()
         {
             Follow();

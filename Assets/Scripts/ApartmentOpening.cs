@@ -9,7 +9,7 @@ namespace PupsGame
         [SerializeField] private BedInteraction bed;
         [SerializeField] private GameObject kuritaPrefab;
         [SerializeField] private KitchenTea kitchenTea;
-        [SerializeField] private BalconyTardisEvent balconyEvent;
+        [SerializeField] private TardisArrivalEvent tardisEvent;
         [SerializeField] private Vector2 kuritaStart;
         [SerializeField] private Vector2 wakePosition;
         [SerializeField] private DialogueLine[] openingDialogue;
@@ -52,8 +52,8 @@ namespace PupsGame
                 animation.FaceRight();
             if (kitchenTea != null)
                 kitchenTea.EnableFor(kurita.GetComponent<ApartmentInteractable>());
-            if (balconyEvent != null)
-                balconyEvent.EnableFor(kurita.GetComponent<ApartmentInteractable>(), kitchenTea);
+            if (tardisEvent != null)
+                tardisEvent.EnableFor(kurita.GetComponent<ApartmentInteractable>(), kitchenTea);
         }
     }
 }

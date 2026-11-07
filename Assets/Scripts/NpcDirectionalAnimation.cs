@@ -10,9 +10,9 @@ namespace PupsGame
         [SerializeField] private Sprite[] east;
         [SerializeField] private Sprite[] north;
         [SerializeField] private int foregroundOrder = 1002;
+        [SerializeField, Min(0.1f)] private float framesPerSecond = 8f;
 
         private const int WalkFrameCount = 4;
-        private const float FramesPerSecond = 8f;
         private SpriteRenderer appearance;
         private Transform player;
         private int normalOrder;
@@ -40,9 +40,13 @@ namespace PupsGame
             walkTime = 0f;
         }
 
-        internal void FaceRight()
+        internal void FaceRight() => Face(east);
+
+        internal void FaceDown() => Face(south);
+
+        private void Face(Sprite[] direction)
         {
-            facing = east;
+            facing = direction;
             previousPosition = transform.position;
             walkTime = 0f;
             ShowFrame(0);
@@ -71,8 +75,8 @@ namespace PupsGame
                 walkTime = 0f;
 
             facing = nextFacing;
-            ShowFrame(1 + (int)(walkTime * FramesPerSecond) % WalkFrameCount);
-            walkTime = Mathf.Repeat(walkTime + Time.deltaTime, WalkFrameCount / FramesPerSecond);
+            ShowFrame(1 + (int)(walkTime * framesPerSecond) % WalkFrameCount);
+            walkTime = Mathf.Repeat(walkTime + Time.deltaTime, WalkFrameCount / framesPerSecond);
         }
 
         private void ShowFrame(int frame)
