@@ -7,6 +7,7 @@ namespace PupsGame
     public sealed class PianoInteraction : ApartmentInteractable
     {
         [SerializeField] private AudioClip melody;
+        [SerializeField] private ApartmentBackgroundMusic backgroundMusic;
         [SerializeField] private Sprite[] playingPoses;
         [SerializeField] private Vector2 seat = new(0.18f, 0.43f);
 
@@ -48,6 +49,8 @@ namespace PupsGame
 
             player.BeginActivity();
             player.SetActivityExit("перестать", StopPlaying);
+            if (backgroundMusic != null)
+                backgroundMusic.SetPianoPlaying(true);
             body.simulated = false;
             Bounds desk = GetComponent<SpriteRenderer>().bounds;
             Vector3 seatedPosition = new Vector3(
@@ -124,6 +127,8 @@ namespace PupsGame
             if (pianist == null)
                 return;
 
+            if (backgroundMusic != null)
+                backgroundMusic.SetPianoPlaying(false);
             pianist.transform.position = entryPosition;
             body.position = entryPosition;
             body.simulated = wasSimulated;

@@ -34,6 +34,8 @@ namespace PupsGame
         private Coroutine sipping;
         private bool teaCompleted;
 
+        internal bool IsCompleted => teaCompleted;
+
         internal void EnableFor(ApartmentInteractable character)
         {
             if (kurita != null)

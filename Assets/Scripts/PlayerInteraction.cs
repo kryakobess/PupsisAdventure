@@ -26,6 +26,8 @@ namespace PupsGame
         private bool completeDialogueOnSkip;
         private string activityPrompt;
         private Action finishActivity;
+        private float activityScreenOpacity;
+        private string activityScreenText;
 
         private void Awake()
         {
@@ -100,11 +102,18 @@ namespace PupsGame
             finishActivity = finish;
         }
 
+        internal void SetActivityScreen(float opacity, string text = null)
+        {
+            activityScreenOpacity = opacity;
+            activityScreenText = text;
+        }
+
         public void EndActivity()
         {
             dialogueLines = null;
             dialogueIndex = 0;
             dialogueClosed = null;
+            SetActivityScreen(0f);
             SetActivityExit(null, null);
             movement.SetControlsLocked(false);
             busy = false;
@@ -181,7 +190,8 @@ namespace PupsGame
         private void OnGUI()
         {
             string prompt = busy ? activityPrompt : nearby != null ? nearby.Prompt : null;
-            if (Event.current.type != EventType.Repaint || string.IsNullOrEmpty(prompt))
+            if (Event.current.type != EventType.Repaint ||
+                (activityScreenOpacity <= 0f && string.IsNullOrEmpty(prompt)))
                 return;
 
             float scale = Mathf.Max(1f, Mathf.Floor(Mathf.Min(Screen.width / 640f, Screen.height / 360f)));
@@ -194,6 +204,23 @@ namespace PupsGame
                 wordWrap = true,
                 normal = { textColor = new Color(1f, 0.94f, 0.84f) }
             };
+            if (activityScreenOpacity > 0f)
+            {
+                var screen = new Rect(0f, 0f, Screen.width, Screen.height);
+                Color previousColor = GUI.color;
+                GUI.color = new Color(0f, 0f, 0f, activityScreenOpacity);
+                GUI.DrawTexture(screen, Texture2D.whiteTexture);
+                if (!string.IsNullOrEmpty(activityScreenText))
+                {
+                    GUI.color = new Color(1f, 1f, 1f, activityScreenOpacity);
+                    var timerStyle = new GUIStyle(style) { fontSize = 2 * fontSize };
+                    GUI.Label(screen, activityScreenText, timerStyle);
+                }
+                GUI.color = previousColor;
+            }
+            if (string.IsNullOrEmpty(prompt))
+                return;
+
             string text = "E " + prompt;
             DialogueLine line = dialogueLines != null ? dialogueLines[dialogueIndex] : default;
             float width = Mathf.Min(Screen.width - 24f, Mathf.Max(96f * scale, style.CalcSize(new GUIContent(text)).x + 24f * scale));

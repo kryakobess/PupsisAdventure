@@ -1,0 +1,48 @@
+using UnityEngine;
+
+namespace PupsGame
+{
+    public sealed class ApartmentBackgroundMusic : MonoBehaviour
+    {
+        [SerializeField] private AudioClip track;
+        [SerializeField, Range(0f, 1f)] private float volume = 0.28f;
+
+        private const float FadeOutSeconds = 0.25f;
+        private const float FadeInSeconds = 0.8f;
+        private AudioSource source;
+        private bool pianoPlaying;
+
+        private void Awake()
+        {
+            source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = true;
+            source.spatialBlend = 0f;
+            source.clip = track;
+            source.volume = volume;
+        }
+
+        private void OnEnable()
+        {
+            if (track != null)
+                source.Play();
+        }
+
+        private void Update()
+        {
+            float target = pianoPlaying ? 0f : volume;
+            float fadeSeconds = pianoPlaying ? FadeOutSeconds : FadeInSeconds;
+            source.volume = Mathf.MoveTowards(source.volume, target, Time.unscaledDeltaTime * volume / fadeSeconds);
+        }
+
+        internal void SetPianoPlaying(bool playing)
+        {
+            pianoPlaying = playing;
+        }
+
+        private void OnDisable()
+        {
+            source.Stop();
+        }
+    }
+}
