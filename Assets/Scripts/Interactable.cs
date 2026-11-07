@@ -22,9 +22,9 @@ namespace PupsGame
     }
 
     [RequireComponent(typeof(Collider2D))]
-    public class ApartmentInteractable : MonoBehaviour
+    public class Interactable : MonoBehaviour
     {
-        internal static readonly HashSet<ApartmentInteractable> Active = new();
+        internal static readonly HashSet<Interactable> Active = new();
 
         [SerializeField] private string prompt;
         [SerializeField] private DialogueLine[] dialogueLines;

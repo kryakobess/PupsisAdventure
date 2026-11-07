@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PupsGame
 {
-    public sealed class BalconyWindowInteraction : ApartmentInteractable
+    public sealed class BalconyWindowInteraction : Interactable
     {
         [SerializeField] private TardisArrivalEvent arrivalEvent;
         [SerializeField] private DialogueLine[] windowDialogue;

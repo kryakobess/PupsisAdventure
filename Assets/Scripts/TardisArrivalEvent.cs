@@ -26,7 +26,7 @@ namespace PupsGame
         private const float DoorFadeSeconds = 0.5f;
         private const float DepartureSeconds = 3.5f;
         private static readonly string[] DepartureChoices = { "Согласиться", "Подождать" };
-        private ApartmentInteractable kurita;
+        private Interactable kurita;
         private KitchenTea kitchenTea;
         private bool started;
         private bool departing;
@@ -38,7 +38,7 @@ namespace PupsGame
         public bool CanStart => isActiveAndEnabled && tardisPrefab != null && kurita != null &&
             kitchenTea != null && kitchenTea.IsCompleted && !started;
 
-        internal void EnableFor(ApartmentInteractable character, KitchenTea tea)
+        internal void EnableFor(Interactable character, KitchenTea tea)
         {
             kurita = character;
             kitchenTea = tea;
@@ -178,8 +178,8 @@ namespace PupsGame
                 area.offset = new Vector2(0f, 0.16f);
                 area.size = new Vector2(0.5f, 0.32f);
             }
-            if (!doctor.TryGetComponent(out ApartmentInteractable dialogue))
-                dialogue = doctor.AddComponent<ApartmentInteractable>();
+            if (!doctor.TryGetComponent(out Interactable dialogue))
+                dialogue = doctor.AddComponent<Interactable>();
             dialogue.SetDialogueLines(doctorFollowUpDialogue, "поговорить");
             dialogue.SetDialogueChoices(DepartureChoices, 1, ChooseDeparture);
         }
@@ -192,7 +192,7 @@ namespace PupsGame
             departing = true;
             player.BeginActivity();
             player.GetComponent<Rigidbody2D>().simulated = false;
-            doctor.GetComponent<ApartmentInteractable>().enabled = false;
+            doctor.GetComponent<Interactable>().enabled = false;
             StartCoroutine(Depart(player));
         }
 
@@ -208,7 +208,7 @@ namespace PupsGame
             yield return WalkTo(kurita.transform, door);
             kurita.gameObject.SetActive(false);
 
-            var movement = player.GetComponent<ApartmentMovement>();
+            var movement = player.GetComponent<TopDownMovement>();
             yield return WalkTo(player.transform, step, movement);
             yield return WalkTo(player.transform, door, movement);
             player.GetComponent<SpriteRenderer>().enabled = false;
@@ -229,7 +229,7 @@ namespace PupsGame
                 epilogue.Begin(player);
         }
 
-        private static IEnumerator WalkTo(Transform character, Vector3 destination, ApartmentMovement movement = null)
+        private static IEnumerator WalkTo(Transform character, Vector3 destination, TopDownMovement movement = null)
         {
             Vector2 heading = destination - character.position;
             SpriteRenderer appearance = movement != null ? character.GetComponent<SpriteRenderer>() : null;

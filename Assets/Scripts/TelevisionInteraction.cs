@@ -3,7 +3,7 @@ using UnityEngine;
 namespace PupsGame
 {
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class TelevisionInteraction : ApartmentInteractable
+    public sealed class TelevisionInteraction : Interactable
     {
         [SerializeField] private Texture2D episodeFrames;
         [SerializeField, Min(0.1f)] private float frameSeconds = 0.9f;

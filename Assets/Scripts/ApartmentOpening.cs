@@ -51,9 +51,9 @@ namespace PupsGame
             if (kurita.TryGetComponent(out NpcDirectionalAnimation animation))
                 animation.FaceRight();
             if (kitchenTea != null)
-                kitchenTea.EnableFor(kurita.GetComponent<ApartmentInteractable>());
+                kitchenTea.EnableFor(kurita.GetComponent<Interactable>());
             if (tardisEvent != null)
-                tardisEvent.EnableFor(kurita.GetComponent<ApartmentInteractable>(), kitchenTea);
+                tardisEvent.EnableFor(kurita.GetComponent<Interactable>(), kitchenTea);
         }
     }
 }

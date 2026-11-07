@@ -18,7 +18,7 @@ namespace PupsGame
         private const float ApproachSpeed = 2.8f;
         private const float SitSeconds = 0.38f;
 
-        private ApartmentInteractable kurita;
+        private Interactable kurita;
         private PlayerInteraction guest;
         private NpcDirectionalAnimation kuritaAnimation;
         private SpriteRenderer xushaRenderer;
@@ -36,7 +36,7 @@ namespace PupsGame
 
         internal bool IsCompleted => teaCompleted;
 
-        internal void EnableFor(ApartmentInteractable character)
+        internal void EnableFor(Interactable character)
         {
             if (kurita != null)
                 kurita.DialogueFinished -= StartTea;
@@ -79,7 +79,7 @@ namespace PupsGame
             float aisleX = Mathf.Lerp(sofa.min.x, sofa.max.x, 0.60f);
             Vector3 kuritaPlace = SeatPosition(sofa, kuritaSeat, kuritaEntry.z);
             Vector3 xushaPlace = SeatPosition(sofa, xushaSeat, guestEntry.z);
-            var movement = guest.GetComponent<ApartmentMovement>();
+            var movement = guest.GetComponent<TopDownMovement>();
 
             yield return WalkTo(kurita.transform, new Vector3(aisleX, sofa.min.y - 0.1f, kuritaEntry.z));
             Vector3 kuritaApproach = new Vector3(aisleX, kuritaPlace.y - 0.33f, kuritaEntry.z);
@@ -98,7 +98,7 @@ namespace PupsGame
             yield return SipTea();
         }
 
-        private IEnumerator WalkTo(Transform character, Vector3 destination, ApartmentMovement movement = null)
+        private IEnumerator WalkTo(Transform character, Vector3 destination, TopDownMovement movement = null)
         {
             Vector3 start = character.position;
             Vector3 heading = destination - start;

@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 namespace PupsGame
 {
     [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
-    public sealed class ApartmentMovement : MonoBehaviour
+    public sealed class TopDownMovement : MonoBehaviour
     {
         [SerializeField, Min(0)] private float speed = 3f;
         [SerializeField] private Sprite[] walkFrames;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PupsGame
 {
-    public sealed class ToiletInteraction : ApartmentInteractable
+    public sealed class ToiletInteraction : Interactable
     {
         private const float FadeSeconds = 0.6f;
         private const float ResultSeconds = 5f;

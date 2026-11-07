@@ -4,7 +4,7 @@ using UnityEngine;
 namespace PupsGame
 {
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class PianoInteraction : ApartmentInteractable
+    public sealed class PianoInteraction : Interactable
     {
         [SerializeField] private AudioClip melody;
         [SerializeField] private ApartmentBackgroundMusic backgroundMusic;
@@ -63,7 +63,7 @@ namespace PupsGame
 
         private IEnumerator SitAndPlay(Vector3 seatedPosition)
         {
-            var movement = pianist.GetComponent<ApartmentMovement>();
+            var movement = pianist.GetComponent<TopDownMovement>();
             Vector3 raisedSeat = seatedPosition + Vector3.up * SeatDrop;
             Vector2 heading = raisedSeat - entryPosition;
             if (heading.sqrMagnitude > 0.01f)

@@ -4,9 +4,9 @@ using UnityEngine;
 namespace PupsGame
 {
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class BedInteraction : ApartmentInteractable
+    public sealed class BedInteraction : Interactable
     {
-        [SerializeField] private ApartmentCameraFollow cameraFollow;
+        [SerializeField] private TopDownCameraFollow cameraFollow;
         [SerializeField] private Sprite sleepingPose;
         [SerializeField] private SpriteRenderer blanket;
 

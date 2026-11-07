@@ -1,13 +1,15 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.Serialization;
 
 namespace PupsGame
 {
     [RequireComponent(typeof(PixelPerfectCamera))]
-    public sealed class ApartmentCameraFollow : MonoBehaviour
+    public sealed class TopDownCameraFollow : MonoBehaviour
     {
         [SerializeField] private Transform target;
-        [SerializeField] private SpriteRenderer apartment;
+        [FormerlySerializedAs("apartment")]
+        [SerializeField] private SpriteRenderer playArea;
         [SerializeField] private BoxCollider2D apartmentNorthWall;
         [SerializeField] private BoxCollider2D balconyNorthWall;
         [SerializeField] private SpriteRenderer balconyStreet;
@@ -40,10 +42,10 @@ namespace PupsGame
 
         private void Follow()
         {
-            if (target == null || apartment == null)
+            if (target == null || playArea == null)
                 return;
 
-            Bounds bounds = apartment.bounds;
+            Bounds bounds = playArea.bounds;
             // The Windowbox crop uses the reference resolution as the visible frame.
             float halfWidth = pixelCamera.refResolutionX / (2f * pixelCamera.assetsPPU);
             float halfHeight = pixelCamera.refResolutionY / (2f * pixelCamera.assetsPPU);

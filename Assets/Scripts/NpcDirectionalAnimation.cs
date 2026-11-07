@@ -29,7 +29,7 @@ namespace PupsGame
 
         private void Start()
         {
-            var movement = FindAnyObjectByType<ApartmentMovement>();
+            var movement = FindAnyObjectByType<TopDownMovement>();
             if (movement != null)
                 player = movement.transform;
         }

@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace PupsGame
 {
-    [RequireComponent(typeof(ApartmentMovement), typeof(Collider2D))]
+    [RequireComponent(typeof(TopDownMovement), typeof(Collider2D))]
     public sealed class PlayerInteraction : MonoBehaviour
     {
         [SerializeField] private Font pixelFont;
@@ -13,9 +13,9 @@ namespace PupsGame
         [SerializeField, Min(1f)] private float dialogueCharactersPerSecond = 30f;
 
         private readonly List<RaycastHit2D> hits = new();
-        private ApartmentMovement movement;
+        private TopDownMovement movement;
         private Collider2D bodyCollider;
-        private ApartmentInteractable nearby;
+        private Interactable nearby;
         private bool busy;
         private DialogueLine[] dialogueLines;
         private int dialogueIndex;
@@ -35,7 +35,7 @@ namespace PupsGame
 
         private void Awake()
         {
-            movement = GetComponent<ApartmentMovement>();
+            movement = GetComponent<TopDownMovement>();
             bodyCollider = GetComponent<Collider2D>();
         }
 
@@ -69,12 +69,12 @@ namespace PupsGame
                 nearby.Interact(this);
         }
 
-        private ApartmentInteractable FindNearby()
+        private Interactable FindNearby()
         {
-            ApartmentInteractable closest = null;
+            Interactable closest = null;
             float bestDistance = reach * reach;
             Vector2 origin = bodyCollider.bounds.center;
-            foreach (ApartmentInteractable candidate in ApartmentInteractable.Active)
+            foreach (Interactable candidate in Interactable.Active)
             {
                 if (candidate.Area == null || !candidate.Area.enabled || string.IsNullOrWhiteSpace(candidate.Prompt))
                     continue;
