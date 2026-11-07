@@ -6,18 +6,23 @@ namespace PupsGame
     public sealed class BalconyTardisEvent : ApartmentInteractable
     {
         [SerializeField] private GameObject tardisPrefab;
+        [SerializeField] private Sprite tardisOpen;
+        [SerializeField] private GameObject doctorPrefab;
         [SerializeField] private Transform livingRoom;
         [SerializeField] private Vector2 tardisPosition;
+        [SerializeField] private Vector2 doctorDoorOffset = new(0.25f, 0.12f);
+        [SerializeField] private Vector2 doctorStopOffset = new(0.25f, -1.02f);
         [SerializeField] private Vector2[] livingRoomRoute;
         [SerializeField] private DialogueLine[] windowDialogue;
         [SerializeField] private DialogueLine[] kuritaDialogue;
+        [SerializeField] private DialogueLine[] doctorDialogue;
 
         private const float RunSpeed = 4.2f;
         private const float FlickerBuildSeconds = 6f;
         private ApartmentInteractable kurita;
         private KitchenTea kitchenTea;
         private bool started;
-        private bool arrivalConfirmed;
+        private PlayerInteraction cutscenePlayer;
 
         private bool CanLook => kurita != null && kitchenTea != null && kitchenTea.IsCompleted && !started;
 
@@ -69,7 +74,7 @@ namespace PupsGame
             kurita.DialogueFinished += ConfirmArrival;
             kurita.enabled = true;
 
-            for (float elapsed = 0f; !arrivalConfirmed; elapsed += Time.deltaTime)
+            for (float elapsed = 0f; cutscenePlayer == null; elapsed += Time.deltaTime)
             {
                 float progress = Mathf.Clamp01(elapsed / FlickerBuildSeconds);
                 float pulse = 0.48f + 0.36f * Mathf.Cos(elapsed * 2f * Mathf.PI);
@@ -78,20 +83,58 @@ namespace PupsGame
                 yield return null;
             }
             sprite.color = original;
-            sparks.Stop(false, ParticleSystemStopBehavior.StopEmitting);
-            Destroy(sparks.gameObject, 1f);
+            sparks.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            Destroy(sparks.gameObject);
+            yield return OpenDoorAndExit(sprite);
+            if (!cutscenePlayer.TryShowDialogue(doctorDialogue, EndDoctorDialogue))
+                EndDoctorDialogue();
         }
 
         private void ConfirmArrival(PlayerInteraction player)
         {
-            arrivalConfirmed = true;
             kurita.DialogueFinished -= ConfirmArrival;
+            cutscenePlayer = player;
+            player.BeginActivity();
+        }
+
+        private IEnumerator OpenDoorAndExit(SpriteRenderer tardis)
+        {
+            if (tardisOpen != null)
+                tardis.sprite = tardisOpen;
+            if (doctorPrefab == null)
+                yield break;
+
+            yield return new WaitForSeconds(0.35f);
+            Vector3 door = tardis.transform.TransformPoint(doctorDoorOffset);
+            Vector3 stop = tardis.transform.TransformPoint(doctorStopOffset);
+            GameObject doctor = Instantiate(doctorPrefab, door, Quaternion.identity, livingRoom);
+            doctor.name = "Doctor";
+            var appearance = doctor.GetComponent<SpriteRenderer>();
+            Color original = appearance.color;
+            const float exitSeconds = 0.95f;
+            for (float elapsed = 0f; elapsed < exitSeconds; elapsed += Time.deltaTime)
+            {
+                doctor.transform.position = Vector3.Lerp(door, stop, elapsed / exitSeconds);
+                float alpha = Mathf.SmoothStep(0f, original.a, Mathf.Clamp01(elapsed / 0.3f));
+                appearance.color = new Color(original.r, original.g, original.b, alpha);
+                yield return null;
+            }
+            doctor.transform.position = stop;
+            appearance.color = original;
+        }
+
+        private void EndDoctorDialogue()
+        {
+            if (cutscenePlayer != null)
+                cutscenePlayer.EndActivity();
+            cutscenePlayer = null;
         }
 
         private void OnDestroy()
         {
             if (kurita != null)
                 kurita.DialogueFinished -= ConfirmArrival;
+            EndDoctorDialogue();
         }
 
         private static ParticleSystem CreateSparks(SpriteRenderer tardis)
