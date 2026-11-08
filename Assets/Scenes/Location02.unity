@@ -1883,7 +1883,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 860000310}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fdfc3678c23c4d8b8bd834bb66c90700, type: 3}
+  m_Script: {fileID: 11500000, guid: a1a36ade8ef141a3b4634c68f8fd752a, type: 3}
   m_Name:
   m_EditorClassIdentifier:
   prompt: "осмотреть центр управления"
@@ -1896,6 +1896,14 @@ MonoBehaviour:
       m_Calls: []
   powerPanel: {fileID: 860000321}
   requiresControlCenterPower: 1
+  decoder: {fileID: 860000317}
+  restoredSignal:
+  - speaker: "Восстановленный сигнал"
+    text: "Источник — гостиная в квартире. Запись сделана после отлёта ТАРДИС. Слышны шаги и незнакомый голос."
+  - speaker: "Незнакомый голос"
+    text: "Уже ушли. След ещё тёплый."
+  - speaker: "Ксюша"
+    text: "Кто-то вошёл в квартиру сразу после того, как мы улетели. И он искал нас?"
 --- !u!212 &860000346
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1976,13 +1984,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 860000314}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fdfc3678c23c4d8b8bd834bb66c90700, type: 3}
+  m_Script: {fileID: 11500000, guid: def04a5ddd2f4670bf7fc01f8020cfdc, type: 3}
   m_Name:
   m_EditorClassIdentifier:
   prompt: "открыть дешифратор"
-  dialogueLines:
-  - speaker: "Ксюша"
-    text: "Дешифратор включился. Теперь он может принимать сигналы."
+  dialogueLines: []
   dialogue:
   action:
     m_PersistentCalls:
