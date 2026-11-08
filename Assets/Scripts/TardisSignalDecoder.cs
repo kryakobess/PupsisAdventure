@@ -11,9 +11,10 @@ namespace PupsGame
         private const int GraphWidth = 600;
         private const int GraphHeight = 208;
         private const int PhaseSteps = 12;
-        private const int TargetPhase = 7;
-        private const int TargetLengthIndex = 5;
+        private const int InitialPhase = 1;
+        private const int InitialLengthIndex = 2;
 
+        private static readonly (int Phase, int LengthIndex)[] TargetSettings = { (7, 5), (3, 1), (10, 6) };
         private static readonly int[] Wavelengths = { 92, 104, 116, 128, 144, 160, 180, 200 };
         private static readonly Rect Graph = new(24f, 83f, GraphWidth, GraphHeight);
         private static readonly Vector2 PhaseDial = new(76f, 339f);
@@ -26,14 +27,23 @@ namespace PupsGame
         private static readonly Color32 SignalColor = new(79, 244, 221, 255);
         private static readonly Color Muted = new(0.65f, 0.63f, 0.56f);
 
-        private int phaseIndex = 1;
-        private int lengthIndex = 2;
-        internal bool HasDecodedSignal => phaseIndex == TargetPhase && lengthIndex == TargetLengthIndex;
+        private int phaseIndex = InitialPhase;
+        private int lengthIndex = InitialLengthIndex;
+        private (int Phase, int LengthIndex) Target => TargetSettings[PowerPanel.SignalIndex];
+        internal bool HasDecodedSignal => PowerPanel != null && (phaseIndex, lengthIndex) == Target;
 
         private PlayerInteraction player;
         private Texture2D scopeTexture;
         private Color32[] scopePixels;
         private GUIStyle textStyle;
+
+        internal void ResetTuning()
+        {
+            phaseIndex = InitialPhase;
+            lengthIndex = InitialLengthIndex;
+            if (scopeTexture != null)
+                RedrawScope();
+        }
 
         public override void Interact(PlayerInteraction interactor)
         {
@@ -125,7 +135,8 @@ namespace PupsGame
             }
 
             // Draw the dashed reference first so the active signal stays legible at crossings.
-            Plot(Wavelengths[TargetLengthIndex], TargetPhase, ReferenceColor, dashed: true);
+            var (targetPhase, targetLength) = Target;
+            Plot(Wavelengths[targetLength], targetPhase, ReferenceColor, dashed: true);
             Plot(Wavelengths[lengthIndex], phaseIndex, SignalColor, dashed: false);
             scopeTexture.SetPixels32(scopePixels);
             scopeTexture.Apply(updateMipmaps: false);
@@ -179,7 +190,7 @@ namespace PupsGame
             Vector2 pointer = Mouse.current != null ? PanelPointer(Mouse.current) : new Vector2(-1f, -1f);
 
             Plate(new Rect(0f, 0f, Width, Height), new Color(0.12f, 0.085f, 0.07f), Brass);
-            Label(new Rect(24f, 13f, 600f, 26f), "ТАРДИС  /  ДЕШИФРАТОР", Cream, 20);
+            Label(new Rect(24f, 13f, 600f, 26f), $"ДЕШИФРАТОР  /  СИГНАЛ {PowerPanel.SignalProgress}", Cream, 20);
             Fill(new Rect(24f, 44f, 600f, 2f), Brass);
             Fill(new Rect(130f, 63f, 8f, 2f), ReferenceColor);
             Fill(new Rect(142f, 63f, 8f, 2f), ReferenceColor);
@@ -194,8 +205,13 @@ namespace PupsGame
             DrawDial(PhaseDial, "Сдвиг", phaseIndex, PhaseSteps, pointer);
             DrawDial(LengthDial, "Длина волны", lengthIndex, Wavelengths.Length, pointer);
             DrawCloseButton(pointer);
-            string status = HasDecodedSignal ? "СИГНАЛ ЗАХВАЧЕН" : "Совместите две волны";
-            Label(new Rect(24f, 386f, 432f, 29f), status, HasDecodedSignal ? SignalColor : Cream, 14);
+            if (HasDecodedSignal)
+            {
+                Label(new Rect(24f, 383f, 432f, 18f), "СИГНАЛ ЗАХВАЧЕН", SignalColor, 13);
+                Label(new Rect(24f, 402f, 432f, 18f), "Верните питание центру управления", Cream, 10);
+            }
+            else
+                Label(new Rect(24f, 386f, 432f, 29f), "Совместите две волны", Cream, 14);
 
             GUI.matrix = previousMatrix;
             GUI.color = previousColor;

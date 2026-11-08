@@ -19,30 +19,54 @@ namespace PupsGame
         private const int SouthWest = South | West;
         private const int AllPorts = North | East | South | West;
 
-        private static readonly (TileKind Kind, int Turns)[] Layout =
+        private static readonly (TileKind Kind, int Turns)[][] Layouts =
         {
-            (TileKind.Fork, 2),     (TileKind.Elbow, 1),    (TileKind.Straight, 1), (TileKind.Elbow, 1),    (TileKind.Straight, 1),
-            (TileKind.Elbow, 0),    (TileKind.Elbow, 1),    (TileKind.Elbow, 2),    (TileKind.Straight, 0), (TileKind.Fork, 3),
-            (TileKind.Fork, 0),     (TileKind.Parallel, 3), (TileKind.Parallel, 0), (TileKind.Parallel, 3), (TileKind.Elbow, 3),
-            (TileKind.Straight, 1), (TileKind.Straight, 1), (TileKind.Elbow, 1),    (TileKind.Elbow, 2),    (TileKind.Straight, 1),
-            (TileKind.Elbow, 1),    (TileKind.Elbow, 2),    (TileKind.Fork, 1),     (TileKind.Parallel, 1), (TileKind.Elbow, 2)
+            new[]
+            {
+                (TileKind.Fork, 2),     (TileKind.Elbow, 1),    (TileKind.Straight, 1), (TileKind.Elbow, 1),    (TileKind.Straight, 1),
+                (TileKind.Elbow, 0),    (TileKind.Elbow, 1),    (TileKind.Elbow, 2),    (TileKind.Straight, 0), (TileKind.Fork, 3),
+                (TileKind.Fork, 0),     (TileKind.Parallel, 3), (TileKind.Parallel, 0), (TileKind.Parallel, 3), (TileKind.Elbow, 3),
+                (TileKind.Straight, 1), (TileKind.Straight, 1), (TileKind.Elbow, 1),    (TileKind.Elbow, 2),    (TileKind.Straight, 1),
+                (TileKind.Elbow, 1),    (TileKind.Elbow, 2),    (TileKind.Fork, 1),     (TileKind.Parallel, 1), (TileKind.Elbow, 2)
+            },
+            new[]
+            {
+                (TileKind.Elbow, 1), (TileKind.Elbow, 2), (TileKind.Elbow, 1), (TileKind.Straight, 1), (TileKind.Straight, 1),
+                (TileKind.Straight, 0), (TileKind.Elbow, 0), (TileKind.Elbow, 3), (TileKind.Straight, 2), (TileKind.Elbow, 1),
+                (TileKind.Fork, 0), (TileKind.Elbow, 0), (TileKind.Fork, 2), (TileKind.Parallel, 1), (TileKind.Elbow, 0),
+                (TileKind.Elbow, 3), (TileKind.Elbow, 0), (TileKind.Elbow, 3), (TileKind.Elbow, 3), (TileKind.Elbow, 3),
+                (TileKind.Elbow, 1), (TileKind.Straight, 3), (TileKind.Elbow, 0), (TileKind.Elbow, 2), (TileKind.Straight, 2),
+            },
+            new[]
+            {
+                (TileKind.Straight, 3), (TileKind.Elbow, 1), (TileKind.Straight, 1), (TileKind.Elbow, 2), (TileKind.Elbow, 1),
+                (TileKind.Straight, 2), (TileKind.Elbow, 0), (TileKind.Elbow, 2), (TileKind.Elbow, 0), (TileKind.Elbow, 3),
+                (TileKind.Fork, 0), (TileKind.Straight, 1), (TileKind.Parallel, 1), (TileKind.Elbow, 0), (TileKind.Straight, 1),
+                (TileKind.Elbow, 2), (TileKind.Elbow, 3), (TileKind.Straight, 2), (TileKind.Elbow, 1), (TileKind.Elbow, 0),
+                (TileKind.Straight, 3), (TileKind.Elbow, 2), (TileKind.Elbow, 0), (TileKind.Fork, 0), (TileKind.Elbow, 1),
+            }
         };
 
         private readonly int[] first = new int[Size * Size];
         private readonly int[] second = new int[Size * Size];
         private readonly int[] live = new int[Size * Size];
+        private (TileKind Kind, int Turns)[] layout;
 
+        internal static int SignalCount => Layouts.Length;
         private bool ReachesControlCenter => (live[ControlCenterTile] & East) != 0;
         private bool ReachesDecoder => (live[DecoderTile] & East) != 0;
         internal bool ControlCenterPowered => ReachesControlCenter && !ReachesDecoder;
         internal bool DecoderPowered => ReachesDecoder && !ReachesControlCenter;
         internal bool BothConnected => ReachesControlCenter && ReachesDecoder;
 
-        internal TardisPowerCircuit()
+        internal TardisPowerCircuit() => SetSignal(0);
+
+        internal void SetSignal(int index)
         {
-            for (int i = 0; i < Layout.Length; i++)
+            layout = Layouts[index];
+            for (int i = 0; i < layout.Length; i++)
             {
-                var (kind, turns) = Layout[i];
+                var (kind, turns) = layout[i];
                 first[i] = kind switch
                 {
                     TileKind.Fork => West | North | East,
@@ -56,7 +80,7 @@ namespace PupsGame
             TracePower();
         }
 
-        internal TileKind KindAt(int index) => Layout[index].Kind;
+        internal TileKind KindAt(int index) => layout[index].Kind;
         internal int FirstWireAt(int index) => first[index];
         internal int SecondWireAt(int index) => second[index];
         internal bool IsLive(int index, int wire) => (live[index] & wire) != 0;

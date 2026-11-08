@@ -27,6 +27,14 @@ namespace PupsGame
 
         internal bool ControlCenterPowered => circuit.ControlCenterPowered;
         internal bool DecoderPowered => circuit.DecoderPowered;
+        internal int SignalIndex { get; private set; }
+        internal string SignalProgress => $"{SignalIndex + 1}/{TardisPowerCircuit.SignalCount}";
+
+        internal void PrepareSignal(int index)
+        {
+            circuit.SetSignal(index);
+            SignalIndex = index;
+        }
 
         public override void Interact(PlayerInteraction interactor)
         {
@@ -100,7 +108,7 @@ namespace PupsGame
             Vector2 pointer = Mouse.current != null ? PanelPointer(Mouse.current) : new Vector2(-1f, -1f);
 
             Plate(new Rect(0f, 0f, Width, Height), new Color(0.12f, 0.085f, 0.07f), Brass);
-            Label(new Rect(22f, 13f, 604f, 26f), "ТАРДИС  /  ЭНЕРГОСИСТЕМА", Cream, 20);
+            Label(new Rect(22f, 13f, 604f, 26f), $"ЭНЕРГОСИСТЕМА  /  СИГНАЛ {SignalProgress}", Cream, 18);
             Fill(new Rect(22f, 44f, 604f, 2f), Brass);
             DrawStatus();
             DrawTerminals();
@@ -120,7 +128,7 @@ namespace PupsGame
         {
             string status = circuit.BothConnected ? "Защита: соединены оба выхода"
                 : circuit.DecoderPowered ? "Питание подано на левый дешифратор"
-                : circuit.ControlCenterPowered ? "Центр управления активен. Цель — дешифратор."
+                : circuit.ControlCenterPowered ? "Питание подано в центр управления"
                 : "Цепь разомкнута";
             Color color = circuit.BothConnected ? Fault : circuit.DecoderPowered ? Teal : Gold;
             Label(new Rect(22f, 51f, 604f, 24f), status, color, 13);

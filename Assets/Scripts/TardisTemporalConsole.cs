@@ -6,6 +6,8 @@ namespace PupsGame
     public sealed class TardisTemporalConsole : TardisPoweredInteractable
     {
         [SerializeField] private TardisSignalDecoder decoder;
+        [SerializeField] private DialogueLine[] pianoSignal;
+        [SerializeField] private DialogueLine[] landingSignal;
         [SerializeField] private DialogueLine[] restoredSignal;
 
         private const float Width = 520f;
@@ -51,7 +53,7 @@ namespace PupsGame
 
             if (sequence.Completed)
             {
-                interactor.TryShowDialogue(restoredSignal);
+                ShowRestoredSignal(interactor);
                 return;
             }
             if (!SignalAvailable)
@@ -79,6 +81,31 @@ namespace PupsGame
                 interactor.EndActivity();
         }
 
+        private void ShowRestoredSignal(PlayerInteraction interactor)
+        {
+            int index = PowerPanel.SignalIndex;
+            if (index == TardisPowerCircuit.SignalCount - 1)
+            {
+                interactor.TryShowDialogue(restoredSignal);
+                return;
+            }
+
+            DialogueLine[] lines = index == 0 ? pianoSignal : landingSignal;
+            if (!interactor.TryShowDialogue(lines, AdvanceSignal))
+                AdvanceSignal();
+        }
+
+        private void AdvanceSignal()
+        {
+            int next = PowerPanel.SignalIndex + 1;
+            PowerPanel.PrepareSignal(next);
+            decoder.ResetTuning();
+            sequence.SetSignal(next);
+            lastKey = -1;
+            fault = false;
+            feedbackUntil = 0f;
+        }
+
         private void Update()
         {
             if (player == null)
@@ -96,7 +123,7 @@ namespace PupsGame
                 {
                     PlayerInteraction interactor = player;
                     Close();
-                    interactor.TryShowDialogue(restoredSignal);
+                    ShowRestoredSignal(interactor);
                 }
                 return;
             }
@@ -150,7 +177,7 @@ namespace PupsGame
             GUI.matrix = Matrix4x4.TRS(Origin(scale), Quaternion.identity, new Vector3(scale, scale, 1f));
 
             Plate(new Rect(0f, 0f, Width, Height), new Color(0.12f, 0.085f, 0.07f));
-            Label(new Rect(20f, 14f, 480f, 25f), "ТЕМПОРАЛЬНЫЙ КОНТУР", Cream, 20);
+            Label(new Rect(20f, 14f, 480f, 25f), $"ТЕМПОРАЛЬНЫЙ КОНТУР  /  {PowerPanel.SignalProgress}", Cream, 16);
             Fill(new Rect(24f, 45f, 472f, 2f), Brass);
             Label(new Rect(24f, 53f, 472f, 20f), "Пройдите круг против часовой стрелки", Cream, 12);
 
@@ -268,22 +295,33 @@ namespace PupsGame
     {
         internal const int LampCount = 8;
         // Lamp 0 is at the top, and lamp indices increase clockwise.
-        private static readonly int[] ClockwiseLampByKey = { 3, 0, 6, 2, 7, 4, 1, 5 };
+        private static readonly int[][] ClockwiseLampByKey =
+        {
+            new[] { 3, 0, 6, 2, 7, 4, 1, 5 },
+            new[] { 1, 6, 3, 0, 5, 7, 4, 2 },
+            new[] { 6, 2, 0, 5, 3, 1, 7, 4 }
+        };
+        private int signalIndex;
         private int litMask;
         private int lastLamp;
 
         internal int LitCount { get; private set; }
         internal bool Completed => LitCount == LampCount;
-        internal int LampForKey(int key) => ClockwiseLampByKey[key];
+        internal int LampForKey(int key) => ClockwiseLampByKey[signalIndex][key];
         internal bool IsLit(int lamp) => (litMask & (1 << lamp)) != 0;
+
+        internal void SetSignal(int index)
+        {
+            signalIndex = index;
+            Clear();
+        }
 
         internal bool Press(int key)
         {
             int lamp = LampForKey(key);
             if (LitCount > 0 && lamp != (lastLamp + LampCount - 1) % LampCount)
             {
-                litMask = 0;
-                LitCount = 0;
+                Clear();
                 return false;
             }
 
@@ -291,6 +329,12 @@ namespace PupsGame
             lastLamp = lamp;
             LitCount++;
             return true;
+        }
+
+        private void Clear()
+        {
+            litMask = 0;
+            LitCount = 0;
         }
     }
 }
