@@ -15,6 +15,7 @@ namespace PupsGame
         [SerializeField] private Font pixelFont;
         [SerializeField] private AudioClip damageSound;
         [SerializeField] private AudioClip shotSound;
+        [SerializeField] private TardisArcadeEpilogue epilogue;
 
         private enum Weapon { Standard, Spread, Rapid }
         private enum RunState { Flying, Lost, Cleared }
@@ -172,7 +173,8 @@ namespace PupsGame
                 - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f);
             fireHeld = keyboard != null && keyboard.spaceKey.isPressed;
 
-            if (state == RunState.Cleared && keyboard != null && keyboard.rKey.wasPressedThisFrame)
+            if (state == RunState.Cleared && (epilogue == null || !epilogue.IsPlaying) &&
+                keyboard != null && keyboard.rKey.wasPressedThisFrame)
                 ResetRun();
         }
 
@@ -254,6 +256,8 @@ namespace PupsGame
                 state = RunState.Cleared;
                 ClearEntities();
                 tardis.enabled = true;
+                if (epilogue != null)
+                    epilogue.Begin(tardis, rotation, pixel, HalfHeight);
                 return;
             }
 
@@ -473,7 +477,7 @@ namespace PupsGame
 
         private void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint || tardis == null)
+            if (Event.current.type != EventType.Repaint || tardis == null || (epilogue != null && epilogue.IsPlaying))
                 return;
 
             label ??= new GUIStyle(GUI.skin.label) { font = pixelFont, alignment = TextAnchor.MiddleCenter };

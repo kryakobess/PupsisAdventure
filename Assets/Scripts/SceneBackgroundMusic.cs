@@ -6,6 +6,7 @@ namespace PupsGame
     {
         [SerializeField] private AudioClip track;
         [SerializeField, Range(0f, 1f)] private float volume = 0.28f;
+        [SerializeField] private bool loop = true;
 
         private const float FadeOutSeconds = 0.25f;
         private const float FadeInSeconds = 0.8f;
@@ -16,7 +17,7 @@ namespace PupsGame
         {
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
-            source.loop = true;
+            source.loop = loop;
             source.spatialBlend = 0f;
             source.clip = track;
             source.volume = volume;

@@ -376,6 +376,7 @@ GameObject:
   - component: {fileID: 860000501}
   - component: {fileID: 860000502}
   - component: {fileID: 860000503}
+  - component: {fileID: 860000504}
   m_Layer: 0
   m_Name: TARDIS Arcade
   m_TagString: Untagged
@@ -474,6 +475,7 @@ MonoBehaviour:
   pixelFont: {fileID: 12800000, guid: 6820b4ceceb748c9bc3269f640bee3b1, type: 3}
   damageSound: {fileID: 8300000, guid: 9d701068cefa4f678b4ecdc1a9d56f01, type: 3}
   shotSound: {fileID: 8300000, guid: ccd2733b1c674b7ab6fa798eeb7354a5, type: 3}
+  epilogue: {fileID: 860000504}
 --- !u!114 &860000503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -488,6 +490,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   track: {fileID: 8300000, guid: fbed0e961025433ba90b35d09f9c4bba, type: 3}
   volume: 0.507
+  loop: 0
+--- !u!114 &860000504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667777605fd741678d6d712aa03c5061, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  pixelFont: {fileID: 12800000, guid: 6820b4ceceb748c9bc3269f640bee3b1, type: 3}
+  impactSound: {fileID: 8300000, guid: b35ac89d29f342c797d3fc68a5695ef4, type: 3}
+  beforeAppearanceDialogue:
+  - speaker: "Курита"
+    text: "Всё? Мы оторвались?"
+  - speaker: "Ксюша"
+    text: "Кажется, да. Больше никто не стреляет."
+  - speaker: "Доктор"
+    text: "Дайте мне секунду проверить приборы."
+  dialogue:
+  - speaker: "Курита"
+    text: "Стойте, что это впереди?"
+  - speaker: "Ксюша"
+    text: "Это ещё одна ТАРДИС. Она выглядит точь-в-точь как наша."
+  - speaker: "Доктор"
+    text: "Держи курс. Попробую с ними связаться."
+  - speaker: "Доктор"
+    text: "Погоди… Она заряжает оружие!"
+  nextScene: Location04
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
