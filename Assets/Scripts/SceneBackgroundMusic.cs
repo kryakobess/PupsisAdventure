@@ -52,6 +52,15 @@ namespace PupsGame
                 source.Play();
         }
 
+        internal void RestartTrack()
+        {
+            if (!isActiveAndEnabled || source == null || source.clip == null)
+                return;
+
+            source.Stop();
+            source.Play();
+        }
+
         private void OnDisable()
         {
             source.Stop();
