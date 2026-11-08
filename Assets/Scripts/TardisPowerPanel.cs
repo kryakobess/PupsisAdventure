@@ -24,7 +24,9 @@ namespace PupsGame
         private readonly TardisPowerCircuit circuit = new();
         private PlayerInteraction player;
         private GUIStyle textStyle;
+        private bool crewOperating;
 
+        public override string Prompt => crewOperating ? null : base.Prompt;
         internal bool ControlCenterPowered => circuit.ControlCenterPowered;
         internal bool DecoderPowered => circuit.DecoderPowered;
         internal int SignalIndex { get; private set; }
@@ -36,9 +38,11 @@ namespace PupsGame
             SignalIndex = index;
         }
 
+        internal void HandOffToCrew() => crewOperating = true;
+
         public override void Interact(PlayerInteraction interactor)
         {
-            if (player != null)
+            if (crewOperating || player != null)
                 return;
 
             player = interactor;

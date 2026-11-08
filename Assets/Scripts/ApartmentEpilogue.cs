@@ -7,7 +7,7 @@ namespace PupsGame
     {
         [SerializeField] private GameObject strangerPrefab;
         [SerializeField] private TopDownCameraFollow cameraFollow;
-        [SerializeField] private ApartmentBackgroundMusic backgroundMusic;
+        [SerializeField] private SceneBackgroundMusic backgroundMusic;
         [SerializeField] private AudioClip strangerMusic;
         [SerializeField] private Vector2 entrance;
         [SerializeField] private Vector2[] entranceRoute;

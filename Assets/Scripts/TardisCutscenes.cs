@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PupsGame
 {
-    public sealed class TardisOpening : MonoBehaviour
+    public sealed class TardisCutscenes : MonoBehaviour
     {
         [Serializable]
         private sealed class CrewMember
@@ -12,10 +12,12 @@ namespace PupsGame
             public GameObject prefab;
             public float entryOffset;
             public Vector2 station;
+            public Vector2 consoleStation;
             public DialogueLine[] beforeSignals;
             public DialogueLine[] afterPiano;
             public DialogueLine[] afterLanding;
             public DialogueLine[] afterStranger;
+            public DialogueLine[] afterImpact;
 
             public DialogueLine[] LinesFor(int restoredCount) => restoredCount switch
             {
@@ -31,6 +33,7 @@ namespace PupsGame
         [SerializeField] private TardisTemporalConsole temporalConsole;
         [SerializeField] private Vector2 doorway;
         [SerializeField, Min(0.1f)] private float walkSpeed = 2.4f;
+        [SerializeField, Min(0.1f)] private float alarmRunSpeed = 4.8f;
         [SerializeField] private CrewMember kurita;
         [SerializeField] private CrewMember doctor;
         [SerializeField] private DialogueLine[] openingDialogue;
@@ -56,7 +59,7 @@ namespace PupsGame
             if (LocationTransition.IsActive)
                 yield return new WaitWhile(() => LocationTransition.IsActive);
 
-            yield return Walk(player.transform, playerStation, movement);
+            yield return Walk(player.transform, playerStation, walkSpeed, movement);
             movement.SetFacing(Vector2.up);
 
             kuritaInteraction = Spawn(kurita);
@@ -95,18 +98,18 @@ namespace PupsGame
         private IEnumerator WalkCrew(Transform actor, Vector2 station)
         {
             // Step clear of the narrow door frame before turning toward the station.
-            yield return Walk(actor, actor.position + Vector3.up * 0.2f);
-            yield return Walk(actor, station);
+            yield return Walk(actor, actor.position + Vector3.up * 0.2f, walkSpeed);
+            yield return Walk(actor, station, walkSpeed);
         }
 
-        private IEnumerator Walk(Transform actor, Vector3 destination, TopDownMovement movement = null)
+        private IEnumerator Walk(Transform actor, Vector3 destination, float speed, TopDownMovement movement = null)
         {
             SpriteRenderer appearance = movement != null ? actor.GetComponent<SpriteRenderer>() : null;
             float elapsed = 0f;
             while (actor.position != destination)
             {
                 Vector2 heading = destination - actor.position;
-                actor.position = Vector3.MoveTowards(actor.position, destination, walkSpeed * Time.deltaTime);
+                actor.position = Vector3.MoveTowards(actor.position, destination, speed * Time.deltaTime);
                 if (appearance != null)
                     appearance.sprite = movement.GetWalkPose(heading, elapsed);
                 elapsed += Time.deltaTime;
@@ -128,6 +131,23 @@ namespace PupsGame
         {
             kuritaInteraction.SetDialogueLines(kurita.LinesFor(restoredCount), "поговорить с Куритой");
             doctorInteraction.SetDialogueLines(doctor.LinesFor(restoredCount), "поговорить с Доктором");
+        }
+
+        internal IEnumerator SendCrewToConsoles()
+        {
+            if (powerPanel != null)
+                powerPanel.HandOffToCrew();
+            if (kuritaInteraction == null || doctorInteraction == null)
+                yield break;
+
+            Coroutine kuritaRun = StartCoroutine(Walk(kuritaInteraction.transform, kurita.consoleStation, alarmRunSpeed));
+            yield return Walk(doctorInteraction.transform, doctor.consoleStation, alarmRunSpeed);
+            yield return kuritaRun;
+
+            kuritaInteraction.GetComponent<NpcDirectionalAnimation>().FaceLeft();
+            doctorInteraction.GetComponent<NpcDirectionalAnimation>().FaceRight();
+            kuritaInteraction.SetDialogueLines(kurita.afterImpact);
+            doctorInteraction.SetDialogueLines(doctor.afterImpact);
         }
 
         private void OnDestroy()

@@ -17,7 +17,7 @@ namespace PupsGame
         [SerializeField] private DialogueLine[] doctorDialogue;
         [SerializeField] private DialogueLine[] doctorFollowUpDialogue;
         [SerializeField] private ApartmentEpilogue epilogue;
-        [SerializeField] private ApartmentBackgroundMusic backgroundMusic;
+        [SerializeField] private SceneBackgroundMusic backgroundMusic;
         [SerializeField] private AudioClip arrivalMusic;
 
         private const float RunSpeed = 4.2f;

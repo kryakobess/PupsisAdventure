@@ -14,20 +14,21 @@ namespace PupsGame
 
         internal static bool IsActive => current != null;
 
-        public static void Load(string sceneName)
+        public static bool Load(string sceneName)
         {
             if (current != null)
-                return;
+                return false;
 
             if (string.IsNullOrWhiteSpace(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
             {
                 Debug.LogError($"Location '{sceneName}' is missing from the build scene list.");
-                return;
+                return false;
             }
 
             current = new GameObject("Location Transition").AddComponent<LocationTransition>();
             DontDestroyOnLoad(current.gameObject);
             current.StartCoroutine(current.ChangeScene(sceneName));
+            return true;
         }
 
         private IEnumerator ChangeScene(string sceneName)

@@ -7,7 +7,7 @@ namespace PupsGame
     public sealed class PianoInteraction : Interactable
     {
         [SerializeField] private AudioClip melody;
-        [SerializeField] private ApartmentBackgroundMusic backgroundMusic;
+        [SerializeField] private SceneBackgroundMusic backgroundMusic;
         [SerializeField] private Sprite[] playingPoses;
         [SerializeField] private Vector2 seat = new(0.18f, 0.43f);
 

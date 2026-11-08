@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PupsGame
 {
-    public sealed class ApartmentBackgroundMusic : MonoBehaviour
+    public sealed class SceneBackgroundMusic : MonoBehaviour
     {
         [SerializeField] private AudioClip track;
         [SerializeField, Range(0f, 1f)] private float volume = 0.28f;

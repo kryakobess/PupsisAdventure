@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Location02.unity
     guid: 5268d990a1b746e29de19e684414c668
+  - enabled: 1
+    path: Assets/Scenes/Location03.unity
+    guid: e0b085d3401849489edcfc11a3594d4f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

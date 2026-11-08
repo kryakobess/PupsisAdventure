@@ -1964,11 +1964,14 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   console: {fileID: 860000313}
+  cutscenes: {fileID: 860000412}
   player: {fileID: 860000003}
   cameraFollow: {fileID: 519420034}
   core: {fileID: 860000346}
   strangerSprite: {fileID: 21300000, guid: 7859583cab3e460eb6a1d1eac26810f6, type: 3}
   alarmShader: {fileID: 4800000, guid: c2310e5c3c3b42628db2047815067d79, type: 3}
+  backgroundMusic: {fileID: 860000413}
+  impactMusic: {fileID: 8300000, guid: 1fad0a246fd84e70bb34941b97455f49, type: 3}
   projectionCenter: {x: 0, y: 2.01}
   projectionSize: {x: 0.82, y: 1.58}
   projectionDialogue:
@@ -1987,6 +1990,10 @@ MonoBehaviour:
     text: "Доктор, ядро краснеет!"
   - speaker: "Доктор"
     text: "Вижу. Нужно удержать ТАРДИС на курсе."
+  controlDialogue:
+  - speaker: "Центр управления"
+    text: "Ручное управление готово. Взять управление?"
+  nextScene: Location03
 --- !u!1 &860000314
 GameObject:
   m_ObjectHideFlags: 0
@@ -2257,8 +2264,9 @@ GameObject:
   m_Component:
   - component: {fileID: 860000411}
   - component: {fileID: 860000412}
+  - component: {fileID: 860000413}
   m_Layer: 0
-  m_Name: TARDIS Opening
+  m_Name: TARDIS Cutscenes
   m_TagString: Untagged
   m_IsActive: 1
 --- !u!4 &860000411
@@ -2291,10 +2299,12 @@ MonoBehaviour:
   temporalConsole: {fileID: 860000313}
   doorway: {x: 0, y: -3.34}
   walkSpeed: 2.4
+  alarmRunSpeed: 4.8
   kurita:
     prefab: {fileID: 100, guid: 119494895eb98f44d957b15544366e33, type: 3}
     entryOffset: -0.33
     station: {x: -4.25, y: -1.8}
+    consoleStation: {x: -5.7, y: -0.65}
     beforeSignals:
     - speaker: "Курита"
       text: "Я побуду у левого пульта. Скажи, если понадобится помощь с волной."
@@ -2307,10 +2317,14 @@ MonoBehaviour:
     afterStranger:
     - speaker: "Курита"
       text: "Он сказал «уже ушли» так, будто знал, что мы там были."
+    afterImpact:
+    - speaker: "Курита"
+      text: "Пытаюсь понять, что нас задело. Если готова, возьми управление на центральном пульте."
   doctor:
     prefab: {fileID: 100, guid: 7daaa38423ff4bbca34f7e3ac233f22d, type: 3}
     entryOffset: 0.33
     station: {x: 4.25, y: -1.8}
+    consoleStation: {x: 5.7, y: -0.65}
     beforeSignals:
     - speaker: "Доктор"
       text: "Начни с правого пульта. Проложи цепь к дешифратору, чтобы на левом экране появилась волна."
@@ -2323,6 +2337,9 @@ MonoBehaviour:
     afterStranger:
     - speaker: "Доктор"
       text: "Кто бы это ни был, он пришёл уже после нас. Я сохраню запись. Надо понять, что он искал."
+    afterImpact:
+    - speaker: "Доктор"
+      text: "Я стабилизирую контуры. Ксюша, центральный пульт готов к ручному управлению."
   openingDialogue:
   - speaker: "Курита"
     text: "Подожди. Мы точно все вошли в одну и ту же будку?"
@@ -2332,6 +2349,20 @@ MonoBehaviour:
     text: "Можно узнать, что там происходит?"
   - speaker: "Доктор"
     text: "Справа направь питание на левый дешифратор и совмести волны. Потом верни питание в центр и восстанови запись."
+--- !u!114 &860000413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a502099534354e8fac379c5e9b99f459, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  track: {fileID: 8300000, guid: e3d86bb6f6cb4fb897c7bb007928a7b9, type: 3}
+  volume: 0.28
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

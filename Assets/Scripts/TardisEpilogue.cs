@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace PupsGame
 {
@@ -7,18 +8,25 @@ namespace PupsGame
     public sealed class TardisEpilogue : MonoBehaviour
     {
         [SerializeField] private TardisTemporalConsole console;
+        [FormerlySerializedAs("opening")]
+        [SerializeField] private TardisCutscenes cutscenes;
         [SerializeField] private PlayerInteraction player;
         [SerializeField] private TopDownCameraFollow cameraFollow;
         [SerializeField] private SpriteRenderer core;
         [SerializeField] private Sprite strangerSprite;
         [SerializeField] private Shader alarmShader;
+        [SerializeField] private SceneBackgroundMusic backgroundMusic;
+        [SerializeField] private AudioClip impactMusic;
         [SerializeField] private Vector2 projectionCenter = new(0f, 2.01f);
         [SerializeField] private Vector2 projectionSize = new(0.82f, 1.58f);
         [SerializeField] private DialogueLine[] projectionDialogue;
         [SerializeField] private DialogueLine[] finalDialogue;
+        [SerializeField] private DialogueLine[] controlDialogue;
+        [SerializeField] private string nextScene = "Location03";
 
         private static readonly int AlarmPulse = Shader.PropertyToID("_AlarmPulse");
         private static readonly Color Hologram = new(0.76f, 0.98f, 1f, 0.82f);
+        private static readonly string[] ControlChoices = { "Взять управление", "Подождать" };
         private SpriteRenderer projection;
         private Material originalMaterial;
         private Material alarmMaterial;
@@ -98,6 +106,9 @@ namespace PupsGame
 
         private IEnumerator Impact()
         {
+            if (backgroundMusic != null)
+                backgroundMusic.PlayTrack(impactMusic);
+
             if (alarmShader != null)
             {
                 originalMaterial = core.sharedMaterial;
@@ -117,8 +128,31 @@ namespace PupsGame
             }
             cameraFollow.SetShakeOffset(Vector2.zero);
             yield return new WaitForSecondsRealtime(0.4f);
-            if (!player.TryShowDialogue(finalDialogue, Finish))
-                Finish();
+            if (!player.TryShowDialogue(finalDialogue, StartHandOff))
+                StartHandOff();
+        }
+
+        private void StartHandOff() => StartCoroutine(HandOff());
+
+        private IEnumerator HandOff()
+        {
+            if (cutscenes != null)
+                yield return cutscenes.SendCrewToConsoles();
+            console.EnableControlMenu(this);
+            Finish();
+        }
+
+        internal void OpenControlMenu(PlayerInteraction interactor)
+        {
+            interactor.TryShowDialogueWithChoices(controlDialogue, ControlChoices, 1, choice =>
+            {
+                if (choice != 0)
+                    return;
+                if (LocationTransition.Load(nextScene))
+                    interactor.BeginActivity();
+                else if (!LocationTransition.IsActive)
+                    interactor.ShowDialogue("Следующая локация недоступна.");
+            });
         }
 
         private void LateUpdate()

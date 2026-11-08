@@ -31,19 +31,19 @@ namespace PupsGame
             },
             new[]
             {
-                (TileKind.Elbow, 1), (TileKind.Elbow, 2), (TileKind.Elbow, 1), (TileKind.Straight, 1), (TileKind.Straight, 1),
-                (TileKind.Straight, 0), (TileKind.Elbow, 0), (TileKind.Elbow, 3), (TileKind.Straight, 2), (TileKind.Elbow, 1),
-                (TileKind.Fork, 0), (TileKind.Elbow, 0), (TileKind.Fork, 2), (TileKind.Parallel, 1), (TileKind.Elbow, 0),
-                (TileKind.Elbow, 3), (TileKind.Elbow, 0), (TileKind.Elbow, 3), (TileKind.Elbow, 3), (TileKind.Elbow, 3),
-                (TileKind.Elbow, 1), (TileKind.Straight, 3), (TileKind.Elbow, 0), (TileKind.Elbow, 2), (TileKind.Straight, 2),
+                (TileKind.Parallel, 1), (TileKind.Elbow, 2), (TileKind.Elbow, 1), (TileKind.Straight, 3), (TileKind.Straight, 1),
+                (TileKind.Fork, 3), (TileKind.Parallel, 2), (TileKind.Parallel, 1), (TileKind.Straight, 3), (TileKind.Parallel, 0),
+                (TileKind.Elbow, 3), (TileKind.Elbow, 2), (TileKind.Straight, 3), (TileKind.Elbow, 0), (TileKind.Straight, 1),
+                (TileKind.Straight, 0), (TileKind.Straight, 3), (TileKind.Elbow, 1), (TileKind.Straight, 2), (TileKind.Straight, 1),
+                (TileKind.Elbow, 0), (TileKind.Parallel, 0), (TileKind.Parallel, 2), (TileKind.Straight, 0), (TileKind.Elbow, 1),
             },
             new[]
             {
-                (TileKind.Straight, 3), (TileKind.Elbow, 1), (TileKind.Straight, 1), (TileKind.Elbow, 2), (TileKind.Elbow, 1),
-                (TileKind.Straight, 2), (TileKind.Elbow, 0), (TileKind.Elbow, 2), (TileKind.Elbow, 0), (TileKind.Elbow, 3),
-                (TileKind.Fork, 0), (TileKind.Straight, 1), (TileKind.Parallel, 1), (TileKind.Elbow, 0), (TileKind.Straight, 1),
-                (TileKind.Elbow, 2), (TileKind.Elbow, 3), (TileKind.Straight, 2), (TileKind.Elbow, 1), (TileKind.Elbow, 0),
-                (TileKind.Straight, 3), (TileKind.Elbow, 2), (TileKind.Elbow, 0), (TileKind.Fork, 0), (TileKind.Elbow, 1),
+                (TileKind.Parallel, 1), (TileKind.Elbow, 1), (TileKind.Elbow, 0), (TileKind.Parallel, 3), (TileKind.Straight, 1),
+                (TileKind.Straight, 0), (TileKind.Straight, 3), (TileKind.Elbow, 2), (TileKind.Straight, 0), (TileKind.Parallel, 0),
+                (TileKind.Elbow, 2), (TileKind.Elbow, 0), (TileKind.Parallel, 1), (TileKind.Parallel, 2), (TileKind.Elbow, 2),
+                (TileKind.Elbow, 0), (TileKind.Elbow, 2), (TileKind.Elbow, 1), (TileKind.Fork, 0), (TileKind.Elbow, 3),
+                (TileKind.Elbow, 1), (TileKind.Elbow, 0), (TileKind.Elbow, 3), (TileKind.Straight, 1), (TileKind.Straight, 0),
             }
         };
 

@@ -41,20 +41,29 @@ namespace PupsGame
         private float dialogueAt;
         private bool fault;
         private bool finalSignalRead;
+        private TardisEpilogue controlMenu;
 
         internal event Action<int> SignalRestored;
 
         private bool SignalAvailable => decoder != null && decoder.HasDecodedSignal;
 
         public override string Prompt => !Powered ? null
+            : controlMenu != null ? "открыть управление"
             : sequence.Completed ? "прочитать восстановленный сигнал"
             : SignalAvailable ? "восстановить последовательность" : base.Prompt;
+
+        internal void EnableControlMenu(TardisEpilogue owner) => controlMenu = owner;
 
         public override void Interact(PlayerInteraction interactor)
         {
             if (!Powered || player != null)
                 return;
 
+            if (controlMenu != null)
+            {
+                controlMenu.OpenControlMenu(interactor);
+                return;
+            }
             if (sequence.Completed)
             {
                 ShowRestoredSignal(interactor);
