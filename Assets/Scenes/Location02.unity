@@ -431,6 +431,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
   m_PrefabInstance: {fileID: 860000001}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &860000003 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 830000266, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+  m_PrefabInstance: {fileID: 860000001}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830000260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f5ebf245aa499eadf86ac93fbf2aac, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1 &860000010
 GameObject:
   m_ObjectHideFlags: 0
@@ -1839,6 +1850,7 @@ GameObject:
   - component: {fileID: 860000313}
   - component: {fileID: 860000346}
   - component: {fileID: 860000347}
+  - component: {fileID: 860000348}
   m_Layer: 0
   m_Name: Time Rotor
   m_TagString: Untagged
@@ -1939,6 +1951,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d77bb07f302485f84c54ad4cb3c16c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &860000348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6654588a35f45aea1df8048d0f7ae4a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  console: {fileID: 860000313}
+  player: {fileID: 860000003}
+  cameraFollow: {fileID: 519420034}
+  core: {fileID: 860000346}
+  strangerSprite: {fileID: 21300000, guid: 7859583cab3e460eb6a1d1eac26810f6, type: 3}
+  alarmShader: {fileID: 4800000, guid: c2310e5c3c3b42628db2047815067d79, type: 3}
+  projectionCenter: {x: 0, y: 2.01}
+  projectionSize: {x: 0.82, y: 1.58}
+  projectionDialogue:
+  - speaker: "Ксюша"
+    text: "Доктор, это он? Тот, кого мы только что слышали?"
+  - speaker: "Доктор"
+    text: "Да. ТАРДИС восстановила изображение из той же записи."
+  - speaker: "Курита"
+    text: "На нём маска. Лица совсем не видно."
+  finalDialogue:
+  - speaker: "Курита"
+    text: "Что это было?!"
+  - speaker: "Доктор"
+    text: "Удар снаружи. Держитесь!"
+  - speaker: "Ксюша"
+    text: "Доктор, ядро краснеет!"
+  - speaker: "Доктор"
+    text: "Вижу. Нужно удержать ТАРДИС на курсе."
 --- !u!1 &860000314
 GameObject:
   m_ObjectHideFlags: 0
@@ -2058,7 +2106,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 860000318}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f8e119b49d545f1a592ffbde13859e7, type: 3}
   m_Name:
@@ -2199,6 +2247,91 @@ SpriteRenderer:
   m_SortingOrder: -200
   m_Sprite: {fileID: 21300000, guid: 29620378be4f476aab570aeb119ba506, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
+--- !u!1 &860000410
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 860000411}
+  - component: {fileID: 860000412}
+  m_Layer: 0
+  m_Name: TARDIS Opening
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &860000411
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000410}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &860000412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37a8639b9218445f92511ec9c358fb64, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  player: {fileID: 860000003}
+  powerPanel: {fileID: 860000321}
+  temporalConsole: {fileID: 860000313}
+  doorway: {x: 0, y: -3.34}
+  walkSpeed: 2.4
+  kurita:
+    prefab: {fileID: 100, guid: 119494895eb98f44d957b15544366e33, type: 3}
+    entryOffset: -0.33
+    station: {x: -4.25, y: -1.8}
+    beforeSignals:
+    - speaker: "Курита"
+      text: "Я побуду у левого пульта. Скажи, если понадобится помощь с волной."
+    afterPiano:
+    - speaker: "Курита"
+      text: "Наше пианино даже отсюда узнаётся. Интересно, что ещё будка успела записать?"
+    afterLanding:
+    - speaker: "Курита"
+      text: "Точно, этот гул я слышал из гостиной. Осталась ещё одна запись, да?"
+    afterStranger:
+    - speaker: "Курита"
+      text: "Он сказал «уже ушли» так, будто знал, что мы там были."
+  doctor:
+    prefab: {fileID: 100, guid: 7daaa38423ff4bbca34f7e3ac233f22d, type: 3}
+    entryOffset: 0.33
+    station: {x: 4.25, y: -1.8}
+    beforeSignals:
+    - speaker: "Доктор"
+      text: "Начни с правого пульта. Проложи цепь к дешифратору, чтобы на левом экране появилась волна."
+    afterPiano:
+    - speaker: "Доктор"
+      text: "Значит, сигнал действительно из вашей квартиры. Питание уже возвращено в центр. Для следующей записи снова направь его налево."
+    afterLanding:
+    - speaker: "Доктор"
+      text: "ТАРДИС записала и собственное приземление. Посмотрим, откуда пришёл третий сигнал."
+    afterStranger:
+    - speaker: "Доктор"
+      text: "Кто бы это ни был, он пришёл уже после нас. Я сохраню запись. Надо понять, что он искал."
+  openingDialogue:
+  - speaker: "Курита"
+    text: "Подожди. Мы точно все вошли в одну и ту же будку?"
+  - speaker: "Доктор"
+    text: "Добро пожаловать в ТАРДИС. Похоже, она поймала три сигнала из вашей квартиры."
+  - speaker: "Ксюша"
+    text: "Можно узнать, что там происходит?"
+  - speaker: "Доктор"
+    text: "Справа направь питание на левый дешифратор и совмести волны. Потом верни питание в центр и восстанови запись."
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2210,3 +2343,4 @@ SceneRoots:
   - {fileID: 860000101}
   - {fileID: 860000301}
   - {fileID: 860000401}
+  - {fileID: 860000411}

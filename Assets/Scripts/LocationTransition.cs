@@ -12,6 +12,8 @@ namespace PupsGame
         private static LocationTransition current;
         private float opacity;
 
+        internal static bool IsActive => current != null;
+
         public static void Load(string sceneName)
         {
             if (current != null)

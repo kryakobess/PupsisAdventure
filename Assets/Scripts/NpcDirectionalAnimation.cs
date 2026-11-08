@@ -41,6 +41,7 @@ namespace PupsGame
         }
 
         internal void FaceRight() => Face(east);
+        internal void FaceLeft() => Face(west);
 
         internal void FaceDown() => Face(south);
 

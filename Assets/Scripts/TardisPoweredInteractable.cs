@@ -8,7 +8,7 @@ namespace PupsGame
         [SerializeField] private bool requiresControlCenterPower;
 
         protected TardisPowerPanel PowerPanel => powerPanel;
-        protected bool Powered => powerPanel != null
+        protected bool Powered => powerPanel != null && powerPanel.isActiveAndEnabled
             && (requiresControlCenterPower ? powerPanel.ControlCenterPowered : powerPanel.DecoderPowered);
         public override string Prompt => Powered ? base.Prompt : null;
 

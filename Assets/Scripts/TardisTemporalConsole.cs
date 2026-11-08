@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -39,6 +40,9 @@ namespace PupsGame
         private float feedbackUntil;
         private float dialogueAt;
         private bool fault;
+        private bool finalSignalRead;
+
+        internal event Action<int> SignalRestored;
 
         private bool SignalAvailable => decoder != null && decoder.HasDecodedSignal;
 
@@ -84,20 +88,29 @@ namespace PupsGame
         private void ShowRestoredSignal(PlayerInteraction interactor)
         {
             int index = PowerPanel.SignalIndex;
-            if (index == TardisPowerCircuit.SignalCount - 1)
+            if (finalSignalRead)
             {
                 interactor.TryShowDialogue(restoredSignal);
                 return;
             }
 
-            DialogueLine[] lines = index == 0 ? pianoSignal : landingSignal;
-            if (!interactor.TryShowDialogue(lines, AdvanceSignal))
-                AdvanceSignal();
+            DialogueLine[] lines = index == 0 ? pianoSignal : index == 1 ? landingSignal : restoredSignal;
+            if (!interactor.TryShowDialogue(lines, FinishSignal))
+                FinishSignal();
         }
 
-        private void AdvanceSignal()
+        private void FinishSignal()
         {
-            int next = PowerPanel.SignalIndex + 1;
+            int restoredCount = PowerPanel.SignalIndex + 1;
+            if (restoredCount < TardisPowerCircuit.SignalCount)
+                AdvanceSignal(restoredCount);
+            else
+                finalSignalRead = true;
+            SignalRestored?.Invoke(restoredCount);
+        }
+
+        private void AdvanceSignal(int next)
+        {
             PowerPanel.PrepareSignal(next);
             decoder.ResetTuning();
             sequence.SetSignal(next);

@@ -36,6 +36,20 @@ namespace PupsGame
             return hasWalkFrames ? WalkPose(GetFacing(heading), elapsed) : appearance.sprite;
         }
 
+        internal void SetFacing(Vector2 heading)
+        {
+            facing = GetFacing(heading);
+            if (hasWalkFrames)
+                appearance.sprite = IdlePose();
+        }
+
+        private Sprite IdlePose()
+        {
+            int index = (int)facing;
+            Sprite idle = idleFrames != null && index < idleFrames.Length ? idleFrames[index] : null;
+            return idle != null ? idle : walkFrames[index * FramesPerDirection + 1];
+        }
+
         private Sprite WalkPose(Facing directionFacing, float elapsed)
         {
             int frame = (int)(elapsed * WalkFramesPerSecond) % FramesPerDirection;
@@ -88,7 +102,6 @@ namespace PupsGame
                 facing = nextFacing;
             }
 
-            int firstFrame = (int)facing * FramesPerDirection;
             bool walking = direction != Vector2.zero && body.linearVelocity.sqrMagnitude > 0.01f;
             if (walking)
             {
@@ -99,9 +112,7 @@ namespace PupsGame
             else
             {
                 walkTime = 0f;
-                int idleIndex = (int)facing;
-                Sprite idle = idleFrames != null && idleIndex < idleFrames.Length ? idleFrames[idleIndex] : null;
-                appearance.sprite = idle != null ? idle : walkFrames[firstFrame + 1];
+                appearance.sprite = IdlePose();
             }
         }
 

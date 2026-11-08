@@ -17,6 +17,7 @@ namespace PupsGame
 
         private PixelPerfectCamera pixelCamera;
         private int normalPixelsPerUnit;
+        private Vector2 shakeOffset;
 
         private void Awake()
         {
@@ -34,6 +35,8 @@ namespace PupsGame
         {
             target = newTarget;
         }
+
+        internal void SetShakeOffset(Vector2 offset) => shakeOffset = offset;
 
         private void LateUpdate()
         {
@@ -55,8 +58,8 @@ namespace PupsGame
                 balconyStreet.enabled = northEdge > indoorNorthEdge;
 
             transform.position = new Vector3(
-                ClampAxis(target.position.x, bounds.min.x, bounds.max.x, halfWidth),
-                ClampAxis(target.position.y + verticalOffset, bounds.min.y, northEdge, halfHeight),
+                ClampAxis(target.position.x, bounds.min.x, bounds.max.x, halfWidth) + shakeOffset.x,
+                ClampAxis(target.position.y + verticalOffset, bounds.min.y, northEdge, halfHeight) + shakeOffset.y,
                 transform.position.z);
         }
 
