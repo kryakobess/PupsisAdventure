@@ -14,7 +14,7 @@ namespace PupsGame
         [SerializeField] private Vector2 livingRoomStop;
         [SerializeField, Min(0.1f)] private float walkSpeed = 1.35f;
         [SerializeField] private DialogueLine[] dialogue;
-        [SerializeField] private string nextScene = "Location02";
+        [SerializeField] private string nextScene = "TardisQuest";
 
         internal void Begin(PlayerInteraction player)
         {

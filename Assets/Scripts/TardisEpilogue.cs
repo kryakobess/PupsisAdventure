@@ -22,7 +22,7 @@ namespace PupsGame
         [SerializeField] private DialogueLine[] projectionDialogue;
         [SerializeField] private DialogueLine[] finalDialogue;
         [SerializeField] private DialogueLine[] controlDialogue;
-        [SerializeField] private string nextScene = "Location03";
+        [SerializeField] private string nextScene = "TardisArcade";
 
         private static readonly int AlarmPulse = Shader.PropertyToID("_AlarmPulse");
         private static readonly Color Hologram = new(0.76f, 0.98f, 1f, 0.82f);

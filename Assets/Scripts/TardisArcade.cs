@@ -112,7 +112,7 @@ namespace PupsGame
             if (tardisSheet == null || enemySheet == null || tardisFrames == null || tardisFrames.Length < 2 ||
                 enemyFrames == null || enemyFrames.Length != EnemyHealth.Length)
             {
-                Debug.LogError("Location03 is missing the arcade sprite sheets or frame rectangles.", this);
+                Debug.LogError("TardisArcade is missing the arcade sprite sheets or frame rectangles.", this);
                 enabled = false;
                 return;
             }

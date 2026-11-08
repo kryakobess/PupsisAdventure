@@ -1993,7 +1993,7 @@ MonoBehaviour:
   controlDialogue:
   - speaker: "Центр управления"
     text: "Ручное управление готово. Взять управление?"
-  nextScene: Location03
+  nextScene: TardisArcade
 --- !u!1 &860000314
 GameObject:
   m_ObjectHideFlags: 0
