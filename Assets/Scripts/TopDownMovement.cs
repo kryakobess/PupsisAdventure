@@ -23,6 +23,16 @@ namespace PupsGame
         private bool hasWalkFrames;
         private bool controlsLocked;
 
+        internal float Speed => speed;
+
+        internal Vector2 LookDirection => (direction == Vector2.zero ? facing : GetFacing(direction)) switch
+        {
+            Facing.West => Vector2.left,
+            Facing.East => Vector2.right,
+            Facing.North => Vector2.up,
+            _ => Vector2.down
+        };
+
         public void SetControlsLocked(bool locked)
         {
             controlsLocked = locked;

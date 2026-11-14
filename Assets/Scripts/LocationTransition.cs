@@ -11,10 +11,15 @@ namespace PupsGame
         private const float FadeInSeconds = 0.65f;
         private static LocationTransition current;
         private float opacity;
+        private Texture2D openingImage;
+        private float openingZoom = 1f;
 
         internal static bool IsActive => current != null;
 
-        public static bool Load(string sceneName)
+        public static bool Load(string sceneName) => Load(sceneName, FadeOutSeconds);
+
+        internal static bool Load(string sceneName, float fadeOutSeconds,
+            Texture2D openingImage = null, float openingSeconds = 0f)
         {
             if (current != null)
                 return false;
@@ -26,14 +31,24 @@ namespace PupsGame
             }
 
             current = new GameObject("Location Transition").AddComponent<LocationTransition>();
+            current.openingImage = openingImage;
             DontDestroyOnLoad(current.gameObject);
-            current.StartCoroutine(current.ChangeScene(sceneName));
+            current.StartCoroutine(current.ChangeScene(sceneName, fadeOutSeconds, openingSeconds));
             return true;
         }
 
-        private IEnumerator ChangeScene(string sceneName)
+        private IEnumerator ChangeScene(string sceneName, float fadeOutSeconds, float openingSeconds)
         {
-            yield return Fade(0f, 1f, FadeOutSeconds);
+            if (openingImage != null)
+            {
+                for (float elapsed = 0f; elapsed < openingSeconds; elapsed += Time.unscaledDeltaTime)
+                {
+                    openingZoom = Mathf.Lerp(1f, 1.14f, Mathf.Clamp01(elapsed / .2f));
+                    yield return null;
+                }
+            }
+            yield return Fade(0f, 1f, fadeOutSeconds);
+            openingImage = null;
             AsyncOperation loading = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
             yield return new WaitForSecondsRealtime(BlackScreenSeconds);
             yield return loading;
@@ -54,14 +69,21 @@ namespace PupsGame
 
         private void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint || opacity <= 0f)
+            if (Event.current.type != EventType.Repaint || (opacity <= 0f && openingImage == null))
                 return;
 
             int depth = GUI.depth;
             Color color = GUI.color;
             GUI.depth = -1000;
+            Rect screen = new Rect(0f, 0f, Screen.width, Screen.height);
+            if (openingImage != null)
+            {
+                GUI.color = Color.white;
+                Vector2 size = screen.size * openingZoom;
+                GUI.DrawTexture(new Rect(screen.center - size * .5f, size), openingImage, ScaleMode.ScaleAndCrop);
+            }
             GUI.color = new Color(0f, 0f, 0f, opacity);
-            GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
+            GUI.DrawTexture(screen, Texture2D.whiteTexture);
             GUI.color = color;
             GUI.depth = depth;
         }

@@ -38,6 +38,12 @@ namespace PupsGame
 
         internal void SetShakeOffset(Vector2 offset) => shakeOffset = offset;
 
+        internal void SetPlayArea(SpriteRenderer area)
+        {
+            playArea = area;
+            Follow();
+        }
+
         private void LateUpdate()
         {
             Follow();

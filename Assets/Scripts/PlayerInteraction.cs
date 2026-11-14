@@ -34,6 +34,7 @@ namespace PupsGame
         private string activityScreenText;
 
         internal Font PixelFont => pixelFont;
+        internal bool IsBusy => busy;
 
         private void Awake()
         {
