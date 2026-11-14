@@ -304,6 +304,8 @@ namespace PupsGame
             body.transform.position = destination.position;
             playerIndoors = floor != forestFloor;
             cameraFollow.SetPlayArea(floor);
+            if (!playerIndoors && cemeteryAngel.gameObject.activeInHierarchy)
+                cemeteryAngel.GetComponent<ForestAngel>().RelocateAfterRoomExit(destination.position);
             yield return null;
             yield return Fade(1, 0);
             player.EndActivity();

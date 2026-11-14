@@ -7,6 +7,7 @@ namespace PupsGame
     {
         private const float CatchDistance = .68f;
         private const float ContactTolerance = .02f;
+        private const float ExitGraceSeconds = 2.5f;
 
         [SerializeField] private ForestQuest quest;
         [SerializeField] private TopDownMovement player;
@@ -29,6 +30,7 @@ namespace PupsGame
         private Vector3 stillScale;
         private Vector2 footprintOffset, footprintSize;
         private float unseenTime, nextSearch;
+        private float resumeAfterExit;
 
         private void Awake()
         {
@@ -50,11 +52,42 @@ namespace PupsGame
             nextSearch = 0f;
         }
 
+        internal void RelocateAfterRoomExit(Vector2 exit)
+        {
+            resumeAfterExit = Time.time + ExitGraceSeconds;
+            unseenTime = 0f;
+            SetPose(stillPose);
+            RefreshObstacles();
+            Physics2D.SyncTransforms();
+
+            const int attempts = 20;
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            for (int i = 0; i < attempts; i++, angle += Mathf.PI * 2f / attempts)
+            {
+                Vector2 candidate = exit + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * Random.Range(12f, 20f);
+                Bounds candidateBounds = appearance.bounds;
+                candidateBounds.center += (Vector3)candidate - transform.position;
+                Vector3 bottomLeft = sceneCamera.WorldToViewportPoint(candidateBounds.min);
+                Vector3 topRight = sceneCamera.WorldToViewportPoint(candidateBounds.max);
+                bool overlapsView = bottomLeft.x < 1.1f && topRight.x > -.1f &&
+                    bottomLeft.y < 1.1f && topRight.y > -.1f;
+                if (overlapsView || !forestFloor.bounds.Contains(candidate) || !CanTravel(candidate, candidate) ||
+                    !navigation.Find(candidate, exit, route))
+                    continue;
+
+                footprint.size = footprintSize - Vector2.one * .04f;
+                transform.position = candidate;
+                Physics2D.SyncTransforms();
+                break;
+            }
+            route.Clear();
+        }
+
         private void FixedUpdate()
         {
             Vector2 origin = transform.position;
             Vector2 target = quest.AngelTarget;
-            if (LocationTransition.IsActive)
+            if (LocationTransition.IsActive || Time.time < resumeAfterExit)
                 return;
 
             bool outdoors = quest.PlayerIsOutdoors;
