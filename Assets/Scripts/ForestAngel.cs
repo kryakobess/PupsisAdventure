@@ -8,7 +8,6 @@ namespace PupsGame
         private const float CatchDistance = .68f;
         private const float ContactTolerance = .05f;
         private const float ExitGraceSeconds = 2.5f;
-        private const float ChaseMusicViewportMargin = .15f;
 
         [SerializeField] private ForestQuest quest;
         [SerializeField] private TopDownMovement player;
@@ -150,15 +149,6 @@ namespace PupsGame
             if (outdoors && !sheltered && (target - next).sqrMagnitude <= CatchDistance * CatchDistance &&
                 HasClearLine(next, target))
                 quest.RestartAfterAngelCatch();
-        }
-
-        private void LateUpdate()
-        {
-            Vector3 screen = sceneCamera.WorldToViewportPoint(appearance.bounds.center);
-            bool inMusicRange = screen.z > 0f &&
-                screen.x >= -ChaseMusicViewportMargin && screen.x <= 1f + ChaseMusicViewportMargin &&
-                screen.y >= -ChaseMusicViewportMargin && screen.y <= 1f + ChaseMusicViewportMargin;
-            quest.SetAngelChaseMusic(quest.PlayerIsOutdoors && inMusicRange);
         }
 
         private bool IsWatched(Vector2 origin, Vector2 target)

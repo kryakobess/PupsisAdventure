@@ -12,6 +12,7 @@ namespace PupsGame
         private const float FadeInSeconds = 0.8f;
         private AudioSource source;
         private bool pianoPlaying;
+        private float trackVolume;
 
         private void Awake()
         {
@@ -20,6 +21,7 @@ namespace PupsGame
             source.loop = loop;
             source.spatialBlend = 0f;
             source.clip = track;
+            trackVolume = volume;
             source.volume = volume;
         }
 
@@ -31,9 +33,10 @@ namespace PupsGame
 
         private void Update()
         {
-            float target = pianoPlaying ? 0f : volume;
+            float target = pianoPlaying ? 0f : trackVolume;
             float fadeSeconds = pianoPlaying ? FadeOutSeconds : FadeInSeconds;
-            source.volume = Mathf.MoveTowards(source.volume, target, Time.unscaledDeltaTime * volume / fadeSeconds);
+            float fadeVolume = Mathf.Max(source.volume, trackVolume);
+            source.volume = Mathf.MoveTowards(source.volume, target, Time.unscaledDeltaTime * fadeVolume / fadeSeconds);
         }
 
         internal void SetPianoPlaying(bool playing)
@@ -41,9 +44,13 @@ namespace PupsGame
             pianoPlaying = playing;
         }
 
-        internal void PlayTrack(AudioClip nextTrack)
+        internal void PlayTrack(AudioClip nextTrack, float? volumeOverride = null)
         {
-            if (nextTrack == null || source.clip == nextTrack)
+            if (nextTrack == null)
+                return;
+
+            trackVolume = volumeOverride.HasValue ? Mathf.Clamp01(volumeOverride.Value) : volume;
+            if (source.clip == nextTrack)
                 return;
 
             source.Stop();

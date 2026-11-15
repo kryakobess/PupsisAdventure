@@ -86,6 +86,7 @@ namespace PupsGame
         };
 
         private const string ShedCode = "8520";
+        private const float AngelChaseVolume = .6f;
         private PowerState power;
         private ActionId lastPickup;
         private bool metAlice;
@@ -103,10 +104,10 @@ namespace PupsGame
         internal bool PlayerIsOutdoors => !playerIndoors;
         internal Vector2 AngelTarget => playerIndoors ? exteriorDoor : body.position;
 
-        internal void SetAngelChaseMusic(bool playing)
+        private void UpdateAngelChaseMusic()
         {
-            if (playing)
-                backgroundMusic?.PlayTrack(angelChaseTrack);
+            if (!playerIndoors && power == PowerState.Blackout && cemeteryAngel.gameObject.activeInHierarchy)
+                backgroundMusic?.PlayTrack(angelChaseTrack, AngelChaseVolume);
             else
                 backgroundMusic?.RestoreTrack();
         }
@@ -152,7 +153,7 @@ namespace PupsGame
             kurita.GetComponent<TopDownDepthSort>().enabled = false;
             kurita.GetComponent<SpriteRenderer>().sortingOrder = 12000;
             Vector2 secondDoor = (Vector2)secondTardis.position + Vector2.down * 0.12f;
-            yield return Walk(stranger, secondDoor, 2f, kurita);
+            yield return Walk(stranger, secondDoor, 1.25f, kurita);
             kurita.gameObject.SetActive(false);
             stranger.gameObject.SetActive(false);
             secondTardisSprite.sprite = closedTardis;
@@ -164,7 +165,21 @@ namespace PupsGame
             }
             secondTardis.gameObject.SetActive(false);
             bloodyJohnSignature.transform.position = secondTardis.position;
+            SpriteRenderer signature = bloodyJohnSignature.GetComponent<SpriteRenderer>();
+            Color revealedColor = signature.color;
+            Color fadingColor = revealedColor;
+            fadingColor.a = 0f;
+            signature.color = fadingColor;
             bloodyJohnSignature.SetActive(true);
+            const float signatureFadeSeconds = 1f;
+            for (float elapsed = 0f; elapsed < signatureFadeSeconds; elapsed += Time.deltaTime)
+            {
+                fadingColor.a = Mathf.SmoothStep(0f, revealedColor.a, elapsed / signatureFadeSeconds);
+                signature.color = fadingColor;
+                yield return null;
+            }
+            signature.color = revealedColor;
+
             doctor.rotation = doctorRotation;
             heroine.transform.localScale = normalScale;
             movement.SetFacing(Vector2.left);
@@ -479,8 +494,7 @@ namespace PupsGame
             bool pursuitActive = state == PowerState.Blackout && (hasKey || hasFuel);
             cemeteryAngel.gameObject.SetActive(pursuitActive);
             plazaAngel.gameObject.SetActive(lightsOn);
-            if (state == PowerState.Restored)
-                backgroundMusic?.RestoreTrack();
+            UpdateAngelChaseMusic();
         }
 
         private void Enter(Room room)
@@ -499,8 +513,7 @@ namespace PupsGame
             body.transform.position = destination.position;
             playerIndoors = floor != forestFloor;
             cameraFollow.SetPlayArea(floor);
-            if (playerIndoors)
-                backgroundMusic?.RestoreTrack();
+            UpdateAngelChaseMusic();
             if (!playerIndoors && cemeteryAngel.gameObject.activeInHierarchy)
                 cemeteryAngel.GetComponent<ForestAngel>().RelocateAfterRoomExit(destination.position);
             yield return null;
