@@ -19,7 +19,7 @@ namespace PupsGame
         public static bool Load(string sceneName) => Load(sceneName, FadeOutSeconds);
 
         internal static bool Load(string sceneName, float fadeOutSeconds,
-            Texture2D openingImage = null, float openingSeconds = 0f)
+            Texture2D openingImage = null, float openingSeconds = 0f, AudioClip openingSound = null)
         {
             if (current != null)
                 return false;
@@ -33,14 +33,22 @@ namespace PupsGame
             current = new GameObject("Location Transition").AddComponent<LocationTransition>();
             current.openingImage = openingImage;
             DontDestroyOnLoad(current.gameObject);
-            current.StartCoroutine(current.ChangeScene(sceneName, fadeOutSeconds, openingSeconds));
+            current.StartCoroutine(current.ChangeScene(sceneName, fadeOutSeconds, openingSeconds, openingSound));
             return true;
         }
 
-        private IEnumerator ChangeScene(string sceneName, float fadeOutSeconds, float openingSeconds)
+        private IEnumerator ChangeScene(string sceneName, float fadeOutSeconds, float openingSeconds, AudioClip openingSound)
         {
             if (openingImage != null)
             {
+                if (openingSound != null)
+                {
+                    AudioSource audio = gameObject.AddComponent<AudioSource>();
+                    audio.playOnAwake = false;
+                    audio.spatialBlend = 0f;
+                    audio.PlayOneShot(openingSound);
+                }
+
                 for (float elapsed = 0f; elapsed < openingSeconds; elapsed += Time.unscaledDeltaTime)
                 {
                     openingZoom = Mathf.Lerp(1f, 1.14f, Mathf.Clamp01(elapsed / .2f));

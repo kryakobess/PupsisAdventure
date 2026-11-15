@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -28,15 +29,21 @@ namespace PupsGame
         [SerializeField] private PlayerInteraction player;
         [SerializeField] private TopDownCameraFollow cameraFollow;
         [SerializeField] private SpriteRenderer forestFloor;
+        [SerializeField] private SceneBackgroundMusic backgroundMusic;
+        [SerializeField] private AudioClip angelChaseTrack;
+        [SerializeField] private AudioClip angelJumpScareSound;
         [SerializeField] private Room guardhouse, generatorHouse, shed;
         [SerializeField] private Transform kurita, doctor, stranger, crashedTardis, secondTardis;
         [SerializeField] private SpriteRenderer secondTardisSprite;
+        [SerializeField] private GameObject bloodyJohnSignature;
         [SerializeField] private Sprite closedTardis, openTardis, seatedHeroine;
         [SerializeField] private Sprite unconsciousKurita;
         [SerializeField] private SpriteRenderer crashedTardisSprite;
         [SerializeField] private Transform plazaAngel, cemeteryAngel;
         [SerializeField] private Collider2D gateBarrier;
         [SerializeField] private SpriteRenderer gate;
+        [SerializeField] private Transform alice, scooter;
+        [SerializeField] private GameObject scooterRiders;
         [SerializeField] private Light2D[] switchedLights, permanentLights;
         [SerializeField] private SpriteRenderer[] switchedLanterns;
         [SerializeField] private DialogueLine[] crashDialogue =
@@ -50,13 +57,38 @@ namespace PupsGame
             new("Компьютер", "Северные ворота. Ошибка питания. Резервный генератор находится в юго-западной постройке."),
             new("Ксюша", "Если открыть генераторную, можно вернуть свет и запитать ворота.")
         };
-        [SerializeField] private DialogueLine[] roadDialogue =
+        [SerializeField] private DialogueLine[] aliceAtGate =
         {
-            new("Ксюша", "Дорога... Интересно, куда она ведёт?")
+            new("Алиса", "Эй, ты меня слышишь? Я Алиса Авриль. Подъехала с дороги, а ворота заклинило."),
+            new("Ксюша", "Мне нужно выбраться отсюда. Сможешь подождать?"),
+            new("Алиса", "Конечно. Мотороллер рядом. Поищи, откуда сюда подаётся ток.")
+        };
+        [SerializeField] private DialogueLine[] aliceAfterKey =
+        {
+            new("Ксюша", "Нашла ключ на кладбище. Кажется, он от сторожки."),
+            new("Алиса", "Загляни туда. Сторож мог оставить что-нибудь про питание ворот.")
+        };
+        [SerializeField] private DialogueLine[] aliceAfterCrowbar =
+        {
+            new("Ксюша", "В сторожке нашлась монтировка."),
+            new("Алиса", "Попробуй поддеть ей дверь генераторной. Я буду здесь.")
+        };
+        [SerializeField] private DialogueLine[] aliceAfterFuel =
+        {
+            new("Ксюша", "Я нашла канистру с бензином."),
+            new("Алиса", "Если генератор ещё цел, заправь его. Когда ворота откроются, уедем по дороге.")
+        };
+        [SerializeField] private DialogueLine[] aliceDeparture =
+        {
+            new("Алиса", "Ворота открылись! Ксюша, сюда, к мотороллеру."),
+            new("Ксюша", "Ты знаешь, куда ведёт эта дорога?"),
+            new("Алиса", "На восток, к шоссе. Садись сзади и держись крепче.")
         };
 
         private const string ShedCode = "8520";
         private PowerState power;
+        private ActionId lastPickup;
+        private bool metAlice;
         private bool hasKey, hasCrowbar, hasFuel, shedUnlocked, gateOpened, onRoad, enteringRoom, keypad;
         private bool playerIndoors;
         private Vector2 exteriorDoor;
@@ -68,12 +100,20 @@ namespace PupsGame
 
         internal bool AngelCanMove => !onRoad && !player.IsBusy;
         internal bool PlayerIsOutdoors => !playerIndoors;
-        internal Vector2 AngelTarget => playerIndoors ? exteriorDoor : (Vector2)player.transform.position;
+        internal Vector2 AngelTarget => playerIndoors ? exteriorDoor : body.position;
+
+        internal void SetAngelChaseMusic(bool playing)
+        {
+            if (playing)
+                backgroundMusic?.PlayTrack(angelChaseTrack);
+            else
+                backgroundMusic?.RestoreTrack();
+        }
 
         internal void RestartAfterAngelCatch()
         {
             Texture2D angelJumpScare = Resources.Load<Texture2D>("Forest/AngelJumpScare");
-            if (LocationTransition.Load(gameObject.scene.name, .35f, angelJumpScare, .65f))
+            if (LocationTransition.Load(gameObject.scene.name, .35f, angelJumpScare, .65f, angelJumpScareSound))
                 player.BeginActivity();
         }
 
@@ -122,6 +162,8 @@ namespace PupsGame
                 yield return null;
             }
             secondTardis.gameObject.SetActive(false);
+            bloodyJohnSignature.transform.position = secondTardis.position;
+            bloodyJohnSignature.SetActive(true);
             doctor.rotation = doctorRotation;
             heroine.transform.localScale = normalScale;
             movement.SetFacing(Vector2.left);
@@ -172,6 +214,8 @@ namespace PupsGame
             if ((action == ActionId.Road && (!gateOpened || onRoad)) ||
                 (action == ActionId.NorthGate && gateOpened))
                 return null;
+            if (action == ActionId.NorthGate && metAlice && power != PowerState.Restored)
+                return "поговорить с Алисой";
             return prompt;
         }
 
@@ -182,27 +226,26 @@ namespace PupsGame
             switch (action)
             {
                 case ActionId.NorthGate:
-                    if (power == PowerState.Mains)
-                    {
+                    movement.SetFacing(Vector2.up);
+                    bool lightsFailed = power == PowerState.Mains;
+                    if (lightsFailed)
                         SetPower(PowerState.Blackout);
-                        Say("Заклинило... И фонари погасли. Нужно вернуть электричество.");
-                    }
-                    else if (power == PowerState.Restored)
+                    if (power == PowerState.Restored)
                     {
                         gateOpened = true;
                         gateBarrier.enabled = false;
                         gate.enabled = false;
-                        cemeteryAngel.GetComponent<ForestAngel>().RefreshObstacles();
-                        Say("Ворота открылись. Теперь можно выйти на дорогу.");
+                        StartDeparture();
                     }
                     else
-                        Say("Без электричества ворота не откроются.");
+                        TalkToAlice(lightsFailed);
                     break;
                 case ActionId.GuardNote:
                     Read("Ключ от сторожки оставил на кладбище, за дальней решёткой, у правого ряда могил.");
                     break;
                 case ActionId.GraveKey:
                     hasKey = true;
+                    lastPickup = action;
                     interaction.SetActive(false);
                     if (power == PowerState.Mains)
                     {
@@ -211,7 +254,7 @@ namespace PupsGame
                         break;
                     }
                     if (power == PowerState.Blackout)
-                        cemeteryAngel.gameObject.SetActive(true);
+                        SetPower(PowerState.Blackout);
                     Say("Ключ от сторожки. Странно... за оградой кто-то стоит?");
                     break;
                 case ActionId.GuardDoor:
@@ -223,6 +266,7 @@ namespace PupsGame
                     break;
                 case ActionId.Crowbar:
                     hasCrowbar = true;
+                    lastPickup = action;
                     interaction.SetActive(false);
                     Say("Монтировка. Ею можно вскрыть дверь генераторной.");
                     break;
@@ -259,21 +303,106 @@ namespace PupsGame
                     break;
                 case ActionId.Fuel:
                     hasFuel = true;
+                    lastPickup = action;
                     interaction.SetActive(false);
-                    Say("В канистре ещё есть бензин. Отнесу его к генератору.");
+                    bool fuelCausedBlackout = power == PowerState.Mains;
+                    if (power != PowerState.Restored)
+                        SetPower(PowerState.Blackout);
+                    Say(fuelCausedBlackout
+                        ? "В канистре есть бензин... Стой, почему фонари погасли?"
+                        : "В канистре ещё есть бензин. Отнесу его к генератору.");
                     break;
                 case ActionId.LeaveGuard: Exit(guardhouse); break;
                 case ActionId.LeaveGenerator: Exit(generatorHouse); break;
                 case ActionId.LeaveShed: Exit(shed); break;
                 case ActionId.Road:
-                    onRoad = true;
-                    player.TryShowDialogue(roadDialogue);
+                    StartDeparture();
                     break;
             }
         }
 
         private void Read(string text) => player.TryShowDialogue(new[] { new DialogueLine("Записка", text) });
         private void Say(string text) => player.TryShowDialogue(new[] { new DialogueLine("Ксюша", text) });
+
+        private void TalkToAlice(bool lightsFailed)
+        {
+            DialogueLine[] progress = lastPickup switch
+            {
+                ActionId.GraveKey => aliceAfterKey,
+                ActionId.Crowbar => aliceAfterCrowbar,
+                ActionId.Fuel => aliceAfterFuel,
+                _ => Array.Empty<DialogueLine>()
+            };
+
+            var lines = new List<DialogueLine>();
+            if (lightsFailed)
+                lines.Add(new DialogueLine("Ксюша", "Заклинило... И фонари погасли."));
+            if (!metAlice)
+                lines.AddRange(aliceAtGate);
+            else if (progress.Length == 0)
+                lines.Add(new DialogueLine("Алиса", "Я всё ещё здесь. Проверь сторожку или поищи генератор."));
+            lines.AddRange(progress);
+            metAlice = player.TryShowDialogue(lines.ToArray()) || metAlice;
+        }
+
+        private void StartDeparture()
+        {
+            if (!onRoad && player.TryShowDialogue(aliceDeparture, () => StartCoroutine(DepartByScooter())))
+                onRoad = true;
+        }
+
+        private IEnumerator DepartByScooter()
+        {
+            player.BeginActivity();
+            body.simulated = false;
+
+            Vector2 road = scooter.position;
+            Transform ksyusha = player.transform;
+            yield return WalkToScooter(ksyusha, new Vector2(0f, ksyusha.position.y));
+            yield return WalkToScooter(ksyusha, new Vector2(0f, road.y - .03f));
+            Coroutine aliceApproach = StartCoroutine(WalkToScooter(alice, road + new Vector2(.24f, .13f)));
+            yield return WalkToScooter(ksyusha, road + new Vector2(-.58f, -.03f));
+            yield return aliceApproach;
+            yield return new WaitForSeconds(.18f);
+
+            alice.gameObject.SetActive(false);
+            heroine.enabled = false;
+            scooterRiders.SetActive(true);
+            cameraFollow.SetTarget(scooter);
+            yield return new WaitForSeconds(.22f);
+            float endX = forestFloor.bounds.max.x + 2f;
+            float speed = 0f;
+            while (scooter.position.x < endX)
+            {
+                speed = Mathf.MoveTowards(speed, 10f, 7f * Time.deltaTime);
+                scooter.position += Vector3.right * (speed * Time.deltaTime);
+                yield return null;
+            }
+
+            yield return Fade(0f, 1f, .8f);
+        }
+
+        private IEnumerator WalkToScooter(Transform actor, Vector2 destination)
+        {
+            Vector2 origin = actor.position;
+            Vector2 heading = destination - origin;
+            if (heading.sqrMagnitude <= .0001f)
+                yield break;
+
+            bool isHeroine = actor == player.transform;
+            float duration = heading.magnitude / 1.9f;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+            {
+                float progress = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                actor.position = Vector2.Lerp(origin, destination, progress);
+                if (isHeroine)
+                    heroine.sprite = movement.GetWalkPose(heading, progress * duration);
+                yield return null;
+            }
+            actor.position = destination;
+            if (isHeroine)
+                movement.SetFacing(heading);
+        }
 
         private void SetPower(PowerState state)
         {
@@ -283,9 +412,11 @@ namespace PupsGame
                 light.enabled = lightsOn;
             foreach (SpriteRenderer lantern in switchedLanterns)
                 lantern.color = lightsOn ? Color.white : new Color(.56f, .59f, .64f);
-            plazaAngel.gameObject.SetActive(state == PowerState.Mains);
-            if (state == PowerState.Blackout && hasKey)
-                cemeteryAngel.gameObject.SetActive(true);
+            bool pursuitActive = state == PowerState.Blackout && (hasKey || hasFuel);
+            cemeteryAngel.gameObject.SetActive(pursuitActive);
+            plazaAngel.gameObject.SetActive(lightsOn);
+            if (state == PowerState.Restored)
+                backgroundMusic?.RestoreTrack();
         }
 
         private void Enter(Room room)
@@ -304,6 +435,8 @@ namespace PupsGame
             body.transform.position = destination.position;
             playerIndoors = floor != forestFloor;
             cameraFollow.SetPlayArea(floor);
+            if (playerIndoors)
+                backgroundMusic?.RestoreTrack();
             if (!playerIndoors && cemeteryAngel.gameObject.activeInHierarchy)
                 cemeteryAngel.GetComponent<ForestAngel>().RelocateAfterRoomExit(destination.position);
             yield return null;
@@ -312,9 +445,8 @@ namespace PupsGame
             enteringRoom = false;
         }
 
-        private IEnumerator Fade(float from, float to)
+        private IEnumerator Fade(float from, float to, float seconds = .22f)
         {
-            const float seconds = .22f;
             for (float time = 0; time < seconds; time += Time.unscaledDeltaTime)
             {
                 player.SetActivityScreen(Mathf.Lerp(from, to, time / seconds));

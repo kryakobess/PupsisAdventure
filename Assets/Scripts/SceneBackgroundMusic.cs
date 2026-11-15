@@ -62,6 +62,8 @@ namespace PupsGame
             source.Play();
         }
 
+        internal void RestoreTrack() => PlayTrack(track);
+
         private void OnDisable()
         {
             source.Stop();
