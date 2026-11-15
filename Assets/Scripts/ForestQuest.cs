@@ -97,6 +97,7 @@ namespace PupsGame
         private TopDownMovement movement;
         private Rigidbody2D body;
         private SpriteRenderer heroine;
+        private readonly List<Sprite> gateSections = new();
 
         internal bool AngelCanMove => !onRoad && !player.IsBusy;
         internal bool PlayerIsOutdoors => !playerIndoors;
@@ -232,10 +233,8 @@ namespace PupsGame
                         SetPower(PowerState.Blackout);
                     if (power == PowerState.Restored)
                     {
-                        gateOpened = true;
-                        gateBarrier.enabled = false;
-                        gate.enabled = false;
-                        StartDeparture();
+                        if (!gateOpened && !player.IsBusy)
+                            StartCoroutine(OpenNorthGate());
                     }
                     else
                         TalkToAlice(lightsFailed);
@@ -349,6 +348,71 @@ namespace PupsGame
         {
             if (!onRoad && player.TryShowDialogue(aliceDeparture, () => StartCoroutine(DepartByScooter())))
                 onRoad = true;
+        }
+
+        private IEnumerator OpenNorthGate()
+        {
+            player.BeginActivity();
+
+            // Split the original 158 px sprite at the posts and where the leaves meet.
+            const int leftHinge = 43, center = 88, rightHinge = 132;
+            int width = Mathf.RoundToInt(gate.sprite.rect.width);
+            CreateGateSection("West post", 0, leftHinge, 0, gate.sortingOrder + 1);
+            CreateGateSection("East post", rightHinge, width, 0, gate.sortingOrder + 1);
+            Transform westLeaf = CreateGateSection("West leaf", leftHinge, center, 0, gate.sortingOrder);
+            Transform eastLeaf = CreateGateSection("East leaf", center, rightHinge, 1, gate.sortingOrder);
+            gate.enabled = false;
+
+            // Tilt the rotation axis into the view so the doors swing along the ground.
+            const float axisTilt = 55f;
+            Quaternion upright = Quaternion.Euler(axisTilt, 0f, 0f);
+            Vector3 leafScale = new(1f, 1f / Mathf.Cos(axisTilt * Mathf.Deg2Rad), 1f);
+            westLeaf.localScale = leafScale;
+            eastLeaf.localScale = leafScale;
+
+            const float duration = 1.25f;
+            const float openAngle = 82f;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+            {
+                float angle = Mathf.SmoothStep(0f, openAngle, elapsed / duration);
+                westLeaf.localRotation = upright * Quaternion.Euler(0f, -angle, 0f);
+                eastLeaf.localRotation = upright * Quaternion.Euler(0f, angle, 0f);
+                yield return null;
+            }
+            westLeaf.localRotation = upright * Quaternion.Euler(0f, -openAngle, 0f);
+            eastLeaf.localRotation = upright * Quaternion.Euler(0f, openAngle, 0f);
+
+            gateBarrier.enabled = false;
+            gateOpened = true;
+            player.EndActivity();
+            StartDeparture();
+        }
+
+        private Transform CreateGateSection(string name, int left, int right, float pivotX, int order)
+        {
+            Sprite source = gate.sprite;
+            Rect rect = source.rect;
+            float width = right - left;
+            Vector2 pivot = new(pivotX, source.pivot.y / rect.height);
+            Sprite section = Sprite.Create(source.texture, new Rect(rect.x + left, rect.y, width, rect.height),
+                pivot, source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            gateSections.Add(section);
+
+            SpriteRenderer renderer = new GameObject(name).AddComponent<SpriteRenderer>();
+            renderer.transform.SetParent(gate.transform, false);
+            renderer.transform.localPosition = Vector3.right * ((left + width * pivotX - source.pivot.x) / source.pixelsPerUnit);
+            renderer.sprite = section;
+            renderer.sharedMaterial = gate.sharedMaterial;
+            renderer.color = gate.color;
+            renderer.sortingLayerID = gate.sortingLayerID;
+            renderer.sortingOrder = order;
+            return renderer.transform;
+        }
+
+        private void OnDestroy()
+        {
+            foreach (Sprite section in gateSections)
+                Destroy(section);
         }
 
         private IEnumerator DepartByScooter()
