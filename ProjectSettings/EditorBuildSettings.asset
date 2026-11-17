@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Location04.unity
     guid: 147b1b0857174bdcb7ef7a4cc4eab9af
+  - enabled: 1
+    path: Assets/Scenes/ScooterRide.unity
+    guid: a5f91391b48857bb9c6d61d6c734fe51
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -458,7 +458,7 @@ namespace PupsGame
                 yield return null;
             }
 
-            yield return Fade(0f, 1f, .8f);
+            LocationTransition.Load("ScooterRide", .8f);
         }
 
         private IEnumerator WalkToScooter(Transform actor, Vector2 destination)
