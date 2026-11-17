@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,6 +12,7 @@ namespace PupsGame
         [SerializeField] private Texture2D nightForest, dawnForest, snowyForest;
         [SerializeField] private Sprite scooter, alice, ksyusha, cow, sheep, ramp;
         [SerializeField] private Font pixelFont;
+        [SerializeField] private string nextScene = "Location06";
         [SerializeField] private DialogueLine[] endingDialogue =
         {
             new("Ксюша", "Снег... Когда мы выехали из леса, его ещё не было."),
@@ -18,7 +20,7 @@ namespace PupsGame
             new("Ксюша", "Спасибо, что дождалась меня у ворот."),
             new("Алиса", "Хорошо, что ты выбралась. Давай посмотрим, куда приведёт эта дорога.")
         };
-        private const float EndingDialogueTime = 210f;
+        private const float EndingDialogueTime = 200f;
 
         private const float HalfWidth = 1280f / 192f, HalfHeight = 720f / 192f;
         private const float RoadBottom = -2.67f, RoadTop = .13f, RoadCenter = (RoadBottom + RoadTop) / 2f;
@@ -108,10 +110,11 @@ namespace PupsGame
                 return;
 
             Keyboard keyboard = Keyboard.current;
-            if (finished || lives == 0)
+            if (finished)
+                return;
+            if (lives == 0)
             {
-                if ((finished && keyboard?.rKey.wasPressedThisFrame == true) ||
-                    (lives == 0 && (restartIn -= Time.deltaTime) <= 0f))
+                if ((restartIn -= Time.deltaTime) <= 0f)
                 {
                     ResetRide();
                     music?.RestartTrack();
@@ -160,7 +163,26 @@ namespace PupsGame
             {
                 dialogueIndex = -1;
                 finished = true;
+                StartCoroutine(Depart());
             }
+        }
+
+        private IEnumerator Depart()
+        {
+            velocity = Vector2.zero;
+            float departureSpeed = 0f;
+            while (position.x < HalfWidth + 2.5f)
+            {
+                float dt = Time.deltaTime;
+                departureSpeed = Mathf.MoveTowards(departureSpeed, 5.5f, 3f * dt);
+                position.x += departureSpeed * dt;
+                position.y = Mathf.MoveTowards(position.y, RoadCenter, .65f * dt);
+                elapsed += dt;
+                distance += speed * dt;
+                DrawRide();
+                yield return null;
+            }
+            LocationTransition.Load(nextScene, 1.5f);
         }
 
         private static int Axis(bool positive, bool negative) => (positive ? 1 : 0) - (negative ? 1 : 0);
@@ -397,8 +419,6 @@ namespace PupsGame
                 GUI.Label(new Rect(166, 570, 948, 76), line.Text, dialogueStyle);
                 GUI.Label(new Rect(166, 649, 948, 27), "E / Пробел — дальше", hud);
             }
-            else if (finished)
-                Banner(new Rect(390, 294, 500, 110), "Участок пройден\nR — проехать заново");
             else if (lives == 0)
                 Banner(new Rect(390, 315, 500, 72), "Возвращаемся к началу");
 

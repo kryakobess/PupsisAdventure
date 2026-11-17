@@ -421,6 +421,7 @@ MonoBehaviour:
   sheep: {fileID: 21300000, guid: 644757de581156d2846eb7b606628005, type: 3}
   ramp: {fileID: 21300000, guid: 1eef70a64eb55a6782b0207c25b1c860, type: 3}
   pixelFont: {fileID: 12800000, guid: 6820b4ceceb748c9bc3269f640bee3b1, type: 3}
+  nextScene: Location06
   endingDialogue:
   - speaker: "Ксюша"
     text: "Снег... Когда мы выехали из леса, его ещё не было."
