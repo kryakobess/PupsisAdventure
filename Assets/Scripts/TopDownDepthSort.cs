@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace PupsGame
 {
@@ -7,16 +8,23 @@ namespace PupsGame
     public sealed class TopDownDepthSort : MonoBehaviour
     {
         private SpriteRenderer spriteRenderer;
+        private SortingGroup sortingGroup;
+        internal int? OrderOverride { get; set; }
 
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
+            sortingGroup = GetComponent<SortingGroup>();
         }
 
         private void LateUpdate()
         {
             // The transform sits at the character's feet or at the prop's footprint.
-            spriteRenderer.sortingOrder = 1000 - Mathf.RoundToInt(transform.position.y * 256f);
+            int order = OrderOverride ?? 1000 - Mathf.RoundToInt(transform.position.y * 256f);
+            if (sortingGroup != null)
+                sortingGroup.sortingOrder = order;
+            else
+                spriteRenderer.sortingOrder = order;
         }
     }
 }

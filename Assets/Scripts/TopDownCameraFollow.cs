@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.Serialization;
@@ -18,6 +19,8 @@ namespace PupsGame
         private PixelPerfectCamera pixelCamera;
         private int normalPixelsPerUnit;
         private Vector2 shakeOffset;
+        private Vector3 panOrigin;
+        private float panWeight = 1f;
 
         private void Awake()
         {
@@ -34,6 +37,19 @@ namespace PupsGame
         internal void SetTarget(Transform newTarget)
         {
             target = newTarget;
+            panWeight = 1f;
+        }
+
+        internal IEnumerator PanTo(Transform from, Transform to, float seconds)
+        {
+            panOrigin = from.position;
+            target = to;
+            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            {
+                panWeight = Mathf.SmoothStep(0f, 1f, elapsed / seconds);
+                yield return null;
+            }
+            panWeight = 1f;
         }
 
         internal void SetShakeOffset(Vector2 offset) => shakeOffset = offset;
@@ -63,9 +79,10 @@ namespace PupsGame
             if (balconyStreet != null)
                 balconyStreet.enabled = northEdge > indoorNorthEdge;
 
+            Vector3 focus = Vector3.Lerp(panOrigin, target.position, panWeight);
             transform.position = new Vector3(
-                ClampAxis(target.position.x, bounds.min.x, bounds.max.x, halfWidth) + shakeOffset.x,
-                ClampAxis(target.position.y + verticalOffset, bounds.min.y, northEdge, halfHeight) + shakeOffset.y,
+                ClampAxis(focus.x, bounds.min.x, bounds.max.x, halfWidth) + shakeOffset.x,
+                ClampAxis(focus.y + verticalOffset, bounds.min.y, northEdge, halfHeight) + shakeOffset.y,
                 transform.position.z);
         }
 

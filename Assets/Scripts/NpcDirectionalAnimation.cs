@@ -13,12 +13,15 @@ namespace PupsGame
         [SerializeField, Min(0.1f)] private float framesPerSecond = 8f;
 
         private const int WalkFrameCount = 4;
+        private const float StopDelay = .10f;
+        private const float TurnRatio = 1.15f;
         private SpriteRenderer appearance;
         private Transform player;
         private int normalOrder;
         private Sprite[] facing;
         private Vector2 previousPosition;
         private float walkTime;
+        private float stillTime;
 
         private void Awake()
         {
@@ -38,6 +41,7 @@ namespace PupsGame
         {
             previousPosition = transform.position;
             walkTime = 0f;
+            stillTime = StopDelay;
         }
 
         internal void FaceRight() => Face(east);
@@ -50,6 +54,7 @@ namespace PupsGame
             facing = direction;
             previousPosition = transform.position;
             walkTime = 0f;
+            stillTime = StopDelay;
             ShowFrame(0);
         }
 
@@ -64,18 +69,24 @@ namespace PupsGame
 
             if (displacement.sqrMagnitude <= 0.000001f)
             {
-                walkTime = 0f;
-                ShowFrame(0);
+                stillTime += Time.deltaTime;
+                if (stillTime >= StopDelay)
+                {
+                    walkTime = 0f;
+                    ShowFrame(0);
+                }
                 return;
             }
 
-            Sprite[] nextFacing = Mathf.Abs(displacement.x) >= Mathf.Abs(displacement.y)
+            float x = Mathf.Abs(displacement.x);
+            float y = Mathf.Abs(displacement.y);
+            bool horizontal = stillTime >= StopDelay
+                ? x >= y
+                : facing == west || facing == east ? x * TurnRatio >= y : x >= y * TurnRatio;
+            facing = horizontal
                 ? (displacement.x > 0f ? east : west)
                 : (displacement.y > 0f ? north : south);
-            if (nextFacing != facing)
-                walkTime = 0f;
-
-            facing = nextFacing;
+            stillTime = 0f;
             ShowFrame(1 + (int)(walkTime * framesPerSecond) % WalkFrameCount);
             walkTime = Mathf.Repeat(walkTime + Time.deltaTime, WalkFrameCount / framesPerSecond);
         }

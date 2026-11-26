@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PupsGame
@@ -16,19 +17,36 @@ namespace PupsGame
             new("Ксюша", "Как тихо... И всё вокруг в снегу. Где мы?"),
             new("Алиса", "В Муми-долине. Видишь синий дом за рекой? Там живут мои знакомые."),
             new("Ксюша", "У них горит свет. Может, они помогут нам?"),
-            new("Алиса", "Давай узнаем. Перейди через мост и иди по тропинке. Я пока оставлю мотоцикл здесь.")
+            new("Алиса", "Оставим мотоцикл здесь. Веди к мостику, я пойду за тобой.")
         };
 
+        private const float FollowDistance = 1.3f;
+        private const float ResumeFollowDistance = 1.5f;
+        private readonly ContactFilter2D solids = new() { useTriggers = false };
+        private readonly List<Vector2> route = new();
+        private readonly List<Collider2D> overlaps = new();
+        private readonly List<RaycastHit2D> hits = new();
         private TopDownMovement movement;
         private Rigidbody2D body;
+        private Rigidbody2D aliceBody;
         private SpriteRenderer heroine;
+        private Collider2D playerFootprint;
+        private BoxCollider2D aliceFootprint;
+        private Vector2 footprintOffset, footprintSize;
+        private ForestAngelPath navigation;
+        private float nextSearch;
         private bool changingRoom;
+        private bool aliceIsInside;
+        private bool aliceFollowing;
 
         private IEnumerator Start()
         {
             movement = player.GetComponent<TopDownMovement>();
             body = player.GetComponent<Rigidbody2D>();
             heroine = player.GetComponent<SpriteRenderer>();
+            playerFootprint = player.GetComponent<Collider2D>();
+            aliceFootprint = alice.GetComponent<BoxCollider2D>();
+            aliceBody = alice.GetComponent<Rigidbody2D>();
             player.BeginActivity();
             body.simulated = false;
             heroine.enabled = false;
@@ -71,8 +89,77 @@ namespace PupsGame
             bool finished = false;
             if (player.TryShowDialogue(arrivalDialogue, () => finished = true))
                 yield return new WaitUntil(() => finished);
+            footprintOffset = alice.TransformVector(aliceFootprint.offset);
+            footprintSize = Vector2.Scale(aliceFootprint.size, alice.lossyScale);
+            aliceBody.position = alice.position;
+            aliceBody.interpolation = RigidbodyInterpolation2D.Interpolate;
+            navigation = new ForestAngelPath(valleyFloor.bounds, CanRoute);
             player.EndActivity();
         }
+
+        private void FixedUpdate()
+        {
+            if (navigation == null)
+                return;
+
+            if (changingRoom || player.IsBusy)
+            {
+                aliceFollowing = false;
+                return;
+            }
+
+            Vector2 origin = aliceBody.position;
+            Vector2 target = body.position;
+            float distance = Vector2.Distance(origin, target);
+            aliceFollowing = distance > (aliceFollowing ? FollowDistance + .01f : ResumeFollowDistance);
+            if (!aliceFollowing)
+                return;
+
+            Vector2 destination = Vector2.MoveTowards(target, origin, FollowDistance);
+            if (!CanRoute(origin, destination))
+            {
+                if (Time.fixedTime >= nextSearch)
+                {
+                    nextSearch = Time.fixedTime + .3f;
+                    navigation.Find(origin, target, route);
+                }
+
+                int waypoint = route.FindIndex(point => (point - origin).sqrMagnitude > .000001f && CanRoute(origin, point));
+                if (waypoint < 0)
+                    return;
+                destination = route[waypoint];
+            }
+
+            float step = Mathf.Min(distance - FollowDistance, (movement.Speed + .4f) * Time.fixedDeltaTime);
+            Vector2 next = Vector2.MoveTowards(origin, destination, step);
+            if (CanTravel(origin, next, avoidPlayer: true))
+                aliceBody.MovePosition(next);
+        }
+
+        private bool CanRoute(Vector2 from, Vector2 to) => CanTravel(from, to, avoidPlayer: false);
+
+        private bool CanTravel(Vector2 from, Vector2 to, bool avoidPlayer)
+        {
+            Vector2 center = from + footprintOffset;
+            if (from == to)
+            {
+                Physics2D.OverlapBox(center, footprintSize, 0f, solids, overlaps);
+                foreach (Collider2D collider in overlaps)
+                    if (IsObstacle(collider, avoidPlayer))
+                        return false;
+                return true;
+            }
+
+            Vector2 delta = to - from;
+            Physics2D.BoxCast(center, footprintSize, 0f, delta.normalized, solids, hits, delta.magnitude);
+            foreach (RaycastHit2D hit in hits)
+                if (IsObstacle(hit.collider, avoidPlayer))
+                    return false;
+            return true;
+        }
+
+        private bool IsObstacle(Collider2D collider, bool avoidPlayer) =>
+            collider != aliceFootprint && (avoidPlayer || collider != playerFootprint);
 
         internal void ChangeRoom(bool indoors)
         {
@@ -88,6 +175,21 @@ namespace PupsGame
             Transform destination = indoors ? interiorEntrance : entrance;
             body.position = destination.position;
             body.transform.position = destination.position;
+            if (indoors && !aliceIsInside)
+            {
+                navigation = null;
+                route.Clear();
+                alice.SetParent(interiorEntrance.parent);
+                aliceBody.interpolation = RigidbodyInterpolation2D.None;
+                alice.position = interiorEntrance.position + new Vector3(1.45f, .45f);
+                aliceBody.position = alice.position;
+                alice.GetComponent<NpcDirectionalAnimation>().FaceDown();
+                alice.GetComponent<Interactable>().SetDialogueLines(new DialogueLine[]
+                {
+                    new("Алиса", "Я побуду здесь. Осмотрись, Ксюша. Кажется, в гостиной уже собрались на шахматный турнир.")
+                });
+                aliceIsInside = true;
+            }
             Physics2D.SyncTransforms();
             movement.SetFacing(indoors ? Vector2.up : Vector2.down);
             cameraFollow.SetPlayArea(indoors ? houseFloor : valleyFloor);

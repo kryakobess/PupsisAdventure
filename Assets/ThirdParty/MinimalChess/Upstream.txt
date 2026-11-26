@@ -1,0 +1,5 @@
+MinimalChess by Thomas Jahn, distributed under the MIT License in LICENSE.txt.
+Source revision 0f3183742ec21aac617a26ee75d6fcd0883bdd75
+https://github.com/lithander/MinimalChessEngine/tree/0f3183742ec21aac617a26ee75d6fcd0883bdd75/MinimalChess
+
+This folder includes the chess library source. The console applications and their project files are omitted.

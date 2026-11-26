@@ -11,6 +11,8 @@ namespace PupsGame
         private const float FadeOutSeconds = 0.25f;
         private const float FadeInSeconds = 0.8f;
         private AudioSource source;
+        private AudioSource foreground;
+        private bool pausedForForeground;
         private bool pianoPlaying;
         private float trackVolume;
 
@@ -33,6 +35,16 @@ namespace PupsGame
 
         private void Update()
         {
+            if (pausedForForeground)
+            {
+                if (foreground != null && foreground.isPlaying)
+                    return;
+
+                foreground = null;
+                pausedForForeground = false;
+                source.UnPause();
+            }
+
             float target = pianoPlaying ? 0f : trackVolume;
             float fadeSeconds = pianoPlaying ? FadeOutSeconds : FadeInSeconds;
             float fadeVolume = Mathf.Max(source.volume, trackVolume);
@@ -42,6 +54,16 @@ namespace PupsGame
         internal void SetPianoPlaying(bool playing)
         {
             pianoPlaying = playing;
+        }
+
+        internal void PauseWhilePlaying(AudioSource other)
+        {
+            if (other == null || !other.isPlaying || !isActiveAndEnabled)
+                return;
+
+            foreground = other;
+            pausedForForeground = true;
+            source.Pause();
         }
 
         internal void PlayTrack(AudioClip nextTrack, float? volumeOverride = null)
@@ -73,6 +95,8 @@ namespace PupsGame
 
         private void OnDisable()
         {
+            foreground = null;
+            pausedForForeground = false;
             source.Stop();
         }
     }
