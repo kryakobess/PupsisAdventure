@@ -16,6 +16,7 @@ namespace PupsGame
         [SerializeField] private TournamentDialogue[] residentDialogues;
         [SerializeField] private ChessFinale finale;
         [SerializeField] private ChessTardisVisit tardisVisit;
+        [SerializeField] private ChessInvestigation investigation;
 
         private const float Tile = 60f;
         private const float BoardLeft = 45f;
@@ -260,7 +261,9 @@ namespace PupsGame
 
             PlayerInteraction actor = player;
             Close();
-            if (tournament.Outcome == Result.Won && tournament.Wins == 1 && tardisVisit != null)
+            if (tournament.Finished && investigation != null)
+                investigation.Begin(actor, dialogue);
+            else if (tournament.Outcome == Result.Won && tournament.Wins == 1 && tardisVisit != null)
                 tardisVisit.Announce(actor, dialogue);
             else if (tournament.Outcome == Result.Won && tournament.Wins == 2 && finale != null)
                 finale.Begin(actor, dialogue);

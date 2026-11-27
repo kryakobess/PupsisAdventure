@@ -36,6 +36,8 @@ namespace PupsGame
         private Interactable doctorDialogue;
         private int wins;
         private bool playingArrivalTrack;
+        internal Interactable Doctor => doctorDialogue;
+        internal event System.Action<Interactable> DoctorArrived;
 
         public override string Prompt => flashing && !opened ? base.Prompt : null;
 
@@ -146,6 +148,7 @@ namespace PupsGame
             feet.size = new Vector2(.34f, .26f);
             doctorDialogue = doctor.AddComponent<Interactable>();
             doctorDialogue.SetDialogueLines(DoctorLines[wins - 1], "поговорить с Доктором");
+            DoctorArrived?.Invoke(doctorDialogue);
             yield return cameraFollow.PanTo(doctor.transform, actor.transform, .9f);
             ReleasePlayer();
         }
