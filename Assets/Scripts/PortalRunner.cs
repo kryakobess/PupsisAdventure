@@ -3,6 +3,17 @@ using UnityEngine.InputSystem;
 
 namespace PupsGame
 {
+    [System.Serializable]
+    internal sealed class PortalAirFrames
+    {
+        [SerializeField] internal Sprite launch;
+        [SerializeField] internal Sprite apex;
+        [SerializeField] internal Sprite fall;
+        [SerializeField] internal Sprite grip;
+        [SerializeField] internal Sprite kick;
+        [SerializeField] internal Sprite land;
+    }
+
     internal sealed class PortalRunner : MonoBehaviour
     {
         internal const float RunSpeed = 6f;
@@ -15,6 +26,7 @@ namespace PupsGame
         private SpriteRenderer figure;
         private Sprite idle;
         private Sprite[] walk;
+        private PortalAirFrames air;
         private float input;
         private float jumpBuffer;
         private float groundGrace;
@@ -24,6 +36,9 @@ namespace PupsGame
         private float wallKick;
         private float dashRemaining;
         private float stride;
+        private float airborneTime;
+        private float landingTime;
+        private float grippingTime;
         private bool dashPressed;
         private bool dashEnding;
         private bool flipPressed;
@@ -41,10 +56,11 @@ namespace PupsGame
         internal bool Dashing => dashRemaining > 0;
         internal Vector2 Position => body.position;
 
-        internal void SetUp(Sprite standing, Sprite[] walking, PhysicsMaterial2D surface)
+        internal void SetUp(Sprite standing, Sprite[] walking, PortalAirFrames airFrames, PhysicsMaterial2D surface)
         {
             idle = standing;
             walk = walking;
+            air = airFrames;
             body = gameObject.AddComponent<Rigidbody2D>();
             body.gravityScale = 0f;
             body.freezeRotation = true;
@@ -68,6 +84,7 @@ namespace PupsGame
             facing = 1;
             dashed = flipped = grounded = clinging = flipPressed = dashPressed = dashEnding = false;
             jumpBuffer = groundGrace = wallGrace = wallKick = dashRemaining = detachTime = 0f;
+            airborneTime = landingTime = grippingTime = 0f;
         }
 
         private void Update()
@@ -192,6 +209,19 @@ namespace PupsGame
                 dashRemaining -= dt;
                 dashEnding = dashRemaining <= 0f;
             }
+            landingTime = Mathf.Max(0, landingTime - dt);
+            if (grounded)
+            {
+                if (airborneTime > .16f)
+                    landingTime = .11f;
+                airborneTime = 0f;
+            }
+            else
+            {
+                landingTime = 0f;
+                airborneTime += dt;
+            }
+            grippingTime = clinging ? grippingTime + dt : 0f;
             jumpBuffer -= dt;
             body.linearVelocity = velocity;
         }
@@ -199,16 +229,41 @@ namespace PupsGame
         private void LateUpdate()
         {
             float speed = Mathf.Abs(body.linearVelocityX);
+            float verticalSpeed = -gravity * body.linearVelocityY;
             stride += speed * Time.deltaTime * 1.9f;
-            figure.sprite = Dashing ? walk[2] : grounded && input != 0f && speed > .45f
-                ? walk[(int)stride % walk.Length] : grounded || clinging ? idle : walk[1];
-            figure.flipX = facing < 0;
+            Sprite pose;
+            int direction = facing;
+            Vector3 offset = Vector3.zero;
+            Vector3 scale = Vector3.one;
+            if (clinging)
+            {
+                pose = air.grip;
+                direction = -(int)wallNormal;
+                // The grip sprite is anchored at the palms, flush with the side of the capsule.
+                offset.x = direction * .26f;
+                scale.y = Mathf.Lerp(.94f, 1f, Mathf.Clamp01(grippingTime / .10f));
+            }
+            else if (grounded)
+            {
+                pose = landingTime > 0f ? air.land : input != 0f && speed > .45f
+                    ? walk[(int)stride % walk.Length] : idle;
+                offset.y = gravity * .73f;
+            }
+            else if (Dashing || wallKick > .07f)
+                pose = air.kick;
+            else if (verticalSpeed > 5f)
+                pose = air.launch;
+            else if (verticalSpeed < -3f)
+                pose = air.fall;
+            else
+                pose = air.apex;
+
+            figure.sprite = pose;
+            figure.flipX = direction < 0;
             figure.flipY = gravity > 0;
             figure.color = Dashing ? new Color(.86f, .78f, 1f) : Color.white;
-            float lean = Dashing ? -facing * 24f : clinging ? -facing * 10f : grounded ? 0f : -facing * 8f;
-            figure.transform.localRotation = Quaternion.Euler(0f, 0f, lean * -gravity);
-            figure.transform.localPosition = Vector3.up * gravity * .73f;
+            figure.transform.localPosition = offset;
+            figure.transform.localScale = scale;
         }
     }
 }
-

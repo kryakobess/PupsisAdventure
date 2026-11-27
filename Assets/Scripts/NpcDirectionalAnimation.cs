@@ -49,6 +49,20 @@ namespace PupsGame
 
         internal void FaceDown() => Face(south);
 
+        internal void ChangeCostume(Sprite[] frames)
+        {
+            south = CostumeRow(frames, 0);
+            west = CostumeRow(frames, 4);
+            east = CostumeRow(frames, 8);
+            north = CostumeRow(frames, 12);
+            FaceDown();
+        }
+
+        private static Sprite[] CostumeRow(Sprite[] frames, int row) => new[]
+        {
+            frames[row], frames[row + 1], frames[row + 2], frames[row + 3], frames[row + 2]
+        };
+
         private void Face(Sprite[] direction)
         {
             facing = direction;

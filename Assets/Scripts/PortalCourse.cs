@@ -10,6 +10,7 @@ namespace PupsGame
         [SerializeField] private Sprite backdrop;
         [SerializeField] private Sprite heroine;
         [SerializeField] private Sprite[] walking;
+        [SerializeField] private PortalAirFrames airFrames;
         [SerializeField] private Sprite[] fairyFlight;
         [SerializeField] private Font font;
         [SerializeField] private string nextScene = "Location08";
@@ -60,7 +61,7 @@ namespace PupsGame
             var actor = new GameObject("Ksyusha");
             actor.transform.SetParent(transform, false);
             player = actor.AddComponent<PortalRunner>();
-            player.SetUp(heroine, walking, surface);
+            player.SetUp(heroine, walking, airFrames, surface);
             BuildRoute();
             scenery.Decorate(doorX);
             player.Respawn(anchors[0].Spawn);
@@ -93,6 +94,7 @@ namespace PupsGame
             Drop(2.25f, 3.25f, -2.05f);
             Ledges((2.45f, 4.1f, -.15f));
             Ceiling(10.5f, 4.7f, 11.2f, 12.2f, 1.15f, 0);
+            InvertedCircuit(12.2f, 2.25f, false);
 
             Checkpoint("Дрейфующие острова", width: 8);
             Ferry(8.4f, 2.8f, 6.1f, 6.5f, 2.5f);
@@ -110,6 +112,7 @@ namespace PupsGame
             Ledges((6.85f, 4.6f, 0));
             Switchback();
             Ferry(11.7f, 4, 0, 6.3f, 2.35f);
+            MirroredShaft(12.4f, 17.6f);
             Shaft(14.25f);
 
             Checkpoint("Оси вращения", width: 8);
@@ -121,6 +124,7 @@ namespace PupsGame
             Rotor(10.95f, 2.9f, .65f, 6.2f, 5.5f);
             Ledges((6.4f, 3.7f, 1.35f), (3.4f, 3.6f, -.65f));
             Rotor(10.95f, 3.8f, 0, 5.6f, 5.35f);
+            InvertedCircuit(10.6f, -2.35f, true);
 
             Checkpoint("Складка времени", width: 8);
             Switchback();
@@ -140,6 +144,7 @@ namespace PupsGame
             Rotor(10.55f, 3.5f, 3.1f, 5.9f, 5.4f);
             Drop(2.5f, 3.2f, -3.15f);
             Ferry(9.95f, 6.8f, 0, 6.4f, 2.45f);
+            InvertedCircuit(15.2f, -3.1f, false, true);
             Ledges((3.8f, 14, 0));
             doorX = edge - 8;
             door = scenery.MakeDoor(new Vector2(doorX, 0));
@@ -265,25 +270,97 @@ namespace PupsGame
                 (3.7f, 2.85f, height - 10.25f), (3.45f, 4.4f, 0));
         }
 
+        private void MirroredShaft(float depth, float ceiling)
+        {
+            float entry = edge;
+            float left = entry + 11f;
+            float right = left + 4.65f;
+            float lowerCeiling = ceiling - depth;
+            chambers.Add((entry - 5f, right + 14f, 0f, ceiling + 1.35f));
+            CeilingPlate(entry - 5f, left - 3f, ceiling);
+            CeilingPlate(left - 1f, right + .55f, ceiling);
+            Stone("Левая стена зеркальной шахты", left - .58f, left,
+                lowerCeiling - 5.45f, ceiling - 2.3f);
+            Stone("Правая стена зеркальной шахты", right, right + .58f,
+                lowerCeiling, ceiling + .65f);
+            CeilingPlate(right + .58f, right + 15f, lowerCeiling);
+            edge = right + 9.6f;
+            Ledge(11f, 0f);
+        }
+
+        private void InvertedCircuit(float ceiling, float offset, bool rotorFirst, bool movingExit = false)
+        {
+            float start = edge;
+            float shelfEnd = start + 5.8f;
+            float middle = ceiling + offset;
+            float exitCeiling = ceiling + offset * .32f;
+            float firstGap = rotorFirst ? 10.4f : 12.8f;
+            float secondGap = rotorFirst ? 13.8f : 10.4f;
+            float middleStart = shelfEnd + firstGap;
+            float middleEnd = middleStart + 4.15f;
+            float exitStart = middleEnd + secondGap;
+            chambers.Add((start - 5f, exitStart + (movingExit ? 13.5f : 6.6f), Mathf.Min(top, 0),
+                Mathf.Max(ceiling, middle) + 1.35f));
+
+            CeilingPlate(start - 3.25f, shelfEnd, ceiling);
+            CeilingPlate(middleStart, middleEnd, middle);
+            CeilingPlate(exitStart, exitStart + 7.25f, exitCeiling);
+            if (rotorFirst)
+            {
+                MovingRotor(shelfEnd, middleStart, ceiling, middle, 5.9f, 6.15f, true);
+                MovingDeck(middleEnd, exitStart, middle, exitCeiling, 6.8f, 2.65f, true);
+            }
+            else
+            {
+                MovingDeck(shelfEnd, middleStart, ceiling, middle, 6.45f, 2.65f, true);
+                MovingRotor(middleEnd, exitStart, middle, exitCeiling, 6.15f, 6.1f, true);
+            }
+
+            edge = exitStart + 2.25f;
+            if (movingExit)
+            {
+                edge = exitStart + 16.7f;
+                MovingDeck(exitStart + 3.75f, edge, .95f, 0f, 6.8f, 2.6f, false);
+            }
+            Ledge(8.7f, 0f);
+        }
+
+        private void CeilingPlate(float from, float to, float underside) =>
+            Stone("Зеркальная потолочная плита", from, to, underside, underside + .65f);
+
         private void Ferry(float gap, float length, float height, float duration, float deck)
         {
-            float half = deck * .5f;
-            var start = new Vector2(edge + half + .14f, top - .33f);
-            var end = new Vector2(edge + gap - half - .14f, height - .33f);
-            var platform = Stone("Парящая платформа", start.x - half, start.x + half, start.y - .32f, start.y + .32f);
-            platform.gameObject.AddComponent<PortalPlatformMotion>().SetUp(start, end, duration + .8f, 0, 1.15f);
+            MovingDeck(edge, edge + gap, top, height, duration, deck, false);
             edge += gap;
             Ledge(length, height);
         }
 
+        private void MovingDeck(float left, float right, float entry, float exit, float seconds, float width, bool inverted)
+        {
+            float half = width * .5f;
+            float offset = inverted ? .33f : -.33f;
+            var start = new Vector2(left + half + .14f, entry + offset);
+            var end = new Vector2(right - half - .14f, exit + offset);
+            string label = inverted ? "Зеркальная парящая платформа" : "Парящая платформа";
+            var platform = Stone(label, start.x - half, start.x + half, start.y - .32f, start.y + .32f);
+            platform.gameObject.AddComponent<PortalPlatformMotion>().SetUp(start, end, seconds + .8f, 0, 1.15f);
+        }
+
         private void Rotor(float gap, float length, float height, float duration, float span)
         {
-            var center = new Vector2(edge + gap * .5f, Mathf.Min(top, height) - .22f);
-            scenery.MakeHub(center, Accent);
-            var beam = Stone("Вращающаяся балка", center.x - span * .5f, center.x + span * .5f, center.y - .29f, center.y + .29f);
-            beam.gameObject.AddComponent<PortalPlatformMotion>().SetUp(center, center, duration, 55, 0);
+            MovingRotor(edge, edge + gap, top, height, duration, span, false);
             edge += gap;
             Ledge(length, height);
+        }
+
+        private void MovingRotor(float left, float right, float entry, float exit, float seconds, float span, bool inverted)
+        {
+            float height = inverted ? Mathf.Max(entry, exit) + .22f : Mathf.Min(entry, exit) - .22f;
+            var center = new Vector2((left + right) * .5f, height);
+            scenery.MakeHub(center, Accent);
+            string label = inverted ? "Зеркальная вращающаяся балка" : "Вращающаяся балка";
+            var beam = Stone(label, center.x - span * .5f, center.x + span * .5f, center.y - .29f, center.y + .29f);
+            beam.gameObject.AddComponent<PortalPlatformMotion>().SetUp(center, center, seconds, 55f, 0f);
         }
 
         private Collider2D Stone(string label, float from, float to, float bottom, float ceiling)

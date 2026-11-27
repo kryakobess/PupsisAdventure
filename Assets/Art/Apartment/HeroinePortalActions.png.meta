@@ -1,0 +1,226 @@
+fileFormatVersion: 2
+guid: dc3bba1f99ca46e4a16df193f6e5939e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 284
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Jump_Launch
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 545
+        width: 241
+        height: 448
+      alignment: 9
+      pivot: {x: 0.5062241, y: 0.4821429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 4387035a858946fe8af0758dd095790f
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Jump_Apex
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 618
+        width: 243
+        height: 375
+      alignment: 9
+      pivot: {x: 0.5020576, y: 0.3813333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 2f0d6d86d70846b5a7444f3ba93db0b6
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Jump_Fall
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 565
+        width: 212
+        height: 424
+      alignment: 9
+      pivot: {x: 0.5283019, y: 0.4551887}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: f8bb00bca13d414e9420c6890f8bf0f4
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Wall_Grip
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 37
+        width: 217
+        height: 443
+      alignment: 9
+      pivot: {x: 0.9769585, y: 0.4943567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 0d07697414394091ad7ed57bc918e7cc
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Wall_Kick
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 54
+        width: 359
+        height: 422
+      alignment: 9
+      pivot: {x: 0.5292479, y: 0.5142180}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 1156f0202b4c48138ffb9a9f9d285f9f
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Jump_Landing
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 47
+        width: 223
+        height: 396
+      alignment: 9
+      pivot: {x: 0.4170404, y: 0.0126263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: b256fc88ade14b558a5a304060e0f686
+      internalID: 21300012
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Jump_Launch: 21300002
+      Jump_Apex: 21300004
+      Jump_Fall: 21300006
+      Wall_Grip: 21300008
+      Wall_Kick: 21300010
+      Jump_Landing: 21300012
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

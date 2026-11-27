@@ -308,6 +308,13 @@ MonoBehaviour:
   - {fileID: 21300018, guid: aa1db951bfdb4cbbac4ca38e65a4f4ee, type: 3}
   - {fileID: 21300020, guid: aa1db951bfdb4cbbac4ca38e65a4f4ee, type: 3}
   - {fileID: 21300022, guid: aa1db951bfdb4cbbac4ca38e65a4f4ee, type: 3}
+  airFrames:
+    launch: {fileID: 21300002, guid: dc3bba1f99ca46e4a16df193f6e5939e, type: 3}
+    apex: {fileID: 21300004, guid: dc3bba1f99ca46e4a16df193f6e5939e, type: 3}
+    fall: {fileID: 21300006, guid: dc3bba1f99ca46e4a16df193f6e5939e, type: 3}
+    grip: {fileID: 21300008, guid: dc3bba1f99ca46e4a16df193f6e5939e, type: 3}
+    kick: {fileID: 21300010, guid: dc3bba1f99ca46e4a16df193f6e5939e, type: 3}
+    land: {fileID: 21300012, guid: dc3bba1f99ca46e4a16df193f6e5939e, type: 3}
   fairyFlight:
   - {fileID: 21300002, guid: 3467980d0a33410b83e185fd994f4a09, type: 3}
   - {fileID: 21300004, guid: 3467980d0a33410b83e185fd994f4a09, type: 3}
