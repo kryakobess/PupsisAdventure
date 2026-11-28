@@ -1,0 +1,381 @@
+fileFormatVersion: 2
+guid: f266cb17b1cb4648ab597ab4c0978562
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 184
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: South_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 944
+        width: 288
+        height: 310
+      alignment: 9
+      pivot: {x: 0.524306, y: 0.051613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 34b9fe1e1ec84188b8d78456207932f3
+      internalID: 21300002
+    - serializedVersion: 2
+      name: South_2
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 944
+        width: 281
+        height: 310
+      alignment: 9
+      pivot: {x: 0.487544, y: 0.051613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 8735096771184c4bb92dd799c9ac4b1c
+      internalID: 21300004
+    - serializedVersion: 2
+      name: South_3
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 944
+        width: 289
+        height: 310
+      alignment: 9
+      pivot: {x: 0.474048, y: 0.051613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 30a9ce21948d4f7996c95a7ddaa819b8
+      internalID: 21300006
+    - serializedVersion: 2
+      name: South_4
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 944
+        width: 280
+        height: 310
+      alignment: 9
+      pivot: {x: 0.442857, y: 0.051613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: b77c56aac6fd4e50b09dc5e0260f3ad4
+      internalID: 21300008
+    - serializedVersion: 2
+      name: West_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 640
+        width: 288
+        height: 304
+      alignment: 9
+      pivot: {x: 0.489583, y: 0.052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 675680c14f25411d8c9a202570342bd1
+      internalID: 21300010
+    - serializedVersion: 2
+      name: West_2
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 640
+        width: 281
+        height: 304
+      alignment: 9
+      pivot: {x: 0.498221, y: 0.052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: e0fa132043024d6eb5328d4311636874
+      internalID: 21300012
+    - serializedVersion: 2
+      name: West_3
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 640
+        width: 289
+        height: 304
+      alignment: 9
+      pivot: {x: 0.453287, y: 0.052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: b581b714ecb74f889c9c2c2247db4921
+      internalID: 21300014
+    - serializedVersion: 2
+      name: West_4
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 640
+        width: 280
+        height: 304
+      alignment: 9
+      pivot: {x: 0.435714, y: 0.052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 73e94c976ee74f3b9a71cfa290f0a1d1
+      internalID: 21300016
+    - serializedVersion: 2
+      name: East_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 336
+        width: 288
+        height: 304
+      alignment: 9
+      pivot: {x: 0.506944, y: 0.062500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: fba28ac7165d488ebc6bd92aa6d0a498
+      internalID: 21300018
+    - serializedVersion: 2
+      name: East_2
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 336
+        width: 281
+        height: 304
+      alignment: 9
+      pivot: {x: 0.505338, y: 0.062500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 4293d586d66d44ac88fa1f806eebade5
+      internalID: 21300020
+    - serializedVersion: 2
+      name: East_3
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 336
+        width: 289
+        height: 304
+      alignment: 9
+      pivot: {x: 0.508651, y: 0.062500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 72ba91281ae542a3b444c0485c1297e6
+      internalID: 21300022
+    - serializedVersion: 2
+      name: East_4
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 336
+        width: 280
+        height: 304
+      alignment: 9
+      pivot: {x: 0.457143, y: 0.062500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 6f739c7ee17949a4ad5c1f4e5aed9c17
+      internalID: 21300024
+    - serializedVersion: 2
+      name: North_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 288
+        height: 336
+      alignment: 9
+      pivot: {x: 0.496528, y: 0.080357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: c80356c978be45b08a89c16ef2877848
+      internalID: 21300026
+    - serializedVersion: 2
+      name: North_2
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 281
+        height: 336
+      alignment: 9
+      pivot: {x: 0.480427, y: 0.080357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 5b83bc145b64461fb8b5d2b6a597205d
+      internalID: 21300028
+    - serializedVersion: 2
+      name: North_3
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 0
+        width: 289
+        height: 336
+      alignment: 9
+      pivot: {x: 0.449827, y: 0.080357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 9b94534865e443c998c0c26682943f52
+      internalID: 21300030
+    - serializedVersion: 2
+      name: North_4
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 0
+        width: 280
+        height: 336
+      alignment: 9
+      pivot: {x: 0.435714, y: 0.080357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 2ff1c965ac384f8f9d5ac7f372716e34
+      internalID: 21300032
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      South_1: 21300002
+      South_2: 21300004
+      South_3: 21300006
+      South_4: 21300008
+      West_1: 21300010
+      West_2: 21300012
+      West_3: 21300014
+      West_4: 21300016
+      East_1: 21300018
+      East_2: 21300020
+      East_3: 21300022
+      East_4: 21300024
+      North_1: 21300026
+      North_2: 21300028
+      North_3: 21300030
+      North_4: 21300032

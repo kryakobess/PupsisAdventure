@@ -86,7 +86,8 @@ namespace PupsGame
         private NpcDirectionalAnimation walkAnimation;
         private SpriteRenderer kurita;
         private SpriteRenderer fairy;
-        private Interactable confrontation;
+        private ApartmentConfrontation confrontation;
+        private float siphonStartedAt = -1f;
         private ApartmentReturnEffects effects;
 
         private IEnumerator Start()
@@ -232,9 +233,10 @@ namespace PupsGame
                 AnimateFairy(place, Time.time, .055f);
                 fairy.transform.localScale = Vector3.one * Mathf.Lerp(.42f, .055f, t * t);
                 fairy.color = new Color(1, 1, 1, 1f - Mathf.InverseLerp(.8f, 1f, t));
+                if (t >= .8f)
+                    effects.Burst(spout, PortalColor, Mathf.InverseLerp(.8f, 1f, t), .38f);
             });
             fairy.gameObject.SetActive(false);
-            yield return Animate(.6f, t => effects.Burst(spout, PortalColor, t, .38f));
             effects.Clear();
         }
 
@@ -255,17 +257,40 @@ namespace PupsGame
             area.isTrigger = true;
             area.offset = new Vector2(0, .17f);
             area.size = new Vector2(1.2f, .78f);
-            confrontation = zone.AddComponent<Interactable>();
-            confrontation.SetDialogueLines(PlanDialogue, "поговорить с Арбениной");
-            confrontation.DialogueFinished += StartMemory;
-            walkAnimation.FaceLeft();
+            confrontation = zone.AddComponent<ApartmentConfrontation>();
+            confrontation.Talk = TalkToArbenina;
+            walkAnimation.FaceRight();
+            siphonStartedAt = Time.unscaledTime;
             body.simulated = true;
             player.EndActivity();
         }
 
-        private void StartMemory(PlayerInteraction _)
+        private void LateUpdate()
         {
-            confrontation.DialogueFinished -= StartMemory;
+            if (siphonStartedAt < 0f)
+                return;
+
+            Vector2 source = kurita.transform.position + Vector3.up * .28f;
+            Vector2 hands = arbenina.position + new Vector3(.43f, .96f);
+            float strength = Mathf.InverseLerp(0f, .45f, Time.unscaledTime - siphonStartedAt);
+            effects.DrawEnergy(source, null, hands, EnergyColor, strength);
+        }
+
+        private void TalkToArbenina(PlayerInteraction visitor)
+        {
+            if (visitor.IsBusy || !visitor.TryShowDialogue(PlanDialogue, StartMemory, completeOnSkip: false))
+                return;
+
+            siphonStartedAt = -1f;
+            effects.Clear();
+            if (visitor.transform.position.x < arbenina.position.x)
+                walkAnimation.FaceLeft();
+            else
+                walkAnimation.FaceRight();
+        }
+
+        private void StartMemory()
+        {
             confrontation.enabled = false;
             player.BeginActivity();
             StartCoroutine(MemoryAndEnd());
@@ -350,6 +375,15 @@ namespace PupsGame
             cameraFollow.SetTarget(player.transform);
             yield return Animate(.8f, t => player.SetActivityScreen(1f - t));
             yield return Show(LastDialogue);
+            Vector2 release = arbenina.position + Vector3.up * .88f;
+            yield return Animate(.8f, t =>
+            {
+                effects.Burst(release, EnergyColor, t, 2.25f);
+                cameraFollow.SetShakeOffset(new Vector2(Mathf.Sin(t * 54f), Mathf.Cos(t * 41f)) *
+                    Mathf.Sin(t * Mathf.PI) * .19f);
+            });
+            cameraFollow.SetShakeOffset(Vector2.zero);
+            effects.Clear();
             if (!LocationTransition.Load(nextScene, 1.4f))
                 player.EndActivity();
         }
@@ -390,6 +424,14 @@ namespace PupsGame
         }
 
         private void OnDestroy() => effects?.Dispose();
+    }
+
+    internal sealed class ApartmentConfrontation : Interactable
+    {
+        internal Action<PlayerInteraction> Talk { get; set; }
+
+        public override string Prompt => "поговорить с Арбениной";
+        public override void Interact(PlayerInteraction player) => Talk?.Invoke(player);
     }
 }
 

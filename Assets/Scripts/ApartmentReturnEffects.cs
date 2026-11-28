@@ -88,19 +88,19 @@ namespace PupsGame
             }
         }
 
-        internal void DrawEnergy(Vector2 first, Vector2 second, Vector2 hands, Color tint, float intensity)
+        internal void DrawEnergy(Vector2 first, Vector2? second, Vector2 hands, Color tint, float intensity)
         {
             float time = Time.unscaledTime;
             Paint(sparks[0], first, .95f, tint, .52f * intensity);
-            Paint(sparks[1], second, .95f, tint, .52f * intensity);
+            Paint(sparks[1], second.GetValueOrDefault(), .95f, tint, second.HasValue ? .52f * intensity : 0f);
             Paint(sparks[2], hands, 1.2f, tint, (.68f + .12f * Mathf.Sin(time * 5f)) * intensity);
             for (int i = 3; i < sparks.Length; i++)
             {
-                bool firstStream = i % 2 == 0;
-                Vector2 source = firstStream ? first : second;
+                bool secondStream = second.HasValue && i % 2 != 0;
+                Vector2 source = secondStream ? second.GetValueOrDefault() : first;
                 float phase = Mathf.Repeat(time * (.38f + i % 3 * .018f) + i * .105f, 1f);
                 float spread = Mathf.Sin(phase * Mathf.PI);
-                float weave = Mathf.Sin(phase * 7f + time * 1.6f + (firstStream ? 0f : 2.4f));
+                float weave = Mathf.Sin(phase * 7f + time * 1.6f + (secondStream ? 2.4f : 0f));
                 Vector2 where = Vector2.Lerp(source, hands, phase) +
                     new Vector2(weave * .16f, (.36f + weave * .17f) * spread);
                 float alpha = Mathf.Min(Mathf.InverseLerp(0f, .16f, phase), Mathf.InverseLerp(1f, .78f, phase));
