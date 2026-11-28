@@ -6670,6 +6670,10 @@ MonoBehaviour:
   - {fileID: 21300034, guid: 291cf173e1e042e490a42aef82a59e19, type: 3}
   - {fileID: 21300036, guid: 291cf173e1e042e490a42aef82a59e19, type: 3}
   - {fileID: 21300038, guid: 291cf173e1e042e490a42aef82a59e19, type: 3}
+  kissFrames:
+  - {fileID: 21300002, guid: 09c02b9e930749b6b879eaca3b674c5f, type: 3}
+  - {fileID: 21300004, guid: 09c02b9e930749b6b879eaca3b674c5f, type: 3}
+  - {fileID: 21300006, guid: 09c02b9e930749b6b879eaca3b674c5f, type: 3}
 --- !u!1 &850000040
 GameObject:
   m_ObjectHideFlags: 0

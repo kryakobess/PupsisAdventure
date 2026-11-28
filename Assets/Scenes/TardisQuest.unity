@@ -296,6 +296,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 830000261}
   playArea: {fileID: 860000012}
+  apartmentNorthWall: {fileID: 0}
+  balconyNorthWall: {fileID: 0}
+  balconyStreet: {fileID: 0}
   verticalOffset: 0.65
 --- !u!1 &619394800
 GameObject:
@@ -381,6 +384,16 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &830000260 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 830000260, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+  m_PrefabInstance: {fileID: 860000001}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &830000261 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+  m_PrefabInstance: {fileID: 860000001}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &860000001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -409,11 +422,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 860000002}
   m_SourcePrefab: {fileID: 100100000, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
---- !u!1 &830000260 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 830000260, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-  m_PrefabInstance: {fileID: 860000001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &860000002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -426,11 +434,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d77bb07f302485f84c54ad4cb3c16c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &830000261 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-  m_PrefabInstance: {fileID: 860000001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &860000003 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 830000266, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
@@ -440,8 +443,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36f5ebf245aa499eadf86ac93fbf2aac, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &860000010
 GameObject:
   m_ObjectHideFlags: 0
@@ -455,6 +458,9 @@ GameObject:
   m_Layer: 0
   m_Name: TARDIS Control Room
   m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &860000011
 Transform:
@@ -467,8 +473,10 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &860000012
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -477,11 +485,56 @@ SpriteRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 860000010}
   m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
   m_Materials:
   - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
   m_SortingOrder: -100
   m_Sprite: {fileID: 21300000, guid: 864ff199aa6040ceaec838bfc0c599a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &860000100
 GameObject:
   m_ObjectHideFlags: 0
@@ -541,42 +594,6 @@ Transform:
   - {fileID: 860000219}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &860000300
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 860000301}
-  m_Layer: 0
-  m_Name: Equipment
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &860000301
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 860000300}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 860000311}
-  - {fileID: 860000315}
-  - {fileID: 860000319}
-  - {fileID: 860000323}
-  - {fileID: 860000327}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &860000110
 GameObject:
   m_ObjectHideFlags: 0
@@ -619,9 +636,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 5.99, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000114
 GameObject:
   m_ObjectHideFlags: 0
@@ -664,9 +714,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.637115, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000118
 GameObject:
   m_ObjectHideFlags: 0
@@ -698,7 +781,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -16.164499}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -16.1645}
 --- !u!61 &860000120
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -709,9 +792,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.736669, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000122
 GameObject:
   m_ObjectHideFlags: 0
@@ -743,7 +859,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -24.904769}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -24.90477}
 --- !u!61 &860000124
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -754,9 +870,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.204709, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000126
 GameObject:
   m_ObjectHideFlags: 0
@@ -799,9 +948,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.048551, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000130
 GameObject:
   m_ObjectHideFlags: 0
@@ -844,9 +1026,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.006386, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000134
 GameObject:
   m_ObjectHideFlags: 0
@@ -878,7 +1093,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -86.347777}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -86.34778}
 --- !u!61 &860000136
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -889,9 +1104,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.221159, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000138
 GameObject:
   m_ObjectHideFlags: 0
@@ -923,7 +1171,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -108.666914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -108.666916}
 --- !u!61 &860000140
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -934,9 +1182,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.053634, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000142
 GameObject:
   m_ObjectHideFlags: 0
@@ -979,9 +1260,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 0.925366, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000146
 GameObject:
   m_ObjectHideFlags: 0
@@ -1013,7 +1327,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -128.541184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -128.54118}
 --- !u!61 &860000148
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1024,9 +1338,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.025751, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000150
 GameObject:
   m_ObjectHideFlags: 0
@@ -1058,7 +1405,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -136.709814}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -136.70981}
 --- !u!61 &860000152
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1069,9 +1416,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.227443, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000154
 GameObject:
   m_ObjectHideFlags: 0
@@ -1103,7 +1483,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -144.272602}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -144.2726}
 --- !u!61 &860000156
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1114,9 +1494,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 0.971395, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000158
 GameObject:
   m_ObjectHideFlags: 0
@@ -1159,9 +1572,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 4.6775, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000162
 GameObject:
   m_ObjectHideFlags: 0
@@ -1204,9 +1650,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 0.667083, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000166
 GameObject:
   m_ObjectHideFlags: 0
@@ -1249,9 +1728,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.948333, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000170
 GameObject:
   m_ObjectHideFlags: 0
@@ -1294,9 +1806,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 0.667083, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000174
 GameObject:
   m_ObjectHideFlags: 0
@@ -1339,9 +1884,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 4.6775, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000178
 GameObject:
   m_ObjectHideFlags: 0
@@ -1373,7 +1951,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 144.272602}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 144.2726}
 --- !u!61 &860000180
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1384,9 +1962,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 0.971395, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000182
 GameObject:
   m_ObjectHideFlags: 0
@@ -1418,7 +2029,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 136.709814}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 136.70981}
 --- !u!61 &860000184
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1429,9 +2040,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.227443, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000186
 GameObject:
   m_ObjectHideFlags: 0
@@ -1463,7 +2107,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 128.541184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 128.54118}
 --- !u!61 &860000188
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1474,9 +2118,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.025751, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000190
 GameObject:
   m_ObjectHideFlags: 0
@@ -1519,9 +2196,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 0.925366, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000194
 GameObject:
   m_ObjectHideFlags: 0
@@ -1553,7 +2263,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 108.666914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 108.666916}
 --- !u!61 &860000196
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1564,9 +2274,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.053634, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000198
 GameObject:
   m_ObjectHideFlags: 0
@@ -1598,7 +2341,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 86.347777}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 86.34778}
 --- !u!61 &860000200
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1609,9 +2352,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.221159, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000202
 GameObject:
   m_ObjectHideFlags: 0
@@ -1654,9 +2430,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.006386, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000206
 GameObject:
   m_ObjectHideFlags: 0
@@ -1699,9 +2508,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.048551, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000210
 GameObject:
   m_ObjectHideFlags: 0
@@ -1733,7 +2575,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 24.904769}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 24.90477}
 --- !u!61 &860000212
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1744,9 +2586,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.204709, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000214
 GameObject:
   m_ObjectHideFlags: 0
@@ -1778,7 +2653,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 860000101}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 16.164499}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 16.1645}
 --- !u!61 &860000216
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1789,9 +2664,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.736669, y: 0.24}
+  m_EdgeRadius: 0
 --- !u!1 &860000218
 GameObject:
   m_ObjectHideFlags: 0
@@ -1834,9 +2742,78 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.637115, y: 0.24}
+  m_EdgeRadius: 0
+--- !u!1 &860000300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 860000301}
+  m_Layer: 0
+  m_Name: Equipment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &860000301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000300}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 860000311}
+  - {fileID: 860000315}
+  - {fileID: 860000319}
+  - {fileID: 860000323}
+  - {fileID: 860000327}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &860000310
 GameObject:
   m_ObjectHideFlags: 0
@@ -1883,9 +2860,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4995487, y: 0.2607945}
+    oldSize: {x: 4.345098, y: 5.5686274}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 2.916667, y: 1.84375}
+  m_EdgeRadius: 0
 --- !u!114 &860000313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1896,13 +2906,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a1a36ade8ef141a3b4634c68f8fd752a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  prompt: "осмотреть центр управления"
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prompt: "\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0446\u0435\u043D\u0442\u0440
+    \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F"
   dialogueLines:
-  - speaker: "Ксюша"
-    text: "Бирюзовый свет поднимается внутри колонны. В такт ему тихо гудит пульт."
-  dialogue:
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0411\u0438\u0440\u044E\u0437\u043E\u0432\u044B\u0439 \u0441\u0432\u0435\u0442
+      \u043F\u043E\u0434\u043D\u0438\u043C\u0430\u0435\u0442\u0441\u044F \u0432\u043D\u0443\u0442\u0440\u0438
+      \u043A\u043E\u043B\u043E\u043D\u043D\u044B. \u0412 \u0442\u0430\u043A\u0442
+      \u0435\u043C\u0443 \u0442\u0438\u0445\u043E \u0433\u0443\u0434\u0438\u0442
+      \u043F\u0443\u043B\u044C\u0442."
+  dialogue: 
   action:
     m_PersistentCalls:
       m_Calls: []
@@ -1910,90 +2925,47 @@ MonoBehaviour:
   requiresControlCenterPower: 1
   decoder: {fileID: 860000317}
   pianoSignal:
-  - speaker: "Восстановленный сигнал"
-    text: "Запись из гостиной. Слышно, как на пианино играют мелодию."
-  - speaker: "Ксюша"
-    text: "Знакомая мелодия. Похоже, ТАРДИС поймала звук из нашей квартиры."
+  - speaker: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044B\u0439
+      \u0441\u0438\u0433\u043D\u0430\u043B"
+    text: "\u0417\u0430\u043F\u0438\u0441\u044C \u0438\u0437 \u0433\u043E\u0441\u0442\u0438\u043D\u043E\u0439.
+      \u0421\u043B\u044B\u0448\u043D\u043E, \u043A\u0430\u043A \u043D\u0430 \u043F\u0438\u0430\u043D\u0438\u043D\u043E
+      \u0438\u0433\u0440\u0430\u044E\u0442 \u043C\u0435\u043B\u043E\u0434\u0438\u044E."
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0417\u043D\u0430\u043A\u043E\u043C\u0430\u044F \u043C\u0435\u043B\u043E\u0434\u0438\u044F.
+      \u041F\u043E\u0445\u043E\u0436\u0435, \u0422\u0410\u0420\u0414\u0418\u0421
+      \u043F\u043E\u0439\u043C\u0430\u043B\u0430 \u0437\u0432\u0443\u043A \u0438\u0437
+      \u043D\u0430\u0448\u0435\u0439 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u044B."
   landingSignal:
-  - speaker: "Восстановленный сигнал"
-    text: "В гостиной нарастает низкий гул, затем слышен треск. Звук стихает, когда ТАРДИС окончательно приземляется."
-  - speaker: "Ксюша"
-    text: "Вот что мы слышали, когда будка появилась в гостиной."
+  - speaker: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044B\u0439
+      \u0441\u0438\u0433\u043D\u0430\u043B"
+    text: "\u0412 \u0433\u043E\u0441\u0442\u0438\u043D\u043E\u0439 \u043D\u0430\u0440\u0430\u0441\u0442\u0430\u0435\u0442
+      \u043D\u0438\u0437\u043A\u0438\u0439 \u0433\u0443\u043B, \u0437\u0430\u0442\u0435\u043C
+      \u0441\u043B\u044B\u0448\u0435\u043D \u0442\u0440\u0435\u0441\u043A. \u0417\u0432\u0443\u043A
+      \u0441\u0442\u0438\u0445\u0430\u0435\u0442, \u043A\u043E\u0433\u0434\u0430
+      \u0422\u0410\u0420\u0414\u0418\u0421 \u043E\u043A\u043E\u043D\u0447\u0430\u0442\u0435\u043B\u044C\u043D\u043E
+      \u043F\u0440\u0438\u0437\u0435\u043C\u043B\u044F\u0435\u0442\u0441\u044F."
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0412\u043E\u0442 \u0447\u0442\u043E \u043C\u044B \u0441\u043B\u044B\u0448\u0430\u043B\u0438,
+      \u043A\u043E\u0433\u0434\u0430 \u0431\u0443\u0434\u043A\u0430 \u043F\u043E\u044F\u0432\u0438\u043B\u0430\u0441\u044C
+      \u0432 \u0433\u043E\u0441\u0442\u0438\u043D\u043E\u0439."
   restoredSignal:
-  - speaker: "Восстановленный сигнал"
-    text: "Источник — гостиная в квартире. Запись сделана после отлёта ТАРДИС. Слышны шаги и незнакомый голос."
-  - speaker: "Незнакомый голос"
-    text: "Уже ушли. След ещё тёплый."
-  - speaker: "Ксюша"
-    text: "Кто-то вошёл в квартиру сразу после того, как мы улетели. И он искал нас?"
---- !u!212 &860000346
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 860000310}
-  m_Enabled: 1
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_SortingOrder: 1053
-  m_Sprite: {fileID: 21300000, guid: 818c9f36277e47b2b076e16a5b0adcf3, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
---- !u!114 &860000347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 860000310}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d77bb07f302485f84c54ad4cb3c16c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &860000348
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 860000310}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6654588a35f45aea1df8048d0f7ae4a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  console: {fileID: 860000313}
-  cutscenes: {fileID: 860000412}
-  player: {fileID: 860000003}
-  cameraFollow: {fileID: 519420034}
-  core: {fileID: 860000346}
-  strangerSprite: {fileID: 21300000, guid: 7859583cab3e460eb6a1d1eac26810f6, type: 3}
-  alarmShader: {fileID: 4800000, guid: c2310e5c3c3b42628db2047815067d79, type: 3}
-  backgroundMusic: {fileID: 860000413}
-  impactMusic: {fileID: 8300000, guid: 1fad0a246fd84e70bb34941b97455f49, type: 3}
-  projectionCenter: {x: 0, y: 2.01}
-  projectionSize: {x: 0.82, y: 1.58}
-  projectionDialogue:
-  - speaker: "Ксюша"
-    text: "Доктор, это он? Тот, кого мы только что слышали?"
-  - speaker: "Доктор"
-    text: "Да. ТАРДИС восстановила изображение из той же записи."
-  - speaker: "Курита"
-    text: "На нём маска. Лица совсем не видно."
-  finalDialogue:
-  - speaker: "Курита"
-    text: "Что это было?!"
-  - speaker: "Доктор"
-    text: "Удар снаружи. Держитесь!"
-  - speaker: "Ксюша"
-    text: "Доктор, ядро краснеет!"
-  - speaker: "Доктор"
-    text: "Вижу. Нужно удержать ТАРДИС на курсе."
-  controlDialogue:
-  - speaker: "Центр управления"
-    text: "Ручное управление готово. Взять управление?"
-  nextScene: TardisArcade
+  - speaker: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044B\u0439
+      \u0441\u0438\u0433\u043D\u0430\u043B"
+    text: "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u2014 \u0433\u043E\u0441\u0442\u0438\u043D\u0430\u044F
+      \u0432 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u0435. \u0417\u0430\u043F\u0438\u0441\u044C
+      \u0441\u0434\u0435\u043B\u0430\u043D\u0430 \u043F\u043E\u0441\u043B\u0435 \u043E\u0442\u043B\u0451\u0442\u0430
+      \u0422\u0410\u0420\u0414\u0418\u0421. \u0421\u043B\u044B\u0448\u043D\u044B
+      \u0448\u0430\u0433\u0438 \u0438 \u043D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u044B\u0439
+      \u0433\u043E\u043B\u043E\u0441."
+  - speaker: "\u041D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u044B\u0439 \u0433\u043E\u043B\u043E\u0441"
+    text: "\u0423\u0436\u0435 \u0443\u0448\u043B\u0438. \u0421\u043B\u0435\u0434
+      \u0435\u0449\u0451 \u0442\u0451\u043F\u043B\u044B\u0439."
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u041A\u0442\u043E-\u0442\u043E \u0432\u043E\u0448\u0451\u043B \u0432
+      \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u0443 \u0441\u0440\u0430\u0437\u0443
+      \u043F\u043E\u0441\u043B\u0435 \u0442\u043E\u0433\u043E, \u043A\u0430\u043A
+      \u043C\u044B \u0443\u043B\u0435\u0442\u0435\u043B\u0438. \u0418 \u043E\u043D
+      \u0438\u0441\u043A\u0430\u043B \u043D\u0430\u0441?"
 --- !u!1 &860000314
 GameObject:
   m_ObjectHideFlags: 0
@@ -2037,9 +3009,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.572917, y: 1.635417}
+  m_EdgeRadius: 0
 --- !u!114 &860000317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2050,11 +3055,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: def04a5ddd2f4670bf7fc01f8020cfdc, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  prompt: "открыть дешифратор"
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prompt: "\u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0434\u0435\u0448\u0438\u0444\u0440\u0430\u0442\u043E\u0440"
   dialogueLines: []
-  dialogue:
+  dialogue: 
   action:
     m_PersistentCalls:
       m_Calls: []
@@ -2103,9 +3108,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1.572917, y: 1.635417}
+  m_EdgeRadius: 0
 --- !u!114 &860000321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2116,11 +3154,11 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f8e119b49d545f1a592ffbde13859e7, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  prompt: "переключить питание"
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prompt: "\u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043F\u0438\u0442\u0430\u043D\u0438\u0435"
   dialogueLines: []
-  dialogue:
+  dialogue: 
   action:
     m_PersistentCalls:
       m_Calls: []
@@ -2166,9 +3204,42 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 0.708333, y: 0.489583}
+  m_EdgeRadius: 0
 --- !u!1 &860000326
 GameObject:
   m_ObjectHideFlags: 0
@@ -2211,9 +3282,162 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 0.708333, y: 0.489583}
+  m_EdgeRadius: 0
+--- !u!212 &860000346
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000310}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1053
+  m_Sprite: {fileID: 21300000, guid: 818c9f36277e47b2b076e16a5b0adcf3, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!114 &860000347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d77bb07f302485f84c54ad4cb3c16c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &860000348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860000310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6654588a35f45aea1df8048d0f7ae4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  console: {fileID: 860000313}
+  cutscenes: {fileID: 860000412}
+  player: {fileID: 860000003}
+  cameraFollow: {fileID: 519420034}
+  core: {fileID: 860000346}
+  strangerSprite: {fileID: 21300000, guid: 7859583cab3e460eb6a1d1eac26810f6, type: 3}
+  alarmShader: {fileID: 4800000, guid: c2310e5c3c3b42628db2047815067d79, type: 3}
+  backgroundMusic: {fileID: 860000413}
+  impactMusic: {fileID: 8300000, guid: 1fad0a246fd84e70bb34941b97455f49, type: 3}
+  projectionCenter: {x: 0, y: 2.01}
+  projectionSize: {x: 0.82, y: 1.58}
+  projectionDialogue:
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0414\u043E\u043A\u0442\u043E\u0440, \u044D\u0442\u043E \u043E\u043D?
+      \u0422\u043E\u0442, \u043A\u043E\u0433\u043E \u043C\u044B \u0442\u043E\u043B\u044C\u043A\u043E
+      \u0447\u0442\u043E \u0441\u043B\u044B\u0448\u0430\u043B\u0438?"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0414\u0430. \u0422\u0410\u0420\u0414\u0418\u0421 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0430
+      \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0438\u0437
+      \u0442\u043E\u0439 \u0436\u0435 \u0437\u0430\u043F\u0438\u0441\u0438."
+  - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+    text: "\u041D\u0430 \u043D\u0451\u043C \u043C\u0430\u0441\u043A\u0430. \u041B\u0438\u0446\u0430
+      \u0441\u043E\u0432\u0441\u0435\u043C \u043D\u0435 \u0432\u0438\u0434\u043D\u043E."
+  finalDialogue:
+  - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+    text: "\u0427\u0442\u043E \u044D\u0442\u043E \u0431\u044B\u043B\u043E?!"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0423\u0434\u0430\u0440 \u0441\u043D\u0430\u0440\u0443\u0436\u0438. \u0414\u0435\u0440\u0436\u0438\u0442\u0435\u0441\u044C!"
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0414\u043E\u043A\u0442\u043E\u0440, \u044F\u0434\u0440\u043E \u043A\u0440\u0430\u0441\u043D\u0435\u0435\u0442!"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0412\u0438\u0436\u0443. \u041D\u0443\u0436\u043D\u043E \u0443\u0434\u0435\u0440\u0436\u0430\u0442\u044C
+      \u0422\u0410\u0420\u0414\u0418\u0421 \u043D\u0430 \u043A\u0443\u0440\u0441\u0435."
+  controlDialogue:
+  - speaker: "\u0426\u0435\u043D\u0442\u0440 \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F"
+    text: "\u0420\u0443\u0447\u043D\u043E\u0435 \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435
+      \u0433\u043E\u0442\u043E\u0432\u043E. \u0412\u0437\u044F\u0442\u044C \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435?"
+  nextScene: TardisArcade
 --- !u!1 &860000400
 GameObject:
   m_ObjectHideFlags: 0
@@ -2227,6 +3451,9 @@ GameObject:
   m_Layer: 0
   m_Name: Space Flight
   m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &860000401
 Transform:
@@ -2239,8 +3466,10 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.25, y: 1.25, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &860000402
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2249,11 +3478,56 @@ SpriteRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 860000400}
   m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 8edb75ad50e94b4188b770073b601ab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
   m_SortingOrder: -200
   m_Sprite: {fileID: 21300000, guid: 29620378be4f476aab570aeb119ba506, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &860000410
 GameObject:
   m_ObjectHideFlags: 0
@@ -2268,6 +3542,9 @@ GameObject:
   m_Layer: 0
   m_Name: TARDIS Cutscenes
   m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &860000411
 Transform:
@@ -2280,8 +3557,10 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &860000412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2292,8 +3571,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 37a8639b9218445f92511ec9c358fb64, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   player: {fileID: 860000003}
   powerPanel: {fileID: 860000321}
   temporalConsole: {fileID: 860000313}
@@ -2306,49 +3585,212 @@ MonoBehaviour:
     station: {x: -4.25, y: -1.8}
     consoleStation: {x: -5.7, y: -0.65}
     beforeSignals:
-    - speaker: "Курита"
-      text: "Я побуду у левого пульта. Скажи, если понадобится помощь с волной."
+    - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+      text: "\u0414\u0430\u0432\u0430\u0439, \u043C\u0438\u043B\u0430\u044F! \u042D\u0442\u043E
+        \u0436\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u044F\u0449\u0435\u0435
+        \u043F\u0440\u0438\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435! \u0410
+        \u043C\u044B \u0432 \u043D\u0435\u043C - \u0441\u0430\u043C\u044B\u0435 \u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0438\u0435
+        \u043F\u0443\u043F\u0441\u044B"
     afterPiano:
-    - speaker: "Курита"
-      text: "Наше пианино даже отсюда узнаётся. Интересно, что ещё будка успела записать?"
+    - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+      text: "\u0422\u044B \u0442\u0430\u043A \u0445\u043E\u0440\u043E\u0448\u043E
+        \u0441\u044B\u0433\u0440\u0430\u043B\u0430! \u041F\u043E\u0432\u0435\u0437\u043B\u043E,
+        \u0447\u0442\u043E \u0422\u0430\u0440\u0434\u0438\u0441 \u0443\u0441\u043F\u0435\u043B\u0430
+        \u044D\u0442\u043E \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044C, \u0434\u0430?"
     afterLanding:
-    - speaker: "Курита"
-      text: "Точно, этот гул я слышал из гостиной. Осталась ещё одна запись, да?"
+    - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+      text: "\u042D\u0442\u043E \u0436\u0435 \u0422\u0430\u0440\u0434\u0438\u0441
+        \u0442\u0430\u043A \u0437\u0430\u0433\u0443\u0434\u0435\u043B\u0430, \u043A\u043E\u0433\u0434\u0430
+        \u043F\u0440\u0438\u0437\u0435\u043C\u043B\u044F\u043B\u0430\u0441\u044C!
+        \u041A\u0430\u0436\u0435\u0442\u0441\u044F \u0440\u0435\u0441\u0438\u0432\u0435\u0440
+        \u0444\u0438\u043A\u0441\u0438\u0440\u0443\u0435\u0442 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439
+        \u0441\u0438\u0433\u043D\u0430\u043B, \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E
+        \u0435\u0433\u043E \u0442\u0435\u0431\u0435 \u043D\u0430 \u043F\u0440\u043E\u044F\u0432\u043A\u0443,
+        \u043F\u0440\u0438\u043D\u0438\u043C\u0430\u0439"
     afterStranger:
-    - speaker: "Курита"
-      text: "Он сказал «уже ушли» так, будто знал, что мы там были."
+    - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+      text: "\u041E\u043D \u0441\u043A\u0430\u0437\u0430\u043B \xAB\u0443\u0436\u0435
+        \u0443\u0448\u043B\u0438\xBB \u0442\u0430\u043A, \u0431\u0443\u0434\u0442\u043E
+        \u0437\u043D\u0430\u043B, \u0447\u0442\u043E \u043C\u044B \u0442\u0430\u043C
+        \u0431\u044B\u043B\u0438. \u041A\u0430\u043A-\u0442\u043E \u0441\u043E\u0432\u0441\u0435\u043C
+        \u044D\u0442\u043E \u0432\u0441\u0435 \u0436\u0443\u0442\u043A\u043E\u0432\u0430\u0442\u043E
+        \u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0441\u044F.."
     afterImpact:
-    - speaker: "Курита"
-      text: "Пытаюсь понять, что нас задело. Если готова, возьми управление на центральном пульте."
+    - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+      text: "\u0420\u0435\u0441\u0438\u0432\u0435\u0440 \u043A\u0430\u0436\u0435\u0442\u0441\u044F
+        \u0444\u0438\u043A\u0441\u0438\u0440\u0443\u0435\u0442 \u043C\u043D\u043E\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0439
+        \u043A\u043E\u043D\u0442\u0430\u043A\u0442! \u0412\u0438\u0436\u0443 \u043A\u0443\u0447\u0443
+        \u043A\u043E\u0441\u043C\u0438\u0447\u0435\u0441\u043A\u0438\u0445! \u0414\u0430,
+        \u0438\u043C\u0435\u043D\u043D\u043E \u043A\u043E\u0441\u043C\u0438\u0447\u0435\u0441\u043A\u0438\u0445
+        \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439!"
   doctor:
     prefab: {fileID: 100, guid: 7daaa38423ff4bbca34f7e3ac233f22d, type: 3}
     entryOffset: 0.33
     station: {x: 4.25, y: -1.8}
     consoleStation: {x: 5.7, y: -0.65}
     beforeSignals:
-    - speaker: "Доктор"
-      text: "Начни с правого пульта. Проложи цепь к дешифратору, чтобы на левом экране появилась волна."
+    - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+      text: "\u041D\u0430\u0447\u043D\u0438 \u0441 \u043F\u0440\u0430\u0432\u043E\u0433\u043E
+        \u043F\u0443\u043B\u044C\u0442\u0430. \u041F\u0440\u043E\u043B\u043E\u0436\u0438
+        \u044D\u043D\u0435\u0440\u0433\u0438\u044E \u0447\u0435\u0440\u0435\u0437
+        \u0446\u0435\u043F\u044C \u043A \u0434\u0435\u0448\u0438\u0444\u0440\u0430\u0442\u043E\u0440\u0443,
+        \u0430 \u043F\u043E\u0442\u043E\u043C \u043F\u043E\u043B\u0443\u0447\u0438
+        \u0441 \u043F\u043E\u043C\u043E\u0449\u044C\u044E \u043D\u0435\u0433\u043E
+        \u0441\u0438\u0433\u043D\u0430\u043B. \u041A\u0430\u043A \u0441\u0438\u0433\u043D\u0430\u043B
+        \u0431\u0443\u0434\u0435\u0442 \u0433\u043E\u0442\u043E\u0432 \u0435\u0433\u043E
+        \u043D\u0443\u0436\u043D\u043E \u0431\u0443\u0434\u0435\u0442 \u0441\u0442\u0430\u0431\u0438\u043B\u0438\u0437\u0438\u0440\u043E\u0432\u0430\u0442\u044C
+        \u043D\u0430 \u0445\u0440\u043E\u043D\u043E \u043F\u0443\u043B\u044C\u0442\u0435
+        \u043F\u043E \u0446\u0435\u043D\u0442\u0440\u0443, \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E
+        \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u044C \u044D\u043D\u0435\u0440\u0433\u0438\u044E
+        \u043E\u0431\u0440\u0430\u0442\u043D\u043E \u0432 \u043F\u0443\u043D\u043A\u0442
+        \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F!"
     afterPiano:
-    - speaker: "Доктор"
-      text: "Значит, сигнал действительно из вашей квартиры. Питание уже возвращено в центр. Для следующей записи снова направь его налево."
+    - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+      text: "\u0417\u043D\u0430\u0447\u0438\u0442, \u0441\u0438\u0433\u043D\u0430\u043B
+        \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E
+        \u0438\u0437 \u0432\u0430\u0448\u0435\u0439 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u044B.
+        \u041F\u0438\u0442\u0430\u043D\u0438\u0435 \u0443\u0436\u0435 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0435\u043D\u043E
+        \u0432 \u0446\u0435\u043D\u0442\u0440. \u0414\u043B\u044F \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0439
+        \u0437\u0430\u043F\u0438\u0441\u0438 \u0441\u043D\u043E\u0432\u0430 \u043D\u0430\u043F\u0440\u0430\u0432\u044C
+        \u0435\u0433\u043E \u043D\u0430\u043B\u0435\u0432\u043E."
     afterLanding:
-    - speaker: "Доктор"
-      text: "ТАРДИС записала и собственное приземление. Посмотрим, откуда пришёл третий сигнал."
+    - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+      text: "\u042D\u0445, \u044D\u0442\u043E \u043F\u0440\u043E\u0441\u0442\u043E
+        \u043F\u0440\u0438\u0437\u0435\u043C\u043B\u0435\u043D\u0438\u0435 \u0422\u0430\u0440\u0434\u0438\u0441.
+        \u0410 \u043A\u0442\u043E \u0441\u043A\u0430\u0437\u0430\u043B, \u0447\u0442\u043E
+        \u0431\u0443\u0434\u0435\u0442 \u043F\u0440\u043E\u0441\u0442\u043E?"
     afterStranger:
-    - speaker: "Доктор"
-      text: "Кто бы это ни был, он пришёл уже после нас. Я сохраню запись. Надо понять, что он искал."
+    - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+      text: "\u041E\u043D.. \u042D\u0442\u043E \u043A\u043E\u0441\u0442\u044E\u043C
+        \u043D\u0435 \u0438\u0437 \u0432\u0430\u0448\u0435\u0433\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438.
+        \u0425\u043C.. \u041E\u043D \u043A\u0430\u0436\u0435\u0442\u0441\u044F \u043C\u043D\u0435
+        \u0437\u043D\u0430\u043A\u043E\u043C\u044B\u043C.... \u042F \u043F\u0440\u043E
+        \u043A\u043E\u0441\u0442\u044E\u043C, \u043D\u0435 \u043F\u0440\u043E \u044D\u0442\u0443
+        \u0442\u0430\u0438\u043D\u0441\u0442\u0432\u0435\u043D\u043D\u0443\u044E
+        \u043F\u0435\u0440\u0441\u043E\u043D\u0443.."
     afterImpact:
-    - speaker: "Доктор"
-      text: "Я стабилизирую контуры. Ксюша, центральный пульт готов к ручному управлению."
+    - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+      text: "\u042F \u0441\u0442\u0430\u0431\u0438\u043B\u0438\u0437\u0438\u0440\u0443\u044E
+        \u043A\u043E\u043D\u0442\u0443\u0440\u044B. \u041A\u0441\u044E\u0448\u0430,
+        \u0446\u0435\u043D\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u0443\u043B\u044C\u0442
+        \u0433\u043E\u0442\u043E\u0432 \u043A \u0440\u0443\u0447\u043D\u043E\u043C\u0443
+        \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044E. \u042F \u043F\u043E\u0441\u0442\u0430\u0440\u0430\u044E\u0441\u044C
+        \u0443\u0441\u0438\u043B\u0438\u0442\u044C \u043D\u0430\u0448\u0443 \u0437\u0430\u0449\u0438\u0442\u0443
+        \u0438 \u0437\u0430\u043F\u0443\u0449\u0443 \u043E\u0431\u043E\u0440\u043E\u043D\u043D\u044B\u0439
+        \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B, \u0430 \u0442\u044B \u0431\u044B\u0441\u0442\u0440\u0435\u0435
+        \u0437\u0430 \u043F\u0443\u043B\u044C\u0442!"
   openingDialogue:
-  - speaker: "Курита"
-    text: "Подожди. Мы точно все вошли в одну и ту же будку?"
-  - speaker: "Доктор"
-    text: "Добро пожаловать в ТАРДИС. Похоже, она поймала три сигнала из вашей квартиры."
-  - speaker: "Ксюша"
-    text: "Можно узнать, что там происходит?"
-  - speaker: "Доктор"
-    text: "Справа направь питание на левый дешифратор и совмести волны. Потом верни питание в центр и восстанови запись."
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0414\u043E\u0431\u0440\u043E \u043F\u043E\u0436\u0430\u043B\u043E\u0432\u0430\u0442\u044C
+      \u0432 \u043C\u043E\u044E \u043E\u0431\u0438\u0442\u0435\u043B\u044C, \u0434\u0440\u0443\u0437\u044C\u044F!"
+  - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+    text: "\u0412\u0430\u0430\u0443! \u041D\u0438\u043A\u043E\u0433\u0434\u0430 \u0431\u044B
+      \u043D\u0435 \u043F\u043E\u0434\u0443\u043C\u0430\u043B, \u0447\u0442\u043E
+      \u0441\u043C\u043E\u0433\u0443 \u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0441\u044F
+      \u043D\u0430 \u043A\u043E\u0441\u043C\u0438\u0447\u0435\u0441\u043A\u043E\u043C
+      \u043A\u043E\u0440\u0430\u0431\u043B\u0435!"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0422\u0435\u0445\u043D\u0438\u0447\u0435\u0441\u043A\u0438 \u044D\u0442\u043E
+      \u043D\u0435 \u043A\u043E\u0441\u043C\u0438\u0447\u0435\u0441\u043A\u0438\u0439
+      \u043A\u043E\u0440\u0430\u0431\u043B\u044C, \u0432 \u043F\u0440\u0438\u0432\u044B\u0447\u043D\u043E\u043C
+      \u0432\u0430\u043C \u043F\u043E\u043D\u0438\u043C\u0430\u043D\u0438\u0438 \u044D\u0442\u043E\u0433\u043E
+      \u0441\u043B\u043E\u0432\u0430."
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u042D\u0442\u0430 \u043A\u0440\u043E\u0448\u043A\u0430 \u043C\u043E\u0436\u0435\u0442
+      \u043F\u0443\u0442\u0435\u0448\u0435\u0441\u0442\u0432\u043E\u0432\u0430\u0442\u044C
+      \u043D\u0435 \u0442\u043E\u043B\u044C\u043A\u043E \u0441\u0440\u0435\u0434\u0438
+      \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0430, \u043E\u043D\u0430
+      \u043C\u043E\u0436\u0435\u0442 \u043F\u0435\u0440\u0435\u0441\u0435\u043A\u0430\u0442\u044C
+      \u0438 \u0433\u0440\u0430\u043D\u0438\u0446\u044B \u0432\u0440\u0435\u043C\u0435\u043D\u0438"
+  - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+    text: "\u0414\u0430.. \u041A\u0430\u0436\u0435\u0442\u0441\u044F \u044F \u0432\u0441\u0435
+      \u043F\u043E\u043D\u044F\u043B.."
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0414\u043E\u043A\u0442\u043E\u0440, \u0442\u043E\u0433\u0434\u0430 \u043A\u0443\u0434\u0430
+      \u043C\u044B \u0432 \u0442\u0430\u043A\u043E\u043C \u0441\u043B\u0443\u0447\u0430\u0435
+      \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C\u0441\u044F?"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0422\u0443\u0434\u0430, \u043E\u0442\u043A\u0443\u0434\u0430 \u0442\u0430\u0440\u0434\u0438\u0441
+      \u0444\u0438\u043A\u0441\u0438\u0440\u0443\u0435\u0442 \u0441\u0430\u043C\u0443\u044E
+      \u043F\u0435\u0440\u0432\u0443\u044E \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u0443\u044E
+      \u0430\u043D\u043E\u043C\u0430\u043B\u0438\u044E. \u042F \u043F\u043E\u043B\u0430\u0433\u0430\u044E,
+      \u0447\u0442\u043E \u0438\u043C\u0435\u043D\u043D\u043E \u0442\u0430\u043C
+      \u0432\u0441\u0435 \u043F\u0440\u043E\u0438\u0441\u0445\u043E\u0434\u044F\u0449\u0438\u0435
+      \u0441 \u0432\u0430\u043C\u0438 \u0441\u0442\u0440\u0430\u043D\u043D\u043E\u0441\u0442\u0438
+      \u0438 \u043D\u0430\u0447\u0430\u043B\u0438\u0441\u044C."
+  - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+    text: "\u041D\u043E \u0414\u043E\u043A\u0442\u043E\u0440! \u042F \u0442\u0430\u043A
+      \u0438 \u043D\u0435 \u043C\u043E\u0433\u0443 \u043F\u043E\u043D\u044F\u0442\u044C,
+      \u043E \u043A\u0430\u043A\u0438\u0445 \u0441\u0442\u0440\u0430\u043D\u043D\u043E\u0441\u0442\u044F\u0445
+      \u0438\u0434\u0435\u0442 \u0440\u0435\u0447\u044C?"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u041D\u0435\u0434\u0430\u0432\u043D\u043E \u0422\u0430\u0440\u0434\u0438\u0441
+      \u043D\u0430\u0447\u0430\u043B\u0430 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u0442\u044C
+      \u0430\u043D\u043E\u043C\u0430\u043B\u044C\u043D\u0443\u044E \u0442\u0435\u043C\u043F\u043E\u0440\u0430\u043B\u044C\u043D\u0443\u044E
+      \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0441\u0442\u044C \u0432 \u043F\u0440\u0435\u0434\u0435\u043B\u0430\u0445
+      \u0432\u0430\u0448\u0435\u0439 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u044B."
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u044F \u043D\u0435 \u043E\u0431\u0440\u0430\u0449\u0430\u043B
+      \u043D\u0430 \u044D\u0442\u043E \u0432\u043D\u0438\u043C\u0430\u043D\u0438\u044F,
+      \u0441\u043F\u0438\u0441\u044B\u0432\u0430\u043B \u0432\u0441\u0435 \u043D\u0430
+      \u043F\u043E\u043C\u0435\u0445\u0438 \u0438 \u0438\u0437\u043D\u043E\u0441
+      \u043F\u0440\u0438\u0431\u043E\u0440\u043E\u0432. \u0414\u0430\u0432\u043D\u043E
+      \u0443\u0436\u0435 \u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043B\u043E \u043F\u0435\u0440\u0435\u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C
+      \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u0434\u0435\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438
+      \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432, \u043D\u043E \u0447\u0442\u043E-\u0442\u043E
+      \u0440\u0443\u043A\u0438 \u043D\u0438\u043A\u0430\u043A \u043D\u0435 \u0434\u043E\u0445\u043E\u0434\u0438\u043B\u0438..."
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0422\u0430\u043A \u0432\u043E\u0442. \u041F\u043E\u0442\u043E\u043C
+      \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C
+      \u043F\u043E\u0434\u043E\u0431\u043D\u044B\u0445 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432,
+      \u043E\u0442\u043B\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u044B\u0445
+      \u0442\u0430\u0440\u0434\u0438\u0441, \u0443\u0441\u0438\u043B\u0438\u0432\u0430\u043B\u0430\u0441\u044C.
+      \u0411\u0443\u0434\u0442\u043E \u043A\u0442\u043E-\u0442\u043E \u0440\u0430\u0437
+      \u0437\u0430 \u0440\u0430\u0437\u043E\u043C \u0441\u043A\u0430\u043A\u0430\u043B
+      \u043F\u043E \u043B\u0438\u043D\u0438\u0438 \u0445\u0440\u043E\u043D\u043E\u043B\u043E\u0433\u0438\u0438. "
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u041C\u043D\u0435 \u043A\u0430\u0437\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E
+      \u043D\u0438\u043A\u043E\u043C\u0443 \u043A\u0440\u043E\u043C\u0435 \u043C\u0435\u043D\u044F
+      \u044D\u0442\u043E \u043D\u0435 \u043F\u043E \u0441\u0438\u043B\u0430\u043C..
+      \u041D\u043E \u0432\u0438\u0434\u0438\u043C\u043E \u0435\u0441\u0442\u044C
+      \u0435\u0449\u0435 \u043A\u0442\u043E-\u0442\u043E... "
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0415\u0449\u0435 \u043E\u0434\u0438\u043D \u0434\u043E\u043A\u0442\u043E\u0440?
+      \u041D\u043E \u0447\u0442\u043E \u0435\u043C\u0443 \u043D\u0443\u0436\u043D\u043E
+      \u043E\u0442 \u043D\u0430\u0441?"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u041D\u0435 \u0437\u043D\u0430\u044E \u0438 \u043D\u0435 \u0437\u043D\u0430\u044E..
+      \u042D\u0442\u043E \u044F \u0438 \u0445\u043E\u0447\u0443 \u0432\u044B\u044F\u0441\u043D\u0438\u0442\u044C,
+      \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u044F \u0438 \u0432\u0437\u044F\u043B
+      \u0432\u0430\u0441 \u0441 \u0441\u043E\u0431\u043E\u0439 - \u0447\u0442\u043E\u0431\u044B
+      \u0432\u044B\u044F\u0441\u043D\u0438\u0442\u044C \u0438 \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E
+      \u043F\u043E\u043C\u0435\u0448\u0430\u0442\u044C \u0435\u0433\u043E \u043F\u043B\u0430\u043D\u0430\u043C. "
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0421\u043E\u0431\u044B\u0442\u0438\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E
+      \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C \u0413\u0440\u0430\u043D\u0434\u0438\u043E\u0437\u043D\u044B\u043C,
+      \u041A\u0443\u0440\u0438\u0442\u0430!"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u041F\u043E\u0441\u0442\u043E\u0439\u0442\u0435! \u041A\u0430\u0436\u0435\u0442\u0441\u044F
+      \u0422\u0430\u0440\u0434\u0438\u0441 \u0444\u0438\u043A\u0441\u0438\u0440\u0443\u0435\u0442
+      \u0435\u0449\u0435 \u0441\u0438\u0433\u043D\u0430\u043B\u044B \u0438\u0437
+      \u0432\u0430\u0448\u0435\u0439 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u044B!
+      \u0421\u0443\u0434\u044F \u043F\u043E \u0433\u0440\u0430\u0444\u0438\u043A\u0443
+      \u043E\u043D\u0438 \u043F\u043E\u044F\u0432\u0438\u043B\u0438\u0441\u044C \u0441\u0440\u0430\u0437\u0443
+      \u043F\u043E\u0441\u043B\u0435 \u043D\u0430\u0448\u0435\u0433\u043E \u0441
+      \u0432\u0430\u043C\u0438 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F!"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u041F\u043E\u043C\u043E\u0433\u0438\u0442\u0435 \u043C\u043D\u0435! \u041A\u0443\u0440\u0438\u0442\u0430
+      - \u0438\u0434\u0438 \u043A \u043B\u0435\u0432\u043E\u043C\u0443 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0443
+      \u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439 \u0440\u0435\u0441\u0438\u0432\u0435\u0440.
+      \u041A\u0441\u044E\u0448\u0430! \u0422\u044B \u0434\u043E\u043B\u0436\u043D\u0430
+      \u0431\u0443\u0434\u0435\u0448\u044C \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u0438\u0442\u044C
+      \u044D\u043D\u0435\u0440\u0433\u0438\u044E \u043D\u0430 \u0434\u0435\u0448\u0438\u0444\u0440\u0430\u0442\u043E\u0440,
+      \u0430 \u0437\u0430\u0442\u0435\u043C \u0441\u0442\u0430\u0431\u0438\u043B\u0438\u0437\u0438\u0440\u043E\u0432\u0430\u0442\u044C
+      \u0438 \u0434\u0435\u0448\u0438\u0444\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0438\u0433\u043D\u0430\u043B!
+      \u042F \u0432\u044B\u043D\u0443\u0436\u0434\u0435\u043D \u043E\u0441\u0442\u0430\u0442\u044C\u0441\u044F
+      \u0443 \u043F\u0443\u043B\u044C\u0442\u0430 \u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u0438,
+      \u0442\u0430\u043A \u043A\u0430\u043A \u0432\u0440\u0435\u043C\u0435\u043D\u0438
+      \u043C\u0430\u043B\u043E!"
 --- !u!114 &860000413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2359,10 +3801,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a502099534354e8fac379c5e9b99f459, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   track: {fileID: 8300000, guid: e3d86bb6f6cb4fb897c7bb007928a7b9, type: 3}
+  intro: {fileID: 0}
   volume: 0.28
+  loop: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

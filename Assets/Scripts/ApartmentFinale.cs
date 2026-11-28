@@ -22,6 +22,7 @@ namespace PupsGame
         [SerializeField] private Sprite spruce;
         [SerializeField] private Sprite[] arbeninaFrames;
         [SerializeField] private Sprite[] patrickFrames;
+        [SerializeField] private Sprite[] kissFrames;
 
         private static readonly Vector2 KsyushaPlace = new(2.82f, -.16f);
         private static readonly Vector2 ArbeninaPlace = new(1.76f, .42f);
@@ -31,6 +32,8 @@ namespace PupsGame
         private static readonly Vector2 Doorstep = new(.53f, -.40f);
         private static readonly Vector2 DoctorPlace = new(1.15f, -.46f);
         private static readonly Vector2 PatrickPlace = new(.16f, -.91f);
+        private static readonly Vector2 KissCenter = new(2.78f, -.59f);
+        private const float KissHalfSpacing = .247f;
         private static readonly Vector2 PortalPlace = new(1.15f, .81f);
         private static readonly Color Pink = new(1f, .38f, .70f);
         private static readonly Color Blue = new(.47f, .76f, 1f);
@@ -70,6 +73,13 @@ namespace PupsGame
             new(Ksyusha, "А я боялась, что найду тебя и ты меня не узнаешь. Мне так хорошо снова слышать твой голос."),
             new(Kurita, "Я тебя узнал бы даже по тому, как ты ставишь чайник. Только вот когда нам теперь праздновать?"),
             new(Ksyusha, "Торт-то ещё в холодильнике. Но как успеть собрать всех до полуночи?")
+        };
+
+        private static readonly DialogueLine[] AfterKiss =
+        {
+            new(Kurita, "С днём рождения, Ксюш. Я хотел сказать это ещё утром."),
+            new(Ksyusha, "Я так рада, что ты рядом. Побудь со мной ещё минутку?"),
+            new(Kurita, "Конечно. А с праздником мы что-нибудь придумаем.")
         };
 
         private static readonly DialogueLine[] FairyPlan =
@@ -134,8 +144,11 @@ namespace PupsGame
             yield return Depart();
 
             yield return Frame(new Vector2(2.44f, -.28f), .63f);
+            yield return WalkKsyusha(movement, new Vector2(2.12f, -.53f), .75f);
             movement.SetFacing(Vector2.right);
             yield return Speak(AfterDeparture);
+            yield return Kiss(movement);
+            yield return Speak(AfterKiss);
 
             fairy.Begin((Vector2)kettle.bounds.center + new Vector2(.04f, .15f));
             yield return new WaitForSecondsRealtime(1.15f);
@@ -152,6 +165,49 @@ namespace PupsGame
             fairy.enabled = false;
             cameraFollow.enabled = false;
             IsReadyForCredits = true;
+            yield return new WaitForSecondsRealtime(1.5f);
+            LocationTransition.Load("Location11", .75f);
+        }
+
+        private IEnumerator Kiss(TopDownMovement movement)
+        {
+            var heroine = player.GetComponent<SpriteRenderer>();
+            var kuritaWalk = kurita.GetComponent<NpcDirectionalAnimation>();
+            var heroineFeet = KissCenter - Vector2.right * KissHalfSpacing;
+            var kuritaFeet = KissCenter + Vector2.right * KissHalfSpacing;
+            Vector2 kuritaStart = kurita.transform.position;
+            const float approachSeconds = .67f;
+            StartCoroutine(WalkKsyusha(movement, heroineFeet, approachSeconds));
+            yield return Animate(approachSeconds, t => kurita.transform.position = Vector2.Lerp(kuritaStart, kuritaFeet, t));
+            movement.SetFacing(Vector2.right);
+            kuritaWalk.FaceLeft();
+
+            var pose = effects.MakeSprite("Ксюша и Курита — поцелуй", kissFrames[0], KissCenter,
+                Mathf.Max(heroine.sortingOrder, kurita.sortingOrder) + 1);
+            heroine.enabled = kurita.enabled = false;
+            yield return new WaitForSecondsRealtime(.20f);
+            pose.sprite = kissFrames[1];
+            yield return new WaitForSecondsRealtime(.78f);
+            pose.sprite = kissFrames[2];
+            yield return new WaitForSecondsRealtime(.34f);
+            pose.enabled = false;
+            Destroy(pose.gameObject);
+            heroine.enabled = kurita.enabled = true;
+            yield return new WaitForSecondsRealtime(.25f);
+        }
+
+        private IEnumerator WalkKsyusha(TopDownMovement movement, Vector2 target, float seconds)
+        {
+            var heroine = player.GetComponent<SpriteRenderer>();
+            Vector2 from = player.transform.position;
+            Vector2 heading = target - from;
+            movement.SetFacing(heading);
+            yield return Animate(seconds, t =>
+            {
+                player.transform.position = Vector2.Lerp(from, target, t);
+                heroine.sprite = movement.GetWalkPose(heading, t * seconds);
+            });
+            movement.SetFacing(heading);
         }
 
         private IEnumerator WakeKurita(SpriteRenderer asleep)

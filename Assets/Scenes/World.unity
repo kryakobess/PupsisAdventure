@@ -295,7 +295,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 830000261}
-  apartment: {fileID: 820000002}
+  playArea: {fileID: 820000002}
   apartmentNorthWall: {fileID: 820000062}
   balconyNorthWall: {fileID: 820000032}
   balconyStreet: {fileID: 820000212}
@@ -2079,7 +2079,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45ff31a669504bd79d60d74203d3f8f6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
 --- !u!1 &830000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -5719,31 +5719,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.25, y: 0.125}
   m_EdgeRadius: 0
---- !u!1001 &860000001
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3.0625
-      objectReference: {fileID: 0}
-    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
 --- !u!4 &830000261 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
@@ -5758,8 +5733,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36f5ebf245aa499eadf86ac93fbf2aac, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &830000270
 GameObject:
   m_ObjectHideFlags: 0
@@ -6943,7 +6918,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   track: {fileID: 8300000, guid: ec1dacaa9d5d4936b42a4abf3b496780, type: 3}
+  intro: {fileID: 0}
   volume: 0.28
+  loop: 1
 --- !u!1 &850000010
 GameObject:
   m_ObjectHideFlags: 0
@@ -7138,29 +7115,84 @@ MonoBehaviour:
   - {x: 0.41, y: -2.5}
   - {x: 0.41, y: 0.15}
   kuritaDialogue:
-  - speaker: "\u041A\u0441\u044E\u0448\u0430"
-    text: "\u041A\u0443\u0440\u0438\u0442\u0430, \u043E\u0442\u043A\u0443\u0434\u0430
-      \u0437\u0434\u0435\u0441\u044C \u044D\u0442\u0430 \u0431\u0443\u0434\u043A\u0430?"
   - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
-    text: "\u041E\u043D\u0430 \u0432\u0441\u0451 \u0435\u0449\u0451 \u043C\u0435\u0440\u0446\u0430\u0435\u0442.
-      \u0414\u0430\u0432\u0430\u0439 \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0438\u043C,
-      \u0447\u0442\u043E \u0431\u0443\u0434\u0435\u0442 \u0434\u0430\u043B\u044C\u0448\u0435."
+    text: "\u0422\u044B \u0432\u0438\u0434\u0438\u0448\u044C \u0442\u043E \u0436\u0435,
+      \u0447\u0442\u043E \u0438 \u044F?"
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0414\u0430. \u041C\u043D\u0435 \u043A\u0430\u0436\u0435\u0442\u0441\u044F
+      \u044D\u0442\u043E \u0431\u0443\u0434\u043A\u0430. \u0410\u043D\u0433\u043B\u0438\u0439\u0441\u043A\u0430\u044F
+      \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u043D\u0430\u044F \u0431\u0443\u0434\u043A\u0430.
+      \u041E\u043D\u0430 \u043A\u0430\u0436\u0435\u0442\u0441\u044F \u043C\u043D\u0435
+      \u0437\u043D\u0430\u043A\u043E\u043C\u043E\u0439.. \u0411\u0443\u0434\u0442\u043E
+      \u0432\u043E \u0441\u043D\u0435 \u0432\u0438\u0434\u0435\u043B\u0430, \u043D\u043E
+      \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043F\u043E\u043C\u043D\u044E"
+  - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+    text: "\u041D\u0435 \u044D\u0442\u043E\u0433\u043E \u044F \u043E\u0436\u0438\u0434\u0430\u043B..
+      \u041A\u0430\u0436\u0435\u0442\u0441\u044F \u043E\u043D\u0430 \u043F\u044B\u0442\u0430\u0435\u0442\u0441\u044F
+      \u043F\u0440\u0438\u0437\u0435\u043C\u043B\u0438\u0442\u044C\u0441\u044F, \u043B\u0443\u0447\u0448\u0435
+      \u0431\u0443\u0434\u044C \u0430\u043A\u043A\u0443\u0440\u0430\u0442\u043D\u0435\u0435
+      \u0438 \u043D\u0435 \u043F\u043E\u0434\u0445\u043E\u0434\u0438 \u0431\u043B\u0438\u0437\u043A\u043E."
   doctorDialogue:
   - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
-    text: "\u041E! \u041A\u0430\u0436\u0435\u0442\u0441\u044F, \u044F \u043F\u0440\u0438\u0437\u0435\u043C\u043B\u0438\u043B\u0441\u044F
-      \u043F\u0440\u044F\u043C\u043E \u0432 \u0433\u043E\u0441\u0442\u0438\u043D\u043E\u0439."
-  - speaker: "\u041A\u0441\u044E\u0448\u0430"
-    text: "\u0414\u0430. \u0410 \u0432\u044B \u043A\u0442\u043E?"
+    text: "\u0424\u0443\u0445\u0445\u0445! \u041D\u0435 \u043B\u044E\u0431\u043B\u044E
+      \u044F \u0441\u0430\u0436\u0430\u0442\u044C \u0442\u0430\u0440\u0434\u0438\u0441
+      \u0432 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u0430\u0445, \u0441\u043B\u0438\u0448\u043A\u043E\u043C
+      \u044D\u0442\u043E \u0443\u0437\u043A\u043E, \u0434\u0430 \u0438 \u0431\u0435\u0441\u043F\u043E\u0440\u044F\u0434\u043E\u043A
+      \u043D\u0430\u0432\u043E\u0434\u0438\u0442\u044C \u043D\u0435 \u0445\u043E\u0447\u0435\u0442\u0441\u044F,
+      \u0432\u0430\u043C \u0436\u0435 \u043F\u043E\u0442\u043E\u043C \u0437\u0430
+      \u043C\u043D\u043E\u0439 \u0443\u0431\u0438\u0440\u0430\u0442\u044C.."
+  - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+    text: "\u0412\u044B \u043A\u0442\u043E?"
   - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
-    text: "\u042F \u0414\u043E\u043A\u0442\u043E\u0440. \u041F\u0440\u043E\u0441\u0442\u0438\u0442\u0435
-      \u0437\u0430 \u0448\u0443\u043C."
+    text: "\u042F \u0434\u043E\u043A\u0442\u043E\u0440! \u0425\u043C.. \u0422\u0430\u043A
+      \u044F \u0438 \u0434\u0443\u043C\u0430\u043B... \u0412\u044B \u0447\u0442\u043E,
+      \u0441\u043E\u0432\u0441\u0435\u043C \u043C\u0435\u043D\u044F \u043D\u0435
+      \u043F\u043E\u043C\u043D\u0438\u0442\u0435? "
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u042F \u0432\u0430\u0441 \u0441\u043E\u0432\u0441\u0435\u043C \u043D\u0435
+      \u043F\u043E\u043C\u043D\u044E, \u0435\u0441\u043B\u0438 \u0431\u044B \u043F\u043E\u043C\u043D\u0438\u043B\u0430,
+      \u043C\u043D\u0435 \u0431\u044B\u043B\u043E \u0431\u044B \u043D\u0435 \u0442\u0430\u043A
+      \u0441\u0442\u0440\u0430\u0448\u043D\u043E, \u043A\u0430\u043A \u0441\u0435\u0439\u0447\u0430\u0441"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0417\u043D\u0430\u0447\u0438\u0442 \u043F\u0440\u043E\u0433\u043D\u043E\u0437
+      \u0422\u0430\u0440\u0434\u0438\u0441 \u043E\u043A\u0430\u0437\u0430\u043B\u0441\u044F
+      \u0432\u0435\u0440\u043D\u044B\u043C. \u0412\u044B \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u043E
+      \u043D\u0435 \u0437\u0430\u043C\u0435\u0447\u0430\u043B\u0438 \u043D\u0438\u0447\u0435\u0433\u043E
+      \u0441\u0442\u0440\u0430\u043D\u043D\u043E\u0433\u043E? \u0421\u0442\u0440\u0430\u043D\u043D\u044B\u0435
+      \u0441\u043D\u044B, \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B \u0438\u043B\u0438
+      \u043B\u044E\u0434\u0438, \u043E \u043A\u043E\u0442\u043E\u0440\u044B\u0445
+      \u0432\u044B \u043F\u043E\u0447\u0435\u043C\u0443-\u0442\u043E \u043D\u0435
+      \u043F\u043E\u043C\u043D\u0438\u0442\u0435?"
+  - speaker: "\u041A\u0443\u0440\u0438\u0442\u0430"
+    text: "\u041D\u0435\u0442, \u043D\u0438\u0447\u0435\u0433\u043E \u0442\u0430\u043A\u043E\u0433\u043E..
+      \u042F \u0447\u0430\u0441\u0442\u043E \u0432\u0441\u044F\u043A\u0438\u0435
+      \u0448\u0442\u0443\u043A\u043E\u0432\u0438\u043D\u044B \u0437\u0430\u0431\u044B\u0432\u0430\u044E,
+      \u043D\u043E \u0447\u0442\u043E\u0431\u044B \u043D\u0430\u0441\u0442\u043E\u043B\u044C\u043A\u043E
+      - \u043D\u0438\u043A\u043E\u0433\u0434\u0430."
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u041A\u0443\u0440\u0438\u0442\u0430 \u0432 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0435
+      \u0432\u0440\u0435\u043C\u044F \u043F\u0440\u043E \u043A\u0430\u043A\u043E\u0435-\u0442\u043E
+      \u0433\u0440\u0430\u043D\u0434\u0438\u043E\u0437\u043D\u043E\u0435 \u0441\u043E\u0431\u044B\u0442\u0438\u0435
+      \u0433\u043E\u0432\u043E\u0440\u0438\u0442, \u0430 \u044F \u0441\u043E\u0432\u0441\u0435\u043C
+      \u043D\u0435 \u043F\u043E\u043D\u0438\u043C\u0430\u044E, \u043E \u0447\u0435\u043C
+      \u043E\u043D.."
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u041E\u0442\u043B\u0438\u0447\u043D\u043E! \u0417\u043D\u0430\u0447\u0438\u0442
+      \u0432\u044B \u0434\u043E\u043B\u0436\u043D\u044B \u043F\u043E\u0439\u0442\u0438
+      \u0441\u043E \u043C\u043D\u043E\u0439! \u041F\u043E\u0440\u0430 \u0441\u043F\u0435\u0448\u0438\u0442\u044C,
+      \u043F\u0443\u043F\u0441\u044B! \u0414\u0430\u0439\u0442\u0435 \u0437\u043D\u0430\u0442\u044C
+      \u043A\u0430\u043A \u0431\u0443\u0434\u0435\u0442\u0435 \u0433\u043E\u0442\u043E\u0432\u044B"
   doctorFollowUpDialogue:
-  - speaker: "Ксюша"
-    text: "Доктор, а что это за будка?"
-  - speaker: "Доктор"
-    text: "Это ТАРДИС. Снаружи она кажется меньше, чем внутри."
-  - speaker: "Доктор"
-    text: "Хотите зайти и посмотреть?"
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0414\u043E\u043A\u0442\u043E\u0440. \u042F \u0434\u0443\u043C\u0430\u044E
+      \u043C\u044B \u0433\u043E\u0442\u043E\u0432\u044B"
+  - speaker: "\u0414\u043E\u043A\u0442\u043E\u0440"
+    text: "\u0422\u0430\u043A \u0447\u0435\u0433\u043E \u0436\u0435 \u043C\u044B
+      \u0442\u0435\u0440\u044F\u0435\u043C \u0432\u0440\u0435\u043C\u044F! \u0421\u043A\u043E\u0440\u0435\u0435
+      \u0437\u0430\u0431\u0438\u0440\u0430\u0439\u0442\u0435\u0441\u044C \u0432 \u0431\u0443\u0434\u043A\u0443!
+      \u041D\u0435 \u0431\u043E\u0439\u0442\u0435\u0441\u044C, \u043E\u043D\u0430
+      \u0442\u043E\u043B\u044C\u043A\u043E \u0441\u043D\u0430\u0440\u0443\u0436\u0438
+      \u043A\u0430\u0436\u0435\u0442\u0441\u044F \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0439"
   epilogue: {fileID: 850000032}
   backgroundMusic: {fileID: 850000002}
   arrivalMusic: {fileID: 8300000, guid: 8e405fa5aa324dca956a36e8e8befc57, type: 3}
@@ -7177,6 +7209,9 @@ GameObject:
   m_Layer: 0
   m_Name: Apartment Epilogue
   m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &850000031
 Transform:
@@ -7189,8 +7224,10 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &850000032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7201,12 +7238,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4247d6525a1492cb6246a8e1eb154a1, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   strangerPrefab: {fileID: 100, guid: 700acb9d3c4c45319fd3be2b95ece9b2, type: 3}
+  cameraFollow: {fileID: 519420034}
   backgroundMusic: {fileID: 850000002}
   strangerMusic: {fileID: 8300000, guid: 66c82b0f7953451eabfd8a14fedaf11c, type: 3}
-  cameraFollow: {fileID: 519420034}
   entrance: {x: -4.7, y: -5.58}
   entranceRoute:
   - {x: -4.7, y: -4.95}
@@ -7217,13 +7254,39 @@ MonoBehaviour:
   livingRoomStop: {x: 1.55, y: 0.25}
   walkSpeed: 1.35
   dialogue:
-  - speaker: "Незнакомец"
-    text: "Уже ушли."
-  - speaker: "Незнакомец"
-    text: "След ещё тёплый."
-  - speaker: "Незнакомец"
-    text: "Значит, я как раз вовремя."
+  - speaker: "\u041D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u0435\u0446"
+    text: "\u0423\u0436\u0435 \u0443\u0448\u043B\u0438."
+  - speaker: "\u041D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u0435\u0446"
+    text: "\u0421\u043B\u0435\u0434 \u0435\u0449\u0451 \u0442\u0451\u043F\u043B\u044B\u0439."
+  - speaker: "\u041D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u0435\u0446"
+    text: "\u0417\u043D\u0430\u0447\u0438\u0442, \u044F \u043A\u0430\u043A \u0440\u0430\u0437
+      \u0432\u043E\u0432\u0440\u0435\u043C\u044F."
   nextScene: TardisQuest
+--- !u!1001 &860000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.0625
+      objectReference: {fileID: 0}
+    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
