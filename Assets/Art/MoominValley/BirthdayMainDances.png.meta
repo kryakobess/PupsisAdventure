@@ -1,0 +1,317 @@
+fileFormatVersion: 2
+guid: 2bada3d034c44b7f9753764fcc259060
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ksyusha_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 751
+        width: 171
+        height: 320
+      alignment: 9
+      pivot: {x: 0.529298, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 1eb587a168704d948cf76e4f2029293a
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Ksyusha_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 751
+        width: 229
+        height: 320
+      alignment: 9
+      pivot: {x: 0.577991, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 32a42fa5a5564a69833f1bddb2d4aaf7
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Ksyusha_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 751
+        width: 150
+        height: 320
+      alignment: 9
+      pivot: {x: 0.476600, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: fd353b96a11a42959b8c0b6cd80bd11e
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Ksyusha_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 751
+        width: 195
+        height: 320
+      alignment: 9
+      pivot: {x: 0.480359, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: c9362dc265d445ba95d7a0aca57ab285
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Kurita_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 398
+        width: 183
+        height: 304
+      alignment: 9
+      pivot: {x: 0.425082, y: 0.009868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 768dbf4c122a4ff59520a3253d021ddb
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Kurita_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 398
+        width: 154
+        height: 304
+      alignment: 9
+      pivot: {x: 0.491364, y: 0.009868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 5f8c1a78a7614414b5363ee56dc5ff5d
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Kurita_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 398
+        width: 199
+        height: 304
+      alignment: 9
+      pivot: {x: 0.388191, y: 0.009868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: b39b190ff00f48c2a0b8e713f09f5dca
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Kurita_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 398
+        width: 246
+        height: 304
+      alignment: 9
+      pivot: {x: 0.485407, y: 0.009868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: fd6de1a5162a4e3ca6c9be1ea983cffc
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Arbenina_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 29
+        width: 160
+        height: 312
+      alignment: 9
+      pivot: {x: 0.561375, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 2d036f3116de4ae29748cfdf15dee201
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Arbenina_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 29
+        width: 157
+        height: 312
+      alignment: 9
+      pivot: {x: 0.460382, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: af4f810d3510411bb4cc2a127fb0025c
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Arbenina_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 29
+        width: 198
+        height: 312
+      alignment: 9
+      pivot: {x: 0.459242, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 046a15681c414893b072653311993bbf
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Arbenina_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 29
+        width: 150
+        height: 312
+      alignment: 9
+      pivot: {x: 0.388067, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 6119fce14bde4f03b5cf4054d1554ab1
+      internalID: 21300024
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 47b0288306b54d3cad1b9b6cb48df9b7
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ksyusha_Dance_1: 21300002
+      Ksyusha_Dance_2: 21300004
+      Ksyusha_Dance_3: 21300006
+      Ksyusha_Dance_4: 21300008
+      Kurita_Dance_1: 21300010
+      Kurita_Dance_2: 21300012
+      Kurita_Dance_3: 21300014
+      Kurita_Dance_4: 21300016
+      Arbenina_Dance_1: 21300018
+      Arbenina_Dance_2: 21300020
+      Arbenina_Dance_3: 21300022
+      Arbenina_Dance_4: 21300024

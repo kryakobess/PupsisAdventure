@@ -1,0 +1,317 @@
+fileFormatVersion: 2
+guid: e58e690f47784a0aa40ba337f53d9580
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moomintroll_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 761
+        width: 241
+        height: 306
+      alignment: 9
+      pivot: {x: 0.503734, y: 0.009804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: f3d6b87df6d24c2f8e2eadf72c60d135
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Moomintroll_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 761
+        width: 225
+        height: 306
+      alignment: 9
+      pivot: {x: 0.576000, y: 0.009804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 4946b833bd9a4865a7c4ef0f5046f32f
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Moomintroll_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 761
+        width: 254
+        height: 306
+      alignment: 9
+      pivot: {x: 0.487008, y: 0.009804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 66da921ee6384eda9b9fe12addff537d
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Moomintroll_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 761
+        width: 257
+        height: 306
+      alignment: 9
+      pivot: {x: 0.495603, y: 0.009804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 520751df7b774dc7bc91801f099dccf2
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Moominmamma_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 397
+        width: 259
+        height: 314
+      alignment: 9
+      pivot: {x: 0.475792, y: 0.009554}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 07688e032c4847a69aa8524d9399b215
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Moominmamma_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 397
+        width: 217
+        height: 314
+      alignment: 9
+      pivot: {x: 0.533272, y: 0.009554}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 14680b09d07140e8bb399ac3af80cc22
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Moominmamma_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 397
+        width: 260
+        height: 314
+      alignment: 9
+      pivot: {x: 0.519692, y: 0.009554}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 6a852e62be2f40c093d99cee4d115a98
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Moominmamma_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 397
+        width: 261
+        height: 314
+      alignment: 9
+      pivot: {x: 0.529732, y: 0.009554}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: f6b087a0d34f493ba869c12cf5e151ee
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Moominpappa_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 27
+        width: 230
+        height: 324
+      alignment: 9
+      pivot: {x: 0.592435, y: 0.009259}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 0c3d0104680947e094a4cea1da64dbbc
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Moominpappa_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 27
+        width: 259
+        height: 324
+      alignment: 9
+      pivot: {x: 0.455946, y: 0.009259}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 2bba45dce9b64b2ba40540562937b941
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Moominpappa_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 27
+        width: 243
+        height: 324
+      alignment: 9
+      pivot: {x: 0.611811, y: 0.009259}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 985d869712a34df5b274229a2a0a3f0c
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Moominpappa_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 27
+        width: 222
+        height: 324
+      alignment: 9
+      pivot: {x: 0.579324, y: 0.009259}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: afc7a82400f04879b9ab0cc92a2ca4cd
+      internalID: 21300024
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 25da43686b5e42aeaa22642866d4b7b1
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Moomintroll_Dance_1: 21300002
+      Moomintroll_Dance_2: 21300004
+      Moomintroll_Dance_3: 21300006
+      Moomintroll_Dance_4: 21300008
+      Moominmamma_Dance_1: 21300010
+      Moominmamma_Dance_2: 21300012
+      Moominmamma_Dance_3: 21300014
+      Moominmamma_Dance_4: 21300016
+      Moominpappa_Dance_1: 21300018
+      Moominpappa_Dance_2: 21300020
+      Moominpappa_Dance_3: 21300022
+      Moominpappa_Dance_4: 21300024

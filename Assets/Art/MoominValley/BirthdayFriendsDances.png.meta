@@ -1,0 +1,317 @@
+fileFormatVersion: 2
+guid: 46bcee6932af4625865f64e90d34ec57
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Snorkmaiden_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 751
+        width: 234
+        height: 312
+      alignment: 9
+      pivot: {x: 0.489359, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: b67632164eef41108333b6f7b29f7bd2
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Snorkmaiden_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 751
+        width: 160
+        height: 312
+      alignment: 9
+      pivot: {x: 0.615625, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: d86c5a9e778d4c22ba30144c77e1fe65
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Snorkmaiden_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 751
+        width: 249
+        height: 312
+      alignment: 9
+      pivot: {x: 0.479960, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 0935f8c42b54467cbecae707e827b1e1
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Snorkmaiden_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 751
+        width: 211
+        height: 312
+      alignment: 9
+      pivot: {x: 0.470047, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: edb8d40ca7f94377b6ddf7347f1b388c
+      internalID: 21300008
+    - serializedVersion: 2
+      name: LittleMy_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 403
+        width: 169
+        height: 299
+      alignment: 9
+      pivot: {x: 0.478817, y: 0.010033}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 4c8f99fe48b84a1abba2c58c0ce1a88a
+      internalID: 21300010
+    - serializedVersion: 2
+      name: LittleMy_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 403
+        width: 202
+        height: 299
+      alignment: 9
+      pivot: {x: 0.494455, y: 0.010033}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 62bd1c6843d1448e96f11ed6e51ee4dc
+      internalID: 21300012
+    - serializedVersion: 2
+      name: LittleMy_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 403
+        width: 178
+        height: 299
+      alignment: 9
+      pivot: {x: 0.413764, y: 0.010033}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 177ed068cecf4afa916993a09817aaf7
+      internalID: 21300014
+    - serializedVersion: 2
+      name: LittleMy_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 403
+        width: 199
+        height: 299
+      alignment: 9
+      pivot: {x: 0.549749, y: 0.010033}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 9c83d08563684064950f488f6c3c9cc0
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Nyota_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 43
+        width: 186
+        height: 300
+      alignment: 9
+      pivot: {x: 0.499677, y: 0.010000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: e92b855e8ab4428eba96961dc7984bf2
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Nyota_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 43
+        width: 216
+        height: 300
+      alignment: 9
+      pivot: {x: 0.500278, y: 0.010000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 81a556066b4d4cd29061d0500f638308
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Nyota_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 43
+        width: 187
+        height: 300
+      alignment: 9
+      pivot: {x: 0.508182, y: 0.010000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 7e4d6512cece4f229b83803734fc5f1e
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Nyota_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 43
+        width: 185
+        height: 300
+      alignment: 9
+      pivot: {x: 0.503189, y: 0.010000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 9aede365078a4ac98c7c4bebb3712442
+      internalID: 21300024
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: a09d2e8a05674550af45a08117709cf8
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Snorkmaiden_Dance_1: 21300002
+      Snorkmaiden_Dance_2: 21300004
+      Snorkmaiden_Dance_3: 21300006
+      Snorkmaiden_Dance_4: 21300008
+      LittleMy_Dance_1: 21300010
+      LittleMy_Dance_2: 21300012
+      LittleMy_Dance_3: 21300014
+      LittleMy_Dance_4: 21300016
+      Nyota_Dance_1: 21300018
+      Nyota_Dance_2: 21300020
+      Nyota_Dance_3: 21300022
+      Nyota_Dance_4: 21300024

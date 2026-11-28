@@ -1,0 +1,253 @@
+fileFormatVersion: 2
+guid: 972d032f53514749bc75a0f20c17cbd8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Snufkin_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 477
+        width: 222
+        height: 366
+      alignment: 9
+      pivot: {x: 0.508423, y: 0.008197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 7522aa29988442a89477aeafdf7983e9
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Snufkin_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 477
+        width: 320
+        height: 366
+      alignment: 9
+      pivot: {x: 0.483469, y: 0.008197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: d00b8414f0d8402babff2aa0298d6447
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Snufkin_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 477
+        width: 212
+        height: 366
+      alignment: 9
+      pivot: {x: 0.438821, y: 0.008197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 832abed78a5047e2bbe41a56034f8a13
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Snufkin_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 477
+        width: 282
+        height: 366
+      alignment: 9
+      pivot: {x: 0.425284, y: 0.008197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: cb6a7e85c0794a6b9fa04ffe3bfd8c82
+      internalID: 21300008
+    - serializedVersion: 2
+      name: TeaFairy_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 59
+        width: 339
+        height: 343
+      alignment: 9
+      pivot: {x: 0.484159, y: 0.008746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: c0a28c6e873e43d1b5927f346c6b6641
+      internalID: 21300010
+    - serializedVersion: 2
+      name: TeaFairy_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 59
+        width: 337
+        height: 343
+      alignment: 9
+      pivot: {x: 0.535579, y: 0.008746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 29d7f6d1e9064ecbbd7eb4a5dc92461c
+      internalID: 21300012
+    - serializedVersion: 2
+      name: TeaFairy_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 59
+        width: 353
+        height: 343
+      alignment: 9
+      pivot: {x: 0.470142, y: 0.008746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: e62ac8c9b5a242eb8234d6c91d6e922c
+      internalID: 21300014
+    - serializedVersion: 2
+      name: TeaFairy_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 59
+        width: 354
+        height: 343
+      alignment: 9
+      pivot: {x: 0.510000, y: 0.008746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 589c99ccda2e479dbf987087518b59fd
+      internalID: 21300016
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 71b5787235554a50ae3fd6598d3147f6
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Snufkin_Dance_1: 21300002
+      Snufkin_Dance_2: 21300004
+      Snufkin_Dance_3: 21300006
+      Snufkin_Dance_4: 21300008
+      TeaFairy_Dance_1: 21300010
+      TeaFairy_Dance_2: 21300012
+      TeaFairy_Dance_3: 21300014
+      TeaFairy_Dance_4: 21300016

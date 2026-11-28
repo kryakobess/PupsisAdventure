@@ -1,0 +1,317 @@
+fileFormatVersion: 2
+guid: acd6696840404b6ca0d5eeda2e57f7ac
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Patrick_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 766
+        width: 130
+        height: 285
+      alignment: 9
+      pivot: {x: 0.563769, y: 0.010526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 06b823af61224ceda07fcc0d07070cfd
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Patrick_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 766
+        width: 137
+        height: 285
+      alignment: 9
+      pivot: {x: 0.506642, y: 0.010526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 1cb1c6e4c859419a843016c71ee87d55
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Patrick_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 766
+        width: 158
+        height: 285
+      alignment: 9
+      pivot: {x: 0.412722, y: 0.010526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 7c000977a9484c61914dbc5893a4815a
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Patrick_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 766
+        width: 131
+        height: 285
+      alignment: 9
+      pivot: {x: 0.555878, y: 0.010526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 09fdd638bbe449bf88865b84685ccb3c
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Alice_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 394
+        width: 166
+        height: 298
+      alignment: 9
+      pivot: {x: 0.482952, y: 0.010067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: ef7881f36cf9492e934b42c06dc9be40
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Alice_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 394
+        width: 191
+        height: 298
+      alignment: 9
+      pivot: {x: 0.410995, y: 0.010067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 85aeabd2e92d4b53af37213326a5bea2
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Alice_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 394
+        width: 158
+        height: 298
+      alignment: 9
+      pivot: {x: 0.501519, y: 0.010067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 9b7c5a73b92f48ea9b2aa067978a5ebf
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Alice_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 394
+        width: 186
+        height: 298
+      alignment: 9
+      pivot: {x: 0.561183, y: 0.010067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 9dc4890be6674a8e83b9f74b5790f4c3
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Doctor_Dance_1
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 28
+        width: 180
+        height: 299
+      alignment: 9
+      pivot: {x: 0.457444, y: 0.010033}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: cd5ba1ede3894b56b642f8a3a52a63b3
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Doctor_Dance_2
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 28
+        width: 229
+        height: 299
+      alignment: 9
+      pivot: {x: 0.478253, y: 0.010033}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: aa0dd4f17be0486994ea2cd01c4620a4
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Doctor_Dance_3
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 28
+        width: 179
+        height: 299
+      alignment: 9
+      pivot: {x: 0.528380, y: 0.010033}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 04241f82638b4f1cb6b3cfa5d51a33c5
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Doctor_Dance_4
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 28
+        width: 158
+        height: 299
+      alignment: 9
+      pivot: {x: 0.452215, y: 0.010033}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      spriteID: 0ad78621033f41d29c031e2fd66cbf58
+      internalID: 21300024
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 61c01a0d8bf84ad4aafc9aa8a14ff942
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Patrick_Dance_1: 21300002
+      Patrick_Dance_2: 21300004
+      Patrick_Dance_3: 21300006
+      Patrick_Dance_4: 21300008
+      Alice_Dance_1: 21300010
+      Alice_Dance_2: 21300012
+      Alice_Dance_3: 21300014
+      Alice_Dance_4: 21300016
+      Doctor_Dance_1: 21300018
+      Doctor_Dance_2: 21300020
+      Doctor_Dance_3: 21300022
+      Doctor_Dance_4: 21300024

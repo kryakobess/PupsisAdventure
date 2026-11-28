@@ -31,6 +31,10 @@ namespace PupsGame
         private static readonly Vector2 OutsideDoor = new(3f, 3.34f);
         private static readonly Vector2 SkyCenter = new(-.72f, 8.25f);
         private static readonly Color Night = new(.42f, .51f, .77f);
+        private static readonly Vector2[] DanceLightCenters =
+        {
+            new(73.6f, -5f), new(79f, -3.1f), new(71.4f, 3.95f)
+        };
 
         private readonly struct Shot
         {
@@ -73,6 +77,9 @@ namespace PupsGame
         private GUIStyle heading, line;
         private float startedAt;
         private AudioSource soundtrack;
+        private readonly Light2D[] danceLights = new Light2D[DanceLightCenters.Length];
+        private readonly float[] musicSamples = new float[512];
+        private float roomIntensity, musicPulse;
         private float elapsed;
 
         public bool IsFinished => elapsed >= Duration;
@@ -96,6 +103,17 @@ namespace PupsGame
             soundtrack.loop = true;
             soundtrack.volume = .30f;
             soundtrack.Play();
+            roomIntensity = roomLight.intensity;
+            for (int i = 0; i < danceLights.Length; i++)
+            {
+                var lamp = new GameObject("Светомузыка").AddComponent<Light2D>();
+                lamp.transform.SetParent(transform, false);
+                lamp.lightType = Light2D.LightType.Point;
+                lamp.blendStyleIndex = roomLight.blendStyleIndex;
+                lamp.pointLightInnerRadius = .55f;
+                lamp.pointLightOuterRadius = 4.9f;
+                danceLights[i] = lamp;
+            }
             startedAt = Time.unscaledTime;
             Update();
         }
@@ -116,6 +134,7 @@ namespace PupsGame
                     dancers[i].Dance(elapsed);
             }
             Frame(outside);
+            LightDancefloor();
             if (outside)
             {
                 roomLight.color = Color.Lerp(Color.white, Night, Mathf.InverseLerp(0f, 6f, elapsed - ChangeViewAt));
@@ -124,6 +143,34 @@ namespace PupsGame
             }
             if (elapsed >= Duration - 3f)
                 soundtrack.volume = .30f * (1f - Mathf.InverseLerp(Duration - 3f, Duration, elapsed));
+        }
+
+        private void LightDancefloor()
+        {
+            float fade = 1f - Mathf.InverseLerp(WalkOutAt - 1.8f, WalkOutAt + 1.8f, elapsed);
+            roomLight.intensity = Mathf.Lerp(roomIntensity, roomIntensity * .69f, fade);
+            if (fade > 0f)
+            {
+                soundtrack.GetOutputData(musicSamples, 0);
+                float power = 0f;
+                foreach (float sample in musicSamples)
+                    power += sample * sample;
+                float level = Mathf.Clamp01(Mathf.Sqrt(power / musicSamples.Length) * 5f);
+                float response = level > musicPulse ? 17f : 5f;
+                musicPulse = Mathf.Lerp(musicPulse, level, 1f - Mathf.Exp(-response * Time.unscaledDeltaTime));
+            }
+            for (int i = 0; i < danceLights.Length; i++)
+            {
+                Light2D lamp = danceLights[i];
+                lamp.enabled = fade > 0f;
+                if (!lamp.enabled)
+                    continue;
+                float sweep = elapsed * .80f + i * 2.05f;
+                lamp.transform.position = DanceLightCenters[i] +
+                    new Vector2(Mathf.Sin(sweep) * 1.15f, Mathf.Cos(sweep * .86f) * .72f);
+                lamp.color = Color.HSVToRGB(Mathf.Repeat(.84f + i * .24f + elapsed * .082f, 1f), .67f, 1f);
+                lamp.intensity = fade * (.66f + musicPulse * .48f);
+            }
         }
 
         private void Frame(bool outside)

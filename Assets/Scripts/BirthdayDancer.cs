@@ -5,6 +5,7 @@ namespace PupsGame
     internal sealed class BirthdayDancer
     {
         private const int South = 0, West = 1, East = 2, North = 3;
+        private const int Moominpappa = 9, Snorkmaiden = 10;
 
         private readonly struct Pose
         {
@@ -115,15 +116,15 @@ namespace PupsGame
             actor.enabled = true;
             float phrase = Mathf.Repeat(seconds / (dance.duration * .76f) + dance.phase, 1f);
             float beat = phrase * dance.poses.Length;
-            int index = (int)beat;
-            Pose from = dance.poses[index], to = dance.poses[(index + 1) % dance.poses.Length];
-            float turn = Mathf.SmoothStep(0f, 1f, beat - index);
+            int beatIndex = (int)beat;
+            Pose from = dance.poses[beatIndex], to = dance.poses[(beatIndex + 1) % dance.poses.Length];
+            float turn = Mathf.SmoothStep(0f, 1f, beat - beatIndex);
             Vector2 feet = dance.spot + Vector2.Lerp(from.step, to.step, turn);
             bool fairy = frames.Length == 6;
             actor.sprite = danceFrames[(int)(phrase * danceFrames.Length)];
-            actor.flipX = false;
+            actor.flipX = index is Moominpappa or Snorkmaiden;
             float lift = Mathf.Lerp(from.lift, to.lift, turn) * (fairy ? 1f : .35f);
-            float tilt = Mathf.Lerp(from.tilt, to.tilt, turn) * .28f;
+            float tilt = Mathf.Lerp(from.tilt, to.tilt, turn) * (actor.flipX ? -.28f : .28f);
             Position(feet, lift, tilt, Vector3.one * danceScale);
         }
 
@@ -196,7 +197,7 @@ namespace PupsGame
             bool fairy = frames.Length == 6;
             bool directional = frames.Length == 16;
             actor.sprite = fairy ? frames[(int)(time * 11f) % frames.Length] : directional ? frames[direction * 4 + frame] : idle;
-            actor.flipX = !directional && (index == 10 ? direction == East : direction == West);
+            actor.flipX = !directional && (index == Snorkmaiden ? direction == East : direction == West);
             float spring = Mathf.Clamp01(lift * 2.2f) * (fairy ? 0f : .08f);
             Position(feet, lift, tilt, new Vector3(scale * (1f - spring), scale * (1f + spring), 1f));
         }
