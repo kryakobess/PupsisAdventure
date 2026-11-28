@@ -18,6 +18,7 @@ namespace PupsGame
         [SerializeField] private Sprite[] spellFrames;
         [SerializeField] private Sprite[] performerWalk;
         [SerializeField] private AudioClip soundtrack;
+        [SerializeField] private string nextScene = "Location10";
 
         private enum Travel { Stage, Windup, Charge, Dancefloor, Return }
         private enum Phase { Intro, Survival, Arming, Shielded, Finale, Defeat, Victory }
@@ -545,6 +546,16 @@ namespace PupsGame
             }
             art.Burst(Stage, 1, Pink, 0f);
             yield return Speak(Ending);
+            Vector2 release = bossCenter;
+            for (float t = 0; t < 1.3f; t += Time.unscaledDeltaTime)
+            {
+                float progress = t / 1.3f;
+                art.Burst(release, progress, Pink, 2.8f);
+                yield return null;
+            }
+            art.Burst(release, 1f, Pink, 0f);
+            if (LocationTransition.Load(nextScene, .55f))
+                yield break;
             player.EndActivity();
             victoryDone = true;
         }
