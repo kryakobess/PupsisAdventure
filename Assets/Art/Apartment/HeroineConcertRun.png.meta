@@ -133,7 +133,7 @@ TextureImporter:
         width: 281
         height: 310
       alignment: 9
-      pivot: {x: 0.487544, y: 0.051613}
+      pivot: {x: 0.487544, y: 0.090323}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -163,7 +163,7 @@ TextureImporter:
         width: 280
         height: 310
       alignment: 9
-      pivot: {x: 0.442857, y: 0.051613}
+      pivot: {x: 0.442857, y: 0.090323}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -193,7 +193,7 @@ TextureImporter:
         width: 281
         height: 304
       alignment: 9
-      pivot: {x: 0.498221, y: 0.052632}
+      pivot: {x: 0.498221, y: 0.092106}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -223,7 +223,7 @@ TextureImporter:
         width: 280
         height: 304
       alignment: 9
-      pivot: {x: 0.435714, y: 0.052632}
+      pivot: {x: 0.435714, y: 0.092106}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -253,7 +253,7 @@ TextureImporter:
         width: 281
         height: 304
       alignment: 9
-      pivot: {x: 0.505338, y: 0.062500}
+      pivot: {x: 0.505338, y: 0.101974}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -283,7 +283,7 @@ TextureImporter:
         width: 280
         height: 304
       alignment: 9
-      pivot: {x: 0.457143, y: 0.062500}
+      pivot: {x: 0.457143, y: 0.101974}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -313,7 +313,7 @@ TextureImporter:
         width: 281
         height: 336
       alignment: 9
-      pivot: {x: 0.480427, y: 0.080357}
+      pivot: {x: 0.480427, y: 0.116071}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -343,7 +343,7 @@ TextureImporter:
         width: 280
         height: 336
       alignment: 9
-      pivot: {x: 0.435714, y: 0.080357}
+      pivot: {x: 0.435714, y: 0.116071}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

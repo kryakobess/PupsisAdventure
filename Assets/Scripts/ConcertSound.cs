@@ -6,16 +6,26 @@ namespace PupsGame
     {
         private const int Rate = 22050;
         private readonly AudioSource source;
+        private readonly AudioSource music;
         private readonly AudioClip[] songs;
         private readonly AudioClip shot;
         private readonly AudioClip hurt;
         private readonly AudioClip fracture;
 
-        internal ConcertSound(GameObject host)
+        internal ConcertSound(GameObject host, AudioClip soundtrack)
         {
             source = host.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.spatialBlend = 0f;
+            if (soundtrack != null)
+            {
+                music = host.AddComponent<AudioSource>();
+                music.playOnAwake = false;
+                music.spatialBlend = 0f;
+                music.clip = soundtrack;
+                music.loop = true;
+                music.volume = .24f;
+            }
             songs = new[]
             {
                 Compose("Вираж", new[]{ 62, 65, 70, 74, 70, 65, 62 }, .115f),
@@ -28,6 +38,9 @@ namespace PupsGame
             hurt = Compose("Урон", new[]{ 44, 39 }, .072f);
             fracture = Compose("Разлом", new[]{ 72, 66, 58, 51, 44 }, .09f);
         }
+
+        internal void StartMusic() => music?.Play();
+        internal void StopMusic() => music?.Stop();
 
         internal void PlayAttack(int index) => source.PlayOneShot(songs[index], .48f);
         internal void Shot() => source.PlayOneShot(shot, .29f);

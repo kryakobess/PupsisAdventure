@@ -433,23 +433,24 @@ MonoBehaviour:
   - {fileID: 21300008, guid: ef251af623ce425593b5525a9d11bdd4, type: 3}
   - {fileID: 21300010, guid: ef251af623ce425593b5525a9d11bdd4, type: 3}
   - {fileID: 21300012, guid: ef251af623ce425593b5525a9d11bdd4, type: 3}
-  runFrames:
+  verticalRunFrames:
   - {fileID: 21300002, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
   - {fileID: 21300004, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
   - {fileID: 21300006, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
   - {fileID: 21300008, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
-  - {fileID: 21300010, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
-  - {fileID: 21300012, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
-  - {fileID: 21300014, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
-  - {fileID: 21300016, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
-  - {fileID: 21300018, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
-  - {fileID: 21300020, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
-  - {fileID: 21300022, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
-  - {fileID: 21300024, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
   - {fileID: 21300026, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
   - {fileID: 21300028, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
   - {fileID: 21300030, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
   - {fileID: 21300032, guid: f266cb17b1cb4648ab597ab4c0978562, type: 3}
+  sideRunFrames:
+  - {fileID: 21300002, guid: a06070eb401e41229b72184debd7785c, type: 3}
+  - {fileID: 21300004, guid: a06070eb401e41229b72184debd7785c, type: 3}
+  - {fileID: 21300006, guid: a06070eb401e41229b72184debd7785c, type: 3}
+  - {fileID: 21300008, guid: a06070eb401e41229b72184debd7785c, type: 3}
+  - {fileID: 21300010, guid: a06070eb401e41229b72184debd7785c, type: 3}
+  - {fileID: 21300012, guid: a06070eb401e41229b72184debd7785c, type: 3}
+  - {fileID: 21300014, guid: a06070eb401e41229b72184debd7785c, type: 3}
+  - {fileID: 21300016, guid: a06070eb401e41229b72184debd7785c, type: 3}
   spellFrames:
   - {fileID: 21300002, guid: dd4279a092c747dc850f4b5491397330, type: 3}
   - {fileID: 21300004, guid: dd4279a092c747dc850f4b5491397330, type: 3}
@@ -474,6 +475,7 @@ MonoBehaviour:
   - {fileID: 21300028, guid: eb905b27565a48f9917cf4d86ab3bebc, type: 3}
   - {fileID: 21300030, guid: eb905b27565a48f9917cf4d86ab3bebc, type: 3}
   - {fileID: 21300032, guid: eb905b27565a48f9917cf4d86ab3bebc, type: 3}
+  soundtrack: {fileID: 8300000, guid: c6b4487f11a84b32a3b0edb0324beea7, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

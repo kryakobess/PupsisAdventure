@@ -13,19 +13,25 @@ namespace PupsGame
         [SerializeField] private Sprite hall;
         [SerializeField] private Sprite arbenina;
         [SerializeField] private Sprite[] rollFrames;
-        [SerializeField] private Sprite[] runFrames;
+        [SerializeField] private Sprite[] verticalRunFrames;
+        [SerializeField] private Sprite[] sideRunFrames;
         [SerializeField] private Sprite[] spellFrames;
         [SerializeField] private Sprite[] performerWalk;
+        [SerializeField] private AudioClip soundtrack;
 
         private enum Travel { Stage, Windup, Charge, Dancefloor, Return }
         private enum Phase { Intro, Survival, Arming, Shielded, Finale, Defeat, Victory }
         private const int MaxLives = 5;
         private const int ShieldHits = 25;
         private const int FinaleHits = 30;
-        private const float SurvivalSeconds = 120f;
+        private const float SurvivalSeconds = 90f;
         private const float RollSeconds = .39f;
         private const float RollCooldown = 1.5f;
         private const float ShotInterval = .5f;
+        private const int VerticalRunFrameCount = 4;
+        private const float VerticalRunCycle = VerticalRunFrameCount / 9f;
+        private const float SideRunCycle = .50f;
+        private const float RunPoseLinger = .065f;
         private const float SpellDuration = .70f;
         private const float SpellRelease = .39f;
         private static readonly Rect Dancefloor = Rect.MinMaxRect(-9.55f, -6.05f, 9.55f, 2.75f);
@@ -72,7 +78,8 @@ namespace PupsGame
         private string song;
         private float songUntil;
         private bool victoryDone;
-        private float stride;
+        private float runPhase;
+        private float runIdleTime;
         private int runnerFrame = -1;
         private int runnerDirection = 3;
         private Vector2 grip;
@@ -103,6 +110,7 @@ namespace PupsGame
         private bool Armed => phase is Phase.Shielded or Phase.Finale;
         private bool Shielded => hits < ShieldHits;
         private bool Rolling => rollRemaining > 0f;
+        private bool FacingSideways => runnerDirection is 1 or 2;
         private float BossHealth => hits <= ShieldHits ? 1f - .5f * hits / ShieldHits
             : Mathf.Clamp01(.5f * (1f - (hits - ShieldHits) / (float)FinaleHits));
 
@@ -119,11 +127,12 @@ namespace PupsGame
             player.BeginActivity();
             art = new ConcertArt(transform, hall, arbenina, Dancefloor, Stage);
             combat = new ConcertCombat(art, Stage);
-            sound = new ConcertSound(gameObject);
+            sound = new ConcertSound(gameObject, soundtrack);
             FrameArena();
             while (LocationTransition.IsActive)
                 yield return null;
 
+            sound.StartMusic();
             for (float t = 0; t < 1.05f; t += Time.unscaledDeltaTime)
             {
                 art.Burst(Stage, t / 1.05f, Pink, 1f);
@@ -250,6 +259,8 @@ namespace PupsGame
             if (Rolling)
             {
                 runnerFrame = -1;
+                runPhase = 0f;
+                runIdleTime = 0f;
                 facing = rollHeading;
                 SetPosition(position + rollHeading * 11.8f * delta);
                 float progress = 1f - rollRemaining / RollSeconds;
@@ -262,17 +273,20 @@ namespace PupsGame
             else
             {
                 SetPosition(position + input * (delta * 5.15f));
-                heroine.flipX = false;
                 heroine.transform.localRotation = Quaternion.identity;
                 if (input != Vector2.zero)
                 {
                     facing = input.normalized;
-                    runnerDirection = DirectionIndex(facing);
-                    runnerFrame = (int)(stride * 13f) % 4;
-                    heroine.sprite = runFrames[runnerDirection * 4 + runnerFrame];
-                    stride += delta;
+                    runnerDirection = DirectionIndex(facing, runnerDirection);
+                    int frameCount = FacingSideways ? sideRunFrames.Length : VerticalRunFrameCount;
+                    runnerFrame = (int)(runPhase * frameCount);
+                    heroine.sprite = FacingSideways ? sideRunFrames[runnerFrame]
+                        : verticalRunFrames[VerticalRunOffset + runnerFrame];
+                    float cycleSeconds = FacingSideways ? SideRunCycle : VerticalRunCycle;
+                    runPhase = Mathf.Repeat(runPhase + delta / cycleSeconds, 1f);
+                    runIdleTime = 0f;
                 }
-                else
+                else if (runnerFrame < 0 || (runIdleTime += delta) >= RunPoseLinger)
                 {
                     Vector2 stillFacing = Armed ? cursor - position - Vector2.up * .64f : facing;
                     if (stillFacing.sqrMagnitude > .009f)
@@ -280,10 +294,11 @@ namespace PupsGame
                     runnerDirection = DirectionIndex(facing);
                     walking.SetFacing(Cardinal[runnerDirection]);
                     runnerFrame = -1;
-                    stride = 0f;
+                    runPhase = 0f;
                 }
+                heroine.flipX = runnerFrame >= 0 && runnerDirection == 1;
             }
-            Vector2 wrist = runnerFrame < 0 ? IdleGrip[runnerDirection] : RunGrip[runnerDirection * 4 + runnerFrame];
+            Vector2 wrist = WristOffset();
             grip = position + wrist;
             Vector2 target = cursor - grip;
             if (target.sqrMagnitude > .01f)
@@ -295,25 +310,48 @@ namespace PupsGame
 
         private static readonly Vector2[] Cardinal = { Vector2.down, Vector2.left, Vector2.right, Vector2.up };
 
+        private int VerticalRunOffset => runnerDirection == 3 ? VerticalRunFrameCount : 0;
+
+        private Vector2 WristOffset()
+        {
+            if (runnerFrame < 0)
+                return IdleGrip[runnerDirection];
+            if (!FacingSideways)
+                return VerticalRunGrip[VerticalRunOffset + runnerFrame];
+
+            Vector2 wrist = SideRunGrip[runnerFrame];
+            wrist.x *= runnerDirection == 1 ? -1f : 1f;
+            return wrist;
+        }
+
         private static readonly Vector2[] IdleGrip =
         {
             new(-.22f, .61f), new(.03f, .55f), new(-.03f, .55f), new(.23f, .62f)
         };
 
-        // Wrist coordinates measured from each sprite's foot pivot in the run atlas.
-        private static readonly Vector2[] RunGrip =
+        // Wrist coordinates measured from each sprite's pivot in the run atlases.
+        private static readonly Vector2[] VerticalRunGrip =
         {
-            new(-.18f, .76f), new(-.30f, .78f), new(-.16f, .71f), new(-.28f, .78f),
-            new(-.30f, .83f), new(-.30f, .83f), new(-.33f, .82f), new(-.34f, .81f),
-            new(.33f, .83f), new(.33f, .86f), new(.31f, .79f), new(.36f, .86f),
-            new(.26f, .92f), new(.24f, .94f), new(.30f, .85f), new(.32f, .90f)
+            new(-.18f, .76f), new(-.30f, .715f), new(-.16f, .71f), new(-.28f, .715f),
+            new(.26f, .92f), new(.24f, .875f), new(.30f, .85f), new(.32f, .835f)
         };
 
-        private static int DirectionIndex(Vector2 heading)
+        private static readonly Vector2[] SideRunGrip =
         {
-            if (Mathf.Abs(heading.x) >= Mathf.Abs(heading.y))
-                return heading.x < 0f ? 1 : 2;
-            return heading.y > 0f ? 3 : 0;
+            new(0.365f, 0.908f), new(0.323f, 0.792f), new(0.285f, 0.877f), new(0.362f, 0.881f),
+            new(0.350f, 0.877f), new(0.312f, 0.785f), new(0.292f, 0.873f), new(0.350f, 0.873f)
+        };
+
+        private static int DirectionIndex(Vector2 heading, int previous = -1)
+        {
+            int sideways = heading.x < 0f ? 1 : 2;
+            int vertical = heading.y > 0f ? 3 : 0;
+            float x = Mathf.Abs(heading.x);
+            float y = Mathf.Abs(heading.y);
+            // Either cardinal pose fits a diagonal. Keep the current one when it does.
+            if (x == y && y > 0f && previous == vertical)
+                return vertical;
+            return x >= y ? sideways : vertical;
         }
 
         private Vector2 CastPoint => bossCenter + Vector2.up * .54f;
@@ -432,6 +470,7 @@ namespace PupsGame
             if (lives > 0)
                 return;
             phase = Phase.Defeat;
+            sound.StopMusic();
             StopForSceneBeat();
             StartCoroutine(Retry());
         }
@@ -454,6 +493,7 @@ namespace PupsGame
                 return;
 
             phase = Phase.Victory;
+            sound.StopMusic();
             StopForSceneBeat();
             sound.BreakShield();
             StartCoroutine(Win());
@@ -530,7 +570,8 @@ namespace PupsGame
             centreStyle ??= Label(13, TextAnchor.MiddleCenter, new Color(.93f, .79f, 1f));
             warningStyle ??= Label(23, TextAnchor.MiddleCenter, new Color(1, .56f, .74f));
 
-            Rect status = new(22, 22, 265, 91);
+            bool surviving = phase == Phase.Survival;
+            Rect status = new(22, 22, 265, surviving ? 114 : 91);
             Ink(status, new Color(.06f, .035f, .125f, .93f));
             GUI.Label(new Rect(36, 31, 230, 23), "КСЮША", titleStyle);
             for (int i = 0; i < MaxLives; i++)
@@ -538,20 +579,17 @@ namespace PupsGame
             GUI.Label(new Rect(38, 78, 219, 18), cooldown <= 0f ? "КУВЫРОК ГОТОВ" : "КУВЫРОК", infoStyle);
             if (cooldown > 0f)
                 Ink(new Rect(159, 86, 96 * (1f - cooldown / RollCooldown), 3), Cyan);
+            if (surviving)
+            {
+                int secondsLeft = Mathf.CeilToInt(SurvivalSeconds - survival);
+                GUI.Label(new Rect(38, 102, 219, 18), $"ВЫЖИТЬ  {secondsLeft / 60:00}:{secondsLeft % 60:00}", infoStyle);
+            }
 
             float left = width - 313;
-            Ink(new Rect(left, 22, 291, 91), new Color(.06f, .035f, .125f, .93f));
+            Ink(new Rect(left, 22, 291, 64), new Color(.06f, .035f, .125f, .93f));
             GUI.Label(new Rect(left + 15, 31, 255, 23), "АРБЕНИНА", titleStyle);
             Ink(new Rect(left + 15, 61, 260, 8), new Color(.23f, .17f, .37f));
             Ink(new Rect(left + 15, 61, 260 * BossHealth, 8), Shielded ? Cyan : Pink);
-            string statusText = phase switch
-            {
-                Phase.Survival => $"ВЫЖИТЬ  {Mathf.CeilToInt(SurvivalSeconds - survival) / 60:00}:{Mathf.CeilToInt(SurvivalSeconds - survival) % 60:00}",
-                Phase.Shielded => $"ЩИТ  {hits}/{ShieldHits}",
-                Phase.Finale or Phase.Victory => $"ПОПАДАНИЯ  {hits - ShieldHits}/{FinaleHits}",
-                _ => " "
-            };
-            GUI.Label(new Rect(left + 15, 78, 250, 17), statusText, infoStyle);
 
             if (Fighting)
             {

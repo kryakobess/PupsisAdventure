@@ -5,6 +5,7 @@ namespace PupsGame
     public sealed class SceneBackgroundMusic : MonoBehaviour
     {
         [SerializeField] private AudioClip track;
+        [SerializeField] private AudioClip intro;
         [SerializeField, Range(0f, 1f)] private float volume = 0.28f;
         [SerializeField] private bool loop = true;
 
@@ -29,6 +30,11 @@ namespace PupsGame
 
         private void OnEnable()
         {
+            if (intro != null && intro != track)
+            {
+                source.clip = intro;
+                source.loop = false;
+            }
             if (source.clip != null)
                 source.Play();
         }
@@ -43,6 +49,14 @@ namespace PupsGame
                 foreground = null;
                 pausedForForeground = false;
                 source.UnPause();
+            }
+
+            if (intro != null && source.clip == intro && intro != track && !source.isPlaying && !AudioListener.pause)
+            {
+                source.clip = track;
+                source.loop = loop;
+                if (source.clip != null)
+                    source.Play();
             }
 
             float target = pianoPlaying ? 0f : trackVolume;
@@ -77,6 +91,7 @@ namespace PupsGame
 
             source.Stop();
             source.clip = nextTrack;
+            source.loop = loop && nextTrack != intro;
             source.volume = 0f;
             if (isActiveAndEnabled)
                 source.Play();

@@ -15,6 +15,7 @@ namespace PupsGame
         private static readonly Color Mint = new(.42f, 1f, .70f);
         private const float HeroRadius = .20f;
         private const float CullMargin = 3.2f;
+        private const float PatternSpacing = 3f;
 
         private enum Flight { Straight, Ribbon, Orb, Friendly }
         private struct Pellet
@@ -93,16 +94,18 @@ namespace PupsGame
             };
             Vector2 sideways = new(-heading.y, heading.x);
             float wave = Random.value < .5f ? -1f : 1f;
-            int count = finale ? 31 : 22;
+            int count = finale ? 11 : 8;
             int width = finale ? 9 : 7;
+            float pulseInterval = (finale ? .074f : .093f) * PatternSpacing;
+            float laneSpacing = .255f * PatternSpacing;
             float phase = Random.value < .5f ? 0f : Mathf.PI * .5f;
             for (int pulse = 0; pulse < count; pulse++)
             {
-                Schedule(pulse * (finale ? .074f : .093f), () =>
+                Schedule(pulse * pulseInterval, () =>
                 {
                     for (int stripe = 0; stripe < width; stripe++)
                     {
-                        float separation = (stripe - (width - 1) * .5f) * .255f;
+                        float separation = (stripe - (width - 1) * .5f) * laneSpacing;
                         Spawn(Flight.Ribbon, castPoint + sideways * separation, heading * (finale ? 5f : 4.25f),
                             .15f, 4.7f, stripe % 2 == 0 ? Rose : Violet, wave * (finale ? 3.65f : 3.15f), wavePhase: phase);
                     }
@@ -205,17 +208,18 @@ namespace PupsGame
                 heading = Vector2.down;
             Vector2 across = new(-heading.y, heading.x);
             float sway = Random.Range(-.10f, .10f);
-            for (int row = 0; row < 7; row++)
+            float angleSpacing = (2.24f / 19f) * PatternSpacing;
+            for (int row = 0; row < 5; row++)
             {
                 int wave = row;
-                Schedule(.27f * row, () =>
+                Schedule(.27f * PatternSpacing * row, () =>
                 {
-                    for (int i = 0; i < 19; i++)
+                    for (int i = -3; i <= 3; i++)
                     {
-                        float theta = Mathf.Lerp(-1.12f, 1.12f, (i + wave % 2 * .5f) / 19f) +
-                            sway + Mathf.Sin(wave * .95f) * .032f;
+                        float theta = (i + wave % 2 * .5f) * angleSpacing + sway + Mathf.Sin(wave * .95f) * .032f;
                         Vector2 ray = heading * Mathf.Cos(theta) + across * Mathf.Sin(theta);
-                        Spawn(Flight.Straight, castPoint + ray * .34f, ray * (6.3f + wave * .18f), .15f, 4f,
+                        // Open the fan far enough from its centre to leave a gap on release.
+                        Spawn(Flight.Straight, castPoint + ray * 2.5f, ray * (6.3f + wave * .18f), .15f, 4f,
                             wave % 2 == 0 ? Mint : Sky);
                     }
                 });
@@ -226,7 +230,9 @@ namespace PupsGame
             float wave = 0f, bool finale = false, float wavePhase = 0f)
         {
             var image = Rent(motion == Flight.Friendly ? art.Diamond : art.Pellet, origin, motion == Flight.Friendly ? 16 : 19);
-            ConcertArt.Fit(image, Vector2.one * radius * 2.8f);
+            bool smallEnemyShot = motion is Flight.Straight or Flight.Ribbon;
+            // The visible energy is larger, while its collision core still fits the gaps.
+            ConcertArt.Fit(image, Vector2.one * radius * (smallEnemyShot ? 5.6f : 2.8f));
             image.color = tint;
             pellets.Add(new Pellet { Motion = motion, Ink = image, Position = origin, Origin = origin,
                 Velocity = velocity, Radius = radius, Lifetime = lifetime, Wave = wave, WavePhase = wavePhase, Finale = finale });
