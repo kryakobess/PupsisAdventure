@@ -85,6 +85,40 @@ namespace PupsGame
             new("Алиса", "На восток, к шоссе. Садись сзади и держись крепче.")
         };
 
+        [Header("Записки")]
+        [SerializeField, TextArea(2, 5)] private string guardNoteText =
+            "Ключ от сторожки оставил на кладбище, за дальней решёткой, у правого ряда могил.";
+        [SerializeField, TextArea(2, 5)] private string generatorNoteText =
+            "Если кончится бензин, попроси канистру у лесника. Его хижина за рекой, через мост.";
+        [SerializeField, TextArea(2, 5)] private string cabinNoteText =
+            "Ушёл рыбачить. Палатка на юго-востоке леса, на южном берегу реки. Записку с кодом сарая взял с собой.";
+        [SerializeField, TextArea(2, 5), Tooltip("Вместо {code} в игре подставится действующий код замка.")]
+        private string fishingNoteText = "Код от замка на сарае — {code}.";
+
+        [Header("Тексты взаимодействия с предметами")]
+        [SerializeField] private string aliceGatePrompt = "поговорить с Алисой";
+        [SerializeField, TextArea(2, 5)] private string graveKeyBlackoutText =
+            "Ключ от сторожки. Почему погасли фонари?.. За оградой кто-то стоит?";
+        [SerializeField, TextArea(2, 5)] private string graveKeyText =
+            "Ключ от сторожки. Странно... за оградой кто-то стоит?";
+        [SerializeField, TextArea(2, 5)] private string guardDoorLockedText =
+            "Заперто. На стене рядом с дверью висит записка.";
+        [SerializeField, TextArea(2, 5)] private string crowbarText =
+            "Монтировка. Ею можно вскрыть дверь генераторной.";
+        [SerializeField, TextArea(2, 5)] private string generatorDoorLockedText =
+            "Дверь заклинило. Нужен рычаг, чтобы её поддеть.";
+        [SerializeField, TextArea(2, 5)] private string generatorRunningText = "Генератор работает.";
+        [SerializeField, TextArea(2, 5)] private string generatorEmptyText =
+            "Бак пустой. В генераторной должна быть записка о запасах топлива.";
+        [SerializeField, TextArea(2, 5)] private string generatorMainsText =
+            "Сеть пока под напряжением. Не стоит запускать резервный генератор.";
+        [SerializeField, TextArea(2, 5)] private string generatorRestoredText =
+            "Заработало. Теперь можно открыть северные ворота.";
+        [SerializeField, TextArea(2, 5)] private string fuelBlackoutText =
+            "В канистре есть бензин... Стой, почему фонари погасли?";
+        [SerializeField, TextArea(2, 5)] private string fuelText =
+            "В канистре ещё есть бензин. Отнесу его к генератору.";
+
         private const string ShedCode = "8520";
         private const float AngelChaseVolume = .6f;
         private PowerState power;
@@ -231,7 +265,7 @@ namespace PupsGame
                 (action == ActionId.NorthGate && gateOpened))
                 return null;
             if (action == ActionId.NorthGate && metAlice && power != PowerState.Restored)
-                return "поговорить с Алисой";
+                return aliceGatePrompt;
             return prompt;
         }
 
@@ -255,7 +289,7 @@ namespace PupsGame
                         TalkToAlice(lightsFailed);
                     break;
                 case ActionId.GuardNote:
-                    Read("Ключ от сторожки оставил на кладбище, за дальней решёткой, у правого ряда могил.");
+                    Read(guardNoteText);
                     break;
                 case ActionId.GraveKey:
                     hasKey = true;
@@ -264,16 +298,16 @@ namespace PupsGame
                     if (power == PowerState.Mains)
                     {
                         SetPower(PowerState.Blackout);
-                        Say("Ключ от сторожки. Почему погасли фонари?.. За оградой кто-то стоит?");
+                        Say(graveKeyBlackoutText);
                         break;
                     }
                     if (power == PowerState.Blackout)
                         SetPower(PowerState.Blackout);
-                    Say("Ключ от сторожки. Странно... за оградой кто-то стоит?");
+                    Say(graveKeyText);
                     break;
                 case ActionId.GuardDoor:
                     if (hasKey) Enter(guardhouse);
-                    else Say("Заперто. На стене рядом с дверью висит записка.");
+                    else Say(guardDoorLockedText);
                     break;
                 case ActionId.Computer:
                     player.TryShowDialogue(computerDialogue);
@@ -282,34 +316,34 @@ namespace PupsGame
                     hasCrowbar = true;
                     lastPickup = action;
                     interaction.SetActive(false);
-                    Say("Монтировка. Ею можно вскрыть дверь генераторной.");
+                    Say(crowbarText);
                     break;
                 case ActionId.GeneratorDoor:
                     if (hasCrowbar) Enter(generatorHouse);
-                    else Say("Дверь заклинило. Нужен рычаг, чтобы её поддеть.");
+                    else Say(generatorDoorLockedText);
                     break;
                 case ActionId.GeneratorNote:
-                    Read("Если кончится бензин, попроси канистру у лесника. Его хижина за рекой, через мост.");
+                    Read(generatorNoteText);
                     break;
                 case ActionId.Generator:
                     if (power == PowerState.Restored)
-                        Say("Генератор работает.");
+                        Say(generatorRunningText);
                     else if (!hasFuel)
-                        Say("Бак пустой. В генераторной должна быть записка о запасах топлива.");
+                        Say(generatorEmptyText);
                     else if (power != PowerState.Blackout)
-                        Say("Сеть пока под напряжением. Не стоит запускать резервный генератор.");
+                        Say(generatorMainsText);
                     else
                     {
                         hasFuel = false;
                         SetPower(PowerState.Restored);
-                        Say("Заработало. Теперь можно открыть северные ворота.");
+                        Say(generatorRestoredText);
                     }
                     break;
                 case ActionId.CabinNote:
-                    Read("Ушёл рыбачить. Палатка на юго-востоке леса, на южном берегу реки. Записку с кодом сарая взял с собой.");
+                    Read(cabinNoteText);
                     break;
                 case ActionId.FishingNote:
-                    Read("Код от замка на сарае — 8520.");
+                    Read(fishingNoteText.Replace("{code}", ShedCode));
                     break;
                 case ActionId.ShedDoor:
                     if (shedUnlocked) Enter(shed);
@@ -322,9 +356,7 @@ namespace PupsGame
                     bool fuelCausedBlackout = power == PowerState.Mains;
                     if (power != PowerState.Restored)
                         SetPower(PowerState.Blackout);
-                    Say(fuelCausedBlackout
-                        ? "В канистре есть бензин... Стой, почему фонари погасли?"
-                        : "В канистре ещё есть бензин. Отнесу его к генератору.");
+                    Say(fuelCausedBlackout ? fuelBlackoutText : fuelText);
                     break;
                 case ActionId.LeaveGuard: Exit(guardhouse); break;
                 case ActionId.LeaveGenerator: Exit(generatorHouse); break;
