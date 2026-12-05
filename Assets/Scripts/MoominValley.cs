@@ -186,7 +186,7 @@ namespace PupsGame
                 alice.GetComponent<NpcDirectionalAnimation>().FaceDown();
                 alice.GetComponent<Interactable>().SetDialogueLines(new DialogueLine[]
                 {
-                    new("Алиса", "Я побуду здесь. Осмотрись, Ксюша. Кажется, в гостиной уже собрались на шахматный турнир.")
+                    new("Алиса", "Я останусь стоять здесь, буду за всеми следить, а ты внедрись как участник турнира")
                 });
                 aliceIsInside = true;
             }
