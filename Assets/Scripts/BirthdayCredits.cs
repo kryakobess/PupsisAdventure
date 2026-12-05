@@ -22,6 +22,10 @@ namespace PupsGame
         [SerializeField] private AudioClip music;
         [SerializeField] private Costume[] costumes;
 
+        private const string GameTitle = "Pupsis Adventure";
+        private const float TitleHold = 10f;
+        private const float TitleFade = 1.5f;
+        private const float IntroDuration = TitleHold + TitleFade;
         private const float WalkOutAt = 136f;
         private const float ChangeViewAt = 147f;
         private const float SaluteAt = 156f;
@@ -74,7 +78,7 @@ namespace PupsGame
 
         private BirthdayDancer[] dancers;
         private BirthdayFireworks fireworks;
-        private GUIStyle heading, line;
+        private GUIStyle title, heading, line;
         private float startedAt;
         private AudioSource soundtrack;
         private readonly Light2D[] danceLights = new Light2D[DanceLightCenters.Length];
@@ -122,7 +126,10 @@ namespace PupsGame
         {
             if (dancers == null || IsFinished)
                 return;
-            elapsed = Mathf.Min(Duration, Time.unscaledTime - startedAt);
+            float sceneTime = Time.unscaledTime - startedAt;
+            if (sceneTime < IntroDuration)
+                return;
+            elapsed = Mathf.Min(Duration, sceneTime - IntroDuration);
             bool outside = elapsed >= ChangeViewAt;
             for (int i = 0; i < dancers.Length; i++)
             {
@@ -205,11 +212,18 @@ namespace PupsGame
         {
             if (Event.current.type != EventType.Repaint || dancers == null)
                 return;
-            float alpha = SidebarOpacity();
             float zoom = Mathf.Clamp(Screen.height / 780f, .46f, 2f);
             Matrix4x4 previous = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(zoom, zoom, 1f));
             float width = Screen.width / zoom, height = Screen.height / zoom;
+            float sceneTime = Time.unscaledTime - startedAt;
+            if (sceneTime < IntroDuration)
+            {
+                DrawTitle(width, height, sceneTime);
+                GUI.matrix = previous;
+                return;
+            }
+            float alpha = SidebarOpacity();
             if (alpha > 0f)
                 DrawCredits(width, height, alpha);
             float blackout = Mathf.Max(1f - Mathf.InverseLerp(0f, 1.15f, elapsed),
@@ -217,6 +231,20 @@ namespace PupsGame
             if (blackout > 0f)
                 Fill(new Rect(0f, 0f, width, height), new Color(.045f, .032f, .08f, blackout));
             GUI.matrix = previous;
+        }
+
+        private void DrawTitle(float width, float height, float sceneTime)
+        {
+            var screen = new Rect(0f, 0f, width, height);
+            Fill(screen, new Color(.045f, .032f, .08f));
+            title ??= new GUIStyle(GUI.skin.label)
+            {
+                font = font, alignment = TextAnchor.MiddleCenter
+            };
+            title.fontSize = Mathf.Max(1, Mathf.FloorToInt(Mathf.Min(height * .115f, width * .074f)));
+            float opacity = 1f - Mathf.SmoothStep(0f, 1f, (sceneTime - TitleHold) / TitleFade);
+            title.normal.textColor = new Color(.98f, .92f, .86f, opacity);
+            GUI.Label(screen, GameTitle, title);
         }
 
         private void DrawCredits(float width, float height, float opacity)

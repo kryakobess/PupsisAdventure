@@ -29,55 +29,18 @@ namespace PupsGame
         private static readonly Vector2 Bedside = new(3.04f, .2f);
         private static readonly Vector2 NightTardisPosition = new(.98f, .40f);
         private const float WalkSpeed = 2.05f;
-        private const string Ksyusha = "Ксюша";
         private const string Arbenina = "Арбенина";
-        private const string Stranger = "Незнакомец";
-        private const string Fairy = "Фея";
         private static readonly Color PortalColor = new(.77f, 1f, .62f);
         private static readonly Color EnergyColor = new(1f, .37f, .66f);
-        private static readonly DialogueLine[] EntranceDialogue =
-        {
-            new(Stranger, "Уже ушли."),
-            new(Stranger, "След ещё тёплый."),
-            new(Stranger, "Значит, я как раз вовремя.")
-        };
-        private static readonly DialogueLine[] RevealDialogue =
-        {
-            new(Arbenina, "Вот я и вернулась. С этой квартиры всё началось."),
-            new(Arbenina, "Курита, подожди ещё минуту. Я оставила тебя за дверью, чтобы сначала оглядеться.")
-        };
-        private static readonly DialogueLine[] BedDialogue =
-        {
-            new(Arbenina, "Осталось недолго, Курита. Ты даже не проснёшься."),
-            new(Arbenina, "С твоей помощью я наконец осуществлю то, что задумала. Столько лет я ждала этого момента.")
-        };
-        private static readonly DialogueLine[] KitchenDialogue =
-        {
-            new(Fairy, "Ксюша… получилось. Ты дома."),
-            new(Ksyusha, "Тише. В гостиной кто-то есть. Если там Курита, я заберу его."),
-            new(Fairy, "Я совсем выдохлась после такой магии. Мне надо набраться сил. Можно я побуду в твоём чайнике?"),
-            new(Ksyusha, "Конечно. Отдыхай. Дальше я сама.")
-        };
-        private static readonly DialogueLine[] PlanDialogue =
-        {
-            new(Ksyusha, "Отойди от Куриты. Что тебе от нас нужно?"),
-            new(Arbenina, "Сила Пупсёжа. Я давно охочусь на пупсов. Понадобились годы, чтобы найти тех, у кого столько энергии, сколько у вас двоих."),
-            new(Arbenina, "В Муми-долине я почти уговорила тебя довериться мне. Ещё немного — и ты сама отдала бы мне нужную силу. Потом влез Патрик."),
-            new(Arbenina, "Пришлось угнать ТАРДИС. Внутри лежали эта маска и костюм. С ними я могла вернуться сюда, пока вы с Куритой спали."),
-            new(Ksyusha, "Что ты с нами сделала?")
-        };
-        private static readonly DialogueLine[] MemoryDialogue =
-        {
-            new(Arbenina, "Я приходила сюда ночью и забирала по капле. Хотела, чтобы вы списывали усталость и провалы в памяти на плохой сон."),
-            new(Arbenina, "Из вас обоих энергия текла легко. К утру вы уже ничего не помнили."),
-            new(Arbenina, "А потом объявился Доктор. Я поняла, что он рано или поздно заметит, как меняется ваша ветка времени."),
-            new(Arbenina, "Ждать больше было нельзя. Я напала на его ТАРДИС и забрала Куриту. Теперь у меня почти всё, что нужно.")
-        };
-        private static readonly DialogueLine[] LastDialogue =
-        {
-            new(Ksyusha, "Я остановлю тебя. Курита останется со мной."),
-            new(Arbenina, "Это мы ещё посмотрим, Ксюша.")
-        };
+
+        [Header("Диалоги")]
+        [SerializeField, Tooltip("Незнакомец входит в гостиную")] private DialogueLine[] entranceDialogue;
+        [SerializeField, Tooltip("Арбенина снимает маску")] private DialogueLine[] revealDialogue;
+        [SerializeField, Tooltip("Арбенина кладёт Куриту на кровать")] private DialogueLine[] bedDialogue;
+        [SerializeField, Tooltip("Ксюша и фея появляются на кухне")] private DialogueLine[] kitchenDialogue;
+        [SerializeField, Tooltip("Ксюша подходит к Арбениной и начинает разговор")] private DialogueLine[] planDialogue;
+        [SerializeField, Tooltip("Воспоминание о ночи в квартире")] private DialogueLine[] memoryDialogue;
+        [SerializeField, Tooltip("Разговор после воспоминания, перед битвой")] private DialogueLine[] lastDialogue;
 
         private Rigidbody2D body;
         private SpriteRenderer heroine;
@@ -111,11 +74,11 @@ namespace PupsGame
                 yield return Walk(arbenina, point, 1.6f);
             yield return Walk(arbenina, livingRoomStop, 1.6f);
             walkAnimation.FaceDown();
-            yield return Show(EntranceDialogue);
+            yield return Show(entranceDialogue);
             yield return Reveal();
-            yield return Show(RevealDialogue);
+            yield return Show(revealDialogue);
             yield return BringKurita();
-            yield return Show(BedDialogue);
+            yield return Show(bedDialogue);
             yield return ArriveInKitchen();
             EnableConfrontation();
         }
@@ -217,7 +180,7 @@ namespace PupsGame
             heroine.enabled = true;
             player.GetComponent<TopDownMovement>().SetFacing(Vector2.right);
             bool done = false;
-            if (!player.TryShowDialogue(KitchenDialogue, () => done = true))
+            if (!player.TryShowDialogue(kitchenDialogue, () => done = true))
                 done = true;
             while (!done)
             {
@@ -278,7 +241,7 @@ namespace PupsGame
 
         private void TalkToArbenina(PlayerInteraction visitor)
         {
-            if (visitor.IsBusy || !visitor.TryShowDialogue(PlanDialogue, StartMemory, completeOnSkip: false))
+            if (visitor.IsBusy)
                 return;
 
             siphonStartedAt = -1f;
@@ -287,6 +250,9 @@ namespace PupsGame
                 walkAnimation.FaceLeft();
             else
                 walkAnimation.FaceRight();
+
+            if (!visitor.TryShowDialogue(planDialogue, StartMemory, completeOnSkip: false))
+                StartMemory();
         }
 
         private void StartMemory()
@@ -347,7 +313,7 @@ namespace PupsGame
             Vector2 hands = (Vector2)visitor.position + new Vector2(.43f, .96f);
             yield return Animate(.95f, t => effects.DrawEnergy(xushaSource, kuritaSource, hands, EnergyColor, t));
             bool memoryDone = false;
-            if (!player.TryShowDialogue(MemoryDialogue, () => memoryDone = true))
+            if (!player.TryShowDialogue(memoryDialogue, () => memoryDone = true))
                 memoryDone = true;
             while (!memoryDone)
             {
@@ -374,7 +340,7 @@ namespace PupsGame
             cameraFollow.SetFocusZoom(0f);
             cameraFollow.SetTarget(player.transform);
             yield return Animate(.8f, t => player.SetActivityScreen(1f - t));
-            yield return Show(LastDialogue);
+            yield return Show(lastDialogue);
             Vector2 release = arbenina.position + Vector3.up * .88f;
             yield return Animate(.8f, t =>
             {

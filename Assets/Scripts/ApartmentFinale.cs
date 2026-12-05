@@ -39,56 +39,16 @@ namespace PupsGame
         private static readonly Color Blue = new(.47f, .76f, 1f);
         private static readonly Color Green = new(.70f, 1f, .60f);
 
-        private const string Ksyusha = "Ксюша";
         private const string Kurita = "Курита";
         private const string Arbenina = "Арбенина";
         private const string Doctor = "Доктор";
-        private const string Patrick = "Патрик";
-        private const string Fairy = "Фея";
 
-        private static readonly DialogueLine[] Reunion =
-        {
-            new(Kurita, "Ксюш?.. Это наша квартира? Ты правда здесь?"),
-            new(Ksyusha, "Я здесь. Мы победили. Твоя сила вернулась, и моя тоже."),
-            new(Kurita, "Погоди. Я вспомнил, зачем вчера прятал коробку за молоком. У тебя же сегодня день рождения!"),
-            new(Ksyusha, "Так вот почему в холодильнике стоит торт! А я всё гадала, откуда он взялся."),
-            new(Arbenina, "Пожалуйста… пощади меня. Я всё отдала. Только не оставляй меня здесь одну."),
-            new(Ksyusha, "Я…")
-        };
-
-        private static readonly DialogueLine[] Visitors =
-        {
-            new(Doctor, "Наконец-то. На веранде остался след от взлёта. Мы с Патриком по нему нашли вторую ТАРДИС и вытащили из её памяти последний адрес."),
-            new(Patrick, "Твой выброс энергии подсказал, в какой именно момент вас искать. Доктор вёл машину, я сверял след."),
-            new(Ksyusha, "А с Арбениной что теперь будет?"),
-            new(Doctor, "Мы возьмём её с собой. Поможем ей прийти в себя и проследим, чтобы она больше никому не навредила."),
-            new(Arbenina, "Вы… правда поможете мне?"),
-            new(Patrick, "Да. Начнём с того, что ты расскажешь нам всё по дороге. Пойдём."),
-            new(Doctor, "А вы двое побудьте вместе. Кажется, у вас ещё есть планы на сегодня.")
-        };
-
-        private static readonly DialogueLine[] AfterDeparture =
-        {
-            new(Kurita, "Я ничего не помнил, но всё время чувствовал, что должен дождаться тебя."),
-            new(Ksyusha, "А я боялась, что найду тебя и ты меня не узнаешь. Мне так хорошо снова слышать твой голос."),
-            new(Kurita, "Я тебя узнал бы даже по тому, как ты ставишь чайник. Только вот когда нам теперь праздновать?"),
-            new(Ksyusha, "Торт-то ещё в холодильнике. Но как успеть собрать всех до полуночи?")
-        };
-
-        private static readonly DialogueLine[] AfterKiss =
-        {
-            new(Kurita, "С днём рождения, Ксюш. Я хотел сказать это ещё утром."),
-            new(Ksyusha, "Я так рада, что ты рядом. Побудь со мной ещё минутку?"),
-            new(Kurita, "Конечно. А с праздником мы что-нибудь придумаем.")
-        };
-
-        private static readonly DialogueLine[] FairyPlan =
-        {
-            new(Fairy, "Это вы зря переживаете. Я уже придумала, как всё устроить!"),
-            new(Fairy, "Берите торт. В Муми-долине как раз самое время зажигать свечи."),
-            new(Kurita, "Снова через портал?"),
-            new(Fairy, "Не пугайтесь. Этот я открою прямо к Муми-дому. Смотрите!")
-        };
+        [Header("Диалоги")]
+        [SerializeField, Tooltip("Курита просыпается")] private DialogueLine[] reunion;
+        [SerializeField, Tooltip("Доктор и Патрик выходят из ТАРДИС")] private DialogueLine[] visitors;
+        [SerializeField, Tooltip("Разговор после отлёта ТАРДИС")] private DialogueLine[] afterDeparture;
+        [SerializeField, Tooltip("Разговор после поцелуя")] private DialogueLine[] afterKiss;
+        [SerializeField, Tooltip("Фея предлагает отправиться в Муми-долину")] private DialogueLine[] fairyPlan;
 
         private ApartmentReturnEffects effects;
         private ApartmentValleyPortal portal;
@@ -133,26 +93,26 @@ namespace PupsGame
                 Mathf.SmoothStep(0f, 1f, t * 3f) * (1f - Mathf.InverseLerp(.68f, 1f, t)), returning: true));
             effects.Clear();
             yield return WakeKurita(asleep);
-            yield return Speak(Reunion);
+            yield return Speak(reunion);
 
             movement.SetFacing(Vector2.left);
             kurita.GetComponent<NpcDirectionalAnimation>().FaceLeft();
             StartCoroutine(Frame(new Vector2(1.95f, -.35f), .55f));
             yield return Materialize(false);
             yield return ReceiveVisitors();
-            yield return Speak(Visitors);
+            yield return Speak(visitors);
             yield return Depart();
 
             yield return Frame(new Vector2(2.44f, -.28f), .63f);
             yield return WalkKsyusha(movement, new Vector2(2.12f, -.53f), .75f);
             movement.SetFacing(Vector2.right);
-            yield return Speak(AfterDeparture);
+            yield return Speak(afterDeparture);
             yield return Kiss(movement);
-            yield return Speak(AfterKiss);
+            yield return Speak(afterKiss);
 
             fairy.Begin((Vector2)kettle.bounds.center + new Vector2(.04f, .15f));
             yield return new WaitForSecondsRealtime(1.15f);
-            yield return Speak(FairyPlan);
+            yield return Speak(fairyPlan);
             movement.SetFacing(Vector2.left);
             fairy.Intensify();
             portal = new ApartmentValleyPortal(transform, effects, PortalPlace, moominhouse, spruce);

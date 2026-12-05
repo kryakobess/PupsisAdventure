@@ -45,19 +45,10 @@ namespace PupsGame
         {
             "Лиловый вираж", "Последний аккорд", "Режущий свет", "Дождь софитов", "Хлопки в такт"
         };
-        private static readonly DialogueLine[] WeaponDialogue =
-        {
-            new("Ксюша", "Стекло, свет, даже её песни… Это всё чистая пупсовость."),
-            new("Ксюша", "Во мне ещё осталась капля. Значит, я тоже могу кое-что из неё сделать."),
-            new("Ксюша", "Пистолет. Теперь попробуем пробить щит.")
-        };
-        private static readonly DialogueLine[] Ending =
-        {
-            new("Арбенина", "Всё… я больше не удерживаю силу. Как ты смогла?"),
-            new("Ксюша", "Ты забрала у нас силу, но даже она не заставила меня бросить Куриту."),
-            new("Арбенина", "Тогда забирай его. Я больше не буду вас преследовать."),
-            new("Ксюша", "Курита, я иду за тобой.")
-        };
+
+        [Header("Диалоги")]
+        [SerializeField, Tooltip("Ксюша создаёт пистолет после первой фазы")] private DialogueLine[] weaponDialogue;
+        [SerializeField, Tooltip("Разговор после победы над Арбениной")] private DialogueLine[] ending;
 
         private Phase phase;
         private ConcertArt art;
@@ -517,7 +508,7 @@ namespace PupsGame
 
         private IEnumerator CreateWeapon()
         {
-            yield return Speak(WeaponDialogue);
+            yield return Speak(weaponDialogue);
             for (float t = 0; t < .62f; t += Time.unscaledDeltaTime)
             {
                 art.Burst(position + Vector2.up * .65f, t / .62f, Cyan, .68f);
@@ -545,7 +536,7 @@ namespace PupsGame
                 yield return null;
             }
             art.Burst(Stage, 1, Pink, 0f);
-            yield return Speak(Ending);
+            yield return Speak(ending);
             Vector2 release = bossCenter;
             for (float t = 0; t < 1.3f; t += Time.unscaledDeltaTime)
             {

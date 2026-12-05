@@ -158,8 +158,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
@@ -268,8 +268,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_ComponentVersion: 1
   m_AssetsPPU: 96
   m_RefResolutionX: 1280
@@ -292,10 +292,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa64615755414779a81d756f3ba6cc7e, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   target: {fileID: 830000261}
-  apartment: {fileID: 820000002}
+  playArea: {fileID: 820000002}
   apartmentNorthWall: {fileID: 820000062}
   balconyNorthWall: {fileID: 820000032}
   balconyStreet: {fileID: 820000212}
@@ -327,8 +327,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_ComponentVersion: 2
   m_LightType: 4
   m_BlendStyleIndex: 0
@@ -2078,8 +2078,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45ff31a669504bd79d60d74203d3f8f6, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &830000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -5306,115 +5306,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.25, y: 0.125}
   m_EdgeRadius: 0
---- !u!1001 &860000001
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3.0625
-      objectReference: {fileID: 0}
-    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 830000262, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: m_Sprite
-      value:
-      objectReference: {fileID: 21300002, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[0]
-      value:
-      objectReference: {fileID: 21300002, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[1]
-      value:
-      objectReference: {fileID: 21300004, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[2]
-      value:
-      objectReference: {fileID: 21300006, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[3]
-      value:
-      objectReference: {fileID: 21300008, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[4]
-      value:
-      objectReference: {fileID: 21300010, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[5]
-      value:
-      objectReference: {fileID: 21300012, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[6]
-      value:
-      objectReference: {fileID: 21300014, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[7]
-      value:
-      objectReference: {fileID: 21300016, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[8]
-      value:
-      objectReference: {fileID: 21300018, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[9]
-      value:
-      objectReference: {fileID: 21300020, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[10]
-      value:
-      objectReference: {fileID: 21300022, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[11]
-      value:
-      objectReference: {fileID: 21300024, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[12]
-      value:
-      objectReference: {fileID: 21300026, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[13]
-      value:
-      objectReference: {fileID: 21300028, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[14]
-      value:
-      objectReference: {fileID: 21300030, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: walkFrames.Array.data[15]
-      value:
-      objectReference: {fileID: 21300032, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: idleFrames.Array.data[0]
-      value:
-      objectReference: {fileID: 21300002, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: idleFrames.Array.data[1]
-      value:
-      objectReference: {fileID: 21300010, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: idleFrames.Array.data[2]
-      value:
-      objectReference: {fileID: 21300018, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
-      propertyPath: idleFrames.Array.data[3]
-      value:
-      objectReference: {fileID: 21300026, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
 --- !u!4 &830000261 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
@@ -5429,8 +5320,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36f5ebf245aa499eadf86ac93fbf2aac, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &830000270
 GameObject:
   m_ObjectHideFlags: 0
@@ -6501,10 +6392,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a502099534354e8fac379c5e9b99f459, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   track: {fileID: 8300000, guid: ec1dacaa9d5d4936b42a4abf3b496780, type: 3}
+  intro: {fileID: 0}
   volume: 0.28
+  loop: 1
 --- !u!1 &850000010
 GameObject:
   m_ObjectHideFlags: 0
@@ -6596,6 +6489,9 @@ GameObject:
   m_Layer: 0
   m_Name: Apartment Return
   m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &850000031
 Transform:
@@ -6608,8 +6504,10 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &850000032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6620,8 +6518,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bd02a26686c240e98673d76f35e3bbec, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   player: {fileID: 830000266}
   cameraFollow: {fileID: 519420034}
   music: {fileID: 850000002}
@@ -6667,6 +6565,334 @@ MonoBehaviour:
   - {x: 0.41, y: -3.62}
   - {x: 0.41, y: -1.25}
   livingRoomStop: {x: 1.55, y: 0.25}
+  entranceDialogue:
+  - speaker: "\u041D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u0435\u0446"
+    text: "\u0423\u0436\u0435 \u0443\u0448\u043B\u0438."
+  - speaker: "\u041D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u0435\u0446"
+    text: "\u0421\u043B\u0435\u0434 \u0435\u0449\u0451 \u0442\u0451\u043F\u043B\u044B\u0439."
+  - speaker: "\u041D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u0435\u0446"
+    text: "\u0417\u043D\u0430\u0447\u0438\u0442, \u044F \u043A\u0430\u043A \u0440\u0430\u0437
+      \u0432\u043E\u0432\u0440\u0435\u043C\u044F."
+  revealDialogue:
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u041F\u043E\u0440\u0430 \u0437\u0430\u043A\u0430\u043D\u0447\u0438\u0432\u0430\u0442\u044C
+      \u0441 \u044D\u0442\u0438\u043C. "
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u041A\u0443\u0440\u0438\u0442\u0430, \u0441\u043F\u0430\u0441\u0438\u0431\u043E
+      \u0437\u0430 \u043A\u043B\u044E\u0447\u0438 \u043E\u0442 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u044B,
+      \u043A\u0430\u043A \u0445\u043E\u0440\u043E\u0448\u043E, \u0447\u0442\u043E
+      \u0442\u044B \u0432\u0441\u0435\u0433\u0434\u0430 \u043D\u043E\u0441\u0438\u0448\u044C
+      \u0438\u0445 \u0441 \u0441\u043E\u0431\u043E\u0439. \u041F\u0440\u043E \u0442\u0435\u0431\u044F
+      \u044F \u043D\u0435 \u0437\u0430\u0431\u044B\u043B\u0430, \u0442\u044B \u043C\u043D\u0435
+      \u0435\u0449\u0435 \u043D\u0443\u0436\u0435\u043D. "
+  bedDialogue:
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C \u043D\u0435\u0434\u043E\u043B\u0433\u043E,
+      \u041A\u0443\u0440\u0438\u0442\u0430. \u0422\u044B \u0434\u0430\u0436\u0435
+      \u043D\u0435 \u0443\u0441\u043F\u0435\u0435\u0448\u044C \u0432\u0441\u0442\u0430\u0442\u044C
+      \u0441 \u044D\u0442\u043E\u0439 \u0443\u044E\u0442\u043D\u043E\u0439 \u043A\u0440\u043E\u0432\u0430\u0442\u043A\u0438."
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u0421 \u0442\u0432\u043E\u0435\u0439 \u043F\u043E\u043C\u043E\u0449\u044C\u044E
+      \u044F \u043D\u0430\u043A\u043E\u043D\u0435\u0446 \u043E\u0441\u0443\u0449\u0435\u0441\u0442\u0432\u043B\u044E
+      \u0442\u043E, \u0447\u0442\u043E \u0437\u0430\u0434\u0443\u043C\u0430\u043B\u0430.
+      \u041D\u0430\u043A\u043E\u043D\u0435\u0446-\u0442\u043E \u044F \u0441\u043D\u043E\u0432\u0430
+      \u0441\u043C\u043E\u0433\u0443 \u0434\u044B\u0448\u0430\u0442\u044C \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E..."
+  kitchenDialogue:
+  - speaker: "\u0424\u0435\u044F"
+    text: "\u0422\u0430 \u0434\u0430\u0430\u0430\u043C! \u041F\u0440\u044B\u0433\u0430\u0442\u044C
+      \u043E\u043A\u0430\u0437\u0430\u043B\u043E\u0441\u044C \u043D\u0435 \u0442\u0430\u043A
+      \u0441\u043B\u043E\u0436\u043D\u043E \u043A\u0430\u043A \u0442\u044B \u0434\u0443\u043C\u0430\u043B\u0430,
+      \u043D\u0435 \u0442\u0430\u043A \u043B\u0438? \u0418\u0437\u0432\u0438\u043D\u0438,
+      \u0442\u0430\u043A\u0438\u0435 \u043F\u043E\u0440\u0442\u0430\u043B\u044B \u0443
+      \u043C\u0435\u043D\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u043C\u0435\u0441\u0442\u0430,
+      \u0432 \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043F\u0440\u044F\u043C\u043E\u0439
+      \u0434\u043E\u0440\u043E\u0433\u0438 \u044F \u043D\u0435 \u0437\u043D\u0430\u044E.."
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u041D\u0438\u0447\u0435\u0433\u043E, \u0441\u043F\u0430\u0441\u0438\u0431\u043E
+      \u0442\u0435\u0431\u0435 \u0431\u043E\u043B\u044C\u0448\u043E\u0435 \u0437\u0430
+      \u043F\u043E\u043C\u043E\u0449\u044C. \u0410 \u0442\u0435\u043F\u0435\u0440\u044C
+      \u0442\u0438\u0448\u0435! \u041A\u0430\u0436\u0435\u0442\u0441\u044F \u044F
+      \u0441\u043B\u044B\u0448\u0443 \u0435\u0435 \u0437\u0430 \u0441\u0442\u0435\u043D\u043E\u0439,
+      \u0433\u043B\u0430\u0432\u043D\u043E\u0435 \u043D\u0435 \u0441\u043F\u0443\u0433\u043D\u0443\u0442\u044C.."
+  - speaker: "\u0424\u0435\u044F"
+    text: "\u0418\u0437\u0432\u0438\u043D\u0438, \u043D\u043E \u044F \u0441\u043E\u0432\u0441\u0435\u043C
+      \u0432\u044B\u0434\u043E\u0445\u043B\u0430\u0441\u044C \u043F\u043E\u0441\u043B\u0435
+      \u0442\u0430\u043A\u043E\u0439 \u043C\u0430\u0433\u0438\u0438. \u041C\u043D\u0435
+      \u043D\u0430\u0434\u043E \u043D\u0430\u0431\u0440\u0430\u0442\u044C\u0441\u044F
+      \u0441\u0438\u043B. \u041C\u043E\u0436\u043D\u043E \u044F \u043F\u043E\u0431\u0443\u0434\u0443
+      \u0432 \u0442\u0432\u043E\u0451\u043C \u0447\u0430\u0439\u043D\u0438\u043A\u0435?"
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u041A\u043E\u043D\u0435\u0447\u043D\u043E. \u041E\u0442\u0434\u044B\u0445\u0430\u0439.
+      \u0421 \u043D\u0435\u0439 \u044F \u0441\u043F\u0440\u0430\u0432\u043B\u044E\u0441\u044C
+      \u0441\u0430\u043C\u0430."
+  planDialogue:
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u042D\u0443... "
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u0410\u0445 \u0432\u043E\u0442 \u0438 \u0442\u044B! \u041A \u0441\u043E\u0436\u0430\u043B\u0435\u043D\u0438\u044E,
+      \u0442\u044B \u043D\u0435 \u0443\u0441\u043F\u0435\u043B\u0430. \u042F \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u0430
+      \u0442\u043E, \u0447\u0442\u043E \u043C\u043D\u0435 \u0431\u044B\u043B\u043E
+      \u043D\u0443\u0436\u043D\u043E. \u0412 \u041A\u0443\u0440\u0438\u0442\u0435
+      \u043A\u0430\u043A \u0440\u0430\u0437 \u043E\u0441\u0442\u0430\u0432\u0430\u043B\u0430\u0441\u044C
+      \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u043A\u0430\u043F\u043B\u044F"
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u041E \u0447\u0435\u043C \u0442\u044B? \u0427\u0422\u041E \u0422\u0415\u0411\u0415
+      \u041E\u0422 \u041D\u0410\u0421 \u041D\u0423\u0416\u041D\u041E?"
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u0421\u0438\u043B\u0430 \u043F\u0443\u043F\u0441\u0435\u0436\u0430. \u0427\u0438\u0441\u0442\u0430\u044F
+      \u044D\u0441\u0441\u0435\u043D\u0446\u0438\u044F \u043F\u0443\u043F\u0441\u043E\u0432\u043E\u0441\u0442\u0438.
+      \u0422\u043E\u043B\u044C\u043A\u043E \u0432\u044B \u0435\u0439 \u0432\u043B\u0430\u0434\u0435\u0435\u0442\u0435.
+      \u0422\u043E\u043B\u044C\u043A\u043E \u043E\u043D\u0430 \u043C\u043E\u0436\u0435\u0442
+      \u043F\u043E\u043C\u043E\u0447\u044C \u043C\u043D\u0435 \u043E\u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0438\u0442\u044C
+      \u0437\u0430\u0434\u0443\u043C\u0430\u043D\u043D\u043E\u0435..."
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u0412 \u041C\u0443\u043C\u0438-\u0434\u043E\u043B\u0438\u043D\u0435 \u043C\u043D\u0435
+      \u043F\u043E\u0447\u0442\u0438 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0443\u0433\u043E\u0432\u043E\u0440\u0438\u0442\u044C
+      \u0442\u0435\u0431\u044F \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C\u0441\u044F
+      \u0441\u043E \u043C\u043D\u043E\u0439 \u043D\u0430 \u043A\u043E\u043D\u0446\u0435\u0440\u0442.
+      \u042F \u0445\u043E\u0442\u0435\u043B\u0430 \u0441\u0434\u0435\u043B\u0430\u0442\u044C
+      \u0432\u0441\u0435 \u0431\u044B\u0441\u0442\u0440\u043E \u0438 \u0447\u0438\u0441\u0442\u043E.
+      \u0415\u0449\u0451 \u043D\u0435\u043C\u043D\u043E\u0433\u043E \u2014 \u0438
+      \u0442\u044B \u0441\u0430\u043C\u0430 \u043E\u0442\u0434\u0430\u043B\u0430
+      \u0431\u044B \u043C\u043D\u0435 \u043D\u0443\u0436\u043D\u0443\u044E \u0441\u0438\u043B\u0443.
+      \u041D\u043E \u043F\u043E\u0442\u043E\u043C \u0432\u043B\u0435\u0437 \u044D\u0442\u043E\u0442
+      \u041F\u0430\u0442\u0440\u0438\u043A \u0414\u0436\u0435\u0439\u043D. \u041D\u0430\u0447\u0430\u043B
+      \u043D\u0435\u0441\u0442\u0438 \u044D\u0442\u043E\u0442 \u0431\u0440\u0435\u0434
+      \u043F\u0440\u043E \u041A\u0443\u0440\u0438\u0442\u0443! \u0412\u0435\u0434\u044C
+      \u043D\u0430 \u0442\u043E\u0442 \u043C\u043E\u043C\u0435\u043D\u0442 \u044F
+      \u043E \u043D\u0435\u043C \u0434\u0430\u0436\u0435 \u043D\u0435 \u043F\u043E\u0434\u043E\u0437\u0440\u0435\u0432\u0430\u043B\u0430!"
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u041F\u043E\u044D\u0442\u043E\u043C\u0443 \u043F\u0440\u0438\u0448\u043B\u043E\u0441\u044C
+      \u0443\u0433\u043D\u0430\u0442\u044C \u0422\u0410\u0420\u0414\u0418\u0421.
+      \u0425\u043E\u0440\u043E\u0448\u043E, \u0447\u0442\u043E \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435
+      \u0432 \u043D\u0435\u0439 \u043E\u043A\u0430\u0437\u0430\u043B\u043E\u0441\u044C
+      \u043D\u0435 \u0441\u043B\u043E\u0436\u043D\u0435\u0435 \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+      \u0432 \u0432\u0438\u0434\u0435\u043E\u0438\u0433\u0440\u0435. \u042F \u0431\u044B\u0441\u0442\u0440\u043E
+      \u0440\u0430\u0437\u043E\u0431\u0440\u0430\u043B\u0430\u0441\u044C \u0447\u0442\u043E
+      \u043A \u0447\u0435\u043C\u0443. "
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u0412\u043D\u0443\u0442\u0440\u0438 \u043B\u0435\u0436\u0430\u043B\u0438
+      \u044D\u0442\u0430 \u043C\u0430\u0441\u043A\u0430 \u0438 \u043A\u043E\u0441\u0442\u044E\u043C.
+      \u041E\u0442\u043B\u0438\u0447\u043D\u0430\u044F \u043C\u0430\u0441\u043A\u0438\u0440\u043E\u0432\u043A\u0430.
+      \u042F \u0434\u0430\u0436\u0435 \u0441\u043D\u0430\u0447\u0430\u043B\u0430
+      \u043D\u0435 \u043F\u043E\u043D\u044F\u043B\u0430, \u043A\u0430\u043A\u0438\u0435
+      \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E\u0441\u0442\u0438 \u043C\u043D\u0435
+      \u043E\u0442\u043A\u0440\u044B\u043B\u0430 \u0422\u0410\u0420\u0414\u0418\u0421. "
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u0421 \u043F\u043E\u043C\u043E\u0449\u044C\u044E \u043D\u0435\u0435 \u044F
+      \u043C\u043E\u0433\u043B\u0430 \u043F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0441\u044F
+      \u043D\u0430\u0437\u0430\u0434 \u0432\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438.
+      \u041A\u043E\u043D\u0435\u0447\u043D\u043E, \u044F \u043D\u0435 \u0441\u043C\u043E\u0433\u043B\u0430
+      \u0437\u0430\u0434\u0430\u0442\u044C \u0431\u043E\u043B\u0435\u0435 \u043F\u043E\u0437\u0434\u043D\u044E\u044E
+      \u0434\u0430\u0442\u0443, \u043D\u0435 \u0441\u043E\u0432\u0441\u0435\u043C
+      \u043F\u043E\u043D\u044F\u043B\u0430, \u043A\u0430\u043A \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442
+      \u044D\u0442\u0430 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430. "
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u041F\u043E\u044D\u0442\u043E\u043C\u0443 \u044F \u043F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u043B\u0430\u0441\u044C
+      \u043D\u0430 \u043F\u0430\u0440\u0443 \u0434\u043D\u0435\u0439 \u043D\u0430\u0437\u0430\u0434.
+      \u042F \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u043B\u0430 \u043D\u043E\u0447\u044C\u044E,
+      \u043B\u0438\u0448\u044C \u043D\u0430 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E
+      \u043C\u0438\u043D\u0443\u0442, \u0447\u0442\u043E\u0431\u044B \u043D\u0435\u0437\u0430\u043C\u0435\u0442\u043D\u043E
+      \u043F\u043E\u043B\u0443\u0447\u0430\u0442\u044C \u0432\u0430\u0448\u0443 \u0441\u0438\u043B\u0443
+      \u0432 \u0441\u0430\u043C\u044B\u0439 \u0443\u044F\u0437\u0432\u0438\u043C\u044B\u0439
+      \u0434\u043B\u044F \u0432\u0430\u0441 \u043C\u043E\u043C\u0435\u043D\u0442."
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u0427\u0442\u043E \u0442\u044B \u0441 \u043D\u0430\u043C\u0438 \u0441\u0434\u0435\u043B\u0430\u043B\u0430?"
+  memoryDialogue:
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u042F \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u043B\u0430 \u0441\u044E\u0434\u0430
+      \u043D\u043E\u0447\u044C\u044E \u0438 \u0437\u0430\u0431\u0438\u0440\u0430\u043B\u0430
+      \u043F\u043E \u043A\u0430\u043F\u043B\u0435. \u0418\u043D\u0430\u0447\u0435
+      \u044D\u0442\u043E \u0441\u0442\u0430\u043B\u043E \u0431\u044B \u0441\u043B\u0438\u0448\u043A\u043E\u043C
+      \u043F\u043E\u0434\u043E\u0437\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u043E.
+      \u0425\u043E\u0442\u0435\u043B\u0430, \u0447\u0442\u043E\u0431\u044B \u0432\u044B
+      \u0441\u043F\u0438\u0441\u044B\u0432\u0430\u043B\u0438 \u0443\u0441\u0442\u0430\u043B\u043E\u0441\u0442\u044C
+      \u0438 \u043F\u0440\u043E\u0432\u0430\u043B\u044B \u0432 \u043F\u0430\u043C\u044F\u0442\u0438
+      \u043D\u0430 \u043F\u043B\u043E\u0445\u043E\u0439 \u0441\u043E\u043D."
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u042F \u043F\u043E\u043B\u0443\u0447\u0430\u043B\u0430 \u0438\u0437 \u0432\u0430\u0441
+      \u044D\u043D\u0435\u0440\u0433\u0438\u044E \u0441 \u043F\u043E\u043C\u043E\u0449\u044C\u044E
+      \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0433\u043E \u0440\u0438\u0442\u0443\u0430\u043B\u0430.
+      \u041A\u0430\u0436\u0434\u0430\u044F \u043A\u0440\u0443\u043F\u0438\u0446\u0430
+      \u043F\u0443\u043F\u0441\u0435\u0436\u0430 \u0434\u0430\u0432\u0430\u043B\u0430
+      \u043C\u043D\u0435 \u043D\u0435\u0432\u0435\u0440\u043E\u044F\u0442\u043D\u0443\u044E
+      \u0441\u0438\u043B\u0443, \u0434\u0435\u043B\u0430\u044F \u0432\u0430\u0441
+      \u043C\u0435\u043D\u0435\u0435 \u043F\u0443\u043F\u0441\u043E\u0432\u044B\u043C\u0438
+      \u0438 \u0437\u0430\u0441\u0442\u0430\u0432\u043B\u044F\u044F \u0437\u0430\u0431\u044B\u0432\u0430\u0442\u044C
+      \u0441\u0430\u043C\u044B\u0435 \u043F\u0443\u043F\u0441\u043E\u0432\u044B\u0435
+      \u0434\u043B\u044F \u0432\u0430\u0441 \u0432\u0435\u0449\u0438."
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u0410 \u043F\u043E\u0442\u043E\u043C \u043E\u0431\u044A\u044F\u0432\u0438\u043B\u0441\u044F
+      \u0414\u043E\u043A\u0442\u043E\u0440. \u042F \u0432\u0435\u0434\u044C \u0437\u043D\u0430\u043B\u0430,
+      \u0447\u0442\u043E \u043E\u043D \u0440\u0430\u043D\u043E \u0438\u043B\u0438
+      \u043F\u043E\u0437\u0434\u043D\u043E \u0437\u0430\u043C\u0435\u0442\u0438\u0442,
+      \u043A\u0430\u043A \u043C\u0435\u043D\u044F\u0435\u0442\u0441\u044F \u0432\u0430\u0448\u0430
+      \u0432\u0435\u0442\u043A\u0430 \u0432\u0440\u0435\u043C\u0435\u043D\u0438.
+      \u042F \u043D\u0430\u0434\u0435\u044F\u043B\u0430\u0441\u044C, \u0447\u0442\u043E
+      \u0441\u0432\u043E\u0435\u0439 \u0430\u043A\u043A\u0443\u0440\u0430\u0442\u043D\u043E\u0441\u0442\u044C\u044E
+      \u0443 \u043C\u0435\u043D\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u0441\u044F
+      \u0438\u0437\u0431\u0435\u0436\u0430\u0442\u044C \u0435\u0433\u043E \u0432\u043D\u0438\u043C\u0430\u043D\u0438\u044F.
+      \u0427\u0442\u043E \u044F \u0441\u043C\u043E\u0433\u0443 \u0438\u0437\u043C\u0435\u043D\u0438\u0442\u044C
+      \u0445\u043E\u0434 \u0432\u0440\u0435\u043C\u0435\u043D\u0438, \u043D\u043E
+      \u0432\u0438\u0434\u0438\u043C\u043E \u044D\u0442\u043E \u0432\u044B\u0448\u0435
+      \u043C\u043E\u0438\u0445 \u0441\u0438\u043B.."
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u041A\u043E\u0433\u0434\u0430 \u044F \u043E\u043A\u043E\u043D\u0447\u0430\u0442\u0435\u043B\u044C\u043D\u043E
+      \u043F\u043E\u043D\u044F\u043B\u0430, \u0447\u0442\u043E \u0436\u0434\u0430\u0442\u044C
+      \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0435\u043B\u044C\u0437\u044F -
+      \u044F \u043D\u0430\u043F\u0430\u043B\u0430 \u043D\u0430 \u0435\u0433\u043E
+      \u0422\u0410\u0420\u0414\u0418\u0421, \u044F \u043D\u0435 \u0437\u043D\u0430\u043B\u0430,
+      \u0447\u0442\u043E \u0432\u044B \u0431\u0443\u0434\u0435\u0442\u0435 \u0441
+      \u043D\u0438\u043C \u043D\u0430 \u0431\u043E\u0440\u0442\u0443. "
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u041D\u043E \u0438\u043C\u0435\u043D\u043D\u043E \u044D\u0442\u043E \u043F\u043E\u043C\u043E\u0433\u043B\u043E
+      \u0437\u0430\u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u043C\u043D\u0435
+      \u041A\u0443\u0440\u0438\u0442\u0443 \u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C
+      \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044E\u044E \u0449\u0435\u043F\u043E\u0442\u043A\u0443
+      \u043F\u0443\u043F\u0441\u043E\u0432\u043E\u0441\u0442\u0438, \u043A\u043E\u0442\u043E\u0440\u043E\u0439
+      \u043C\u043D\u0435 \u0442\u0430\u043A \u043D\u0435 \u0445\u0432\u0430\u0442\u0430\u043B\u043E.
+      \u0422\u0435\u043F\u0435\u0440\u044C \u0443 \u043C\u0435\u043D\u044F \u0432\u0441\u0451,
+      \u0447\u0442\u043E \u043D\u0443\u0436\u043D\u043E."
+  lastDialogue:
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u041F\u043E\u043B\u0443\u0447\u0430\u0435\u0442\u0441\u044F.. \u041A\u0443\u0440\u0438\u0442\u0430
+      \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0435 \u043F\u0443\u043F\u0441?"
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u041A \u0441\u043E\u0436\u0430\u043B\u0435\u043D\u0438\u044E \u0434\u0430..
+      \u041D\u043E \u0447\u0442\u043E \u0442\u0430\u043A\u043E\u0435 \u043F\u0443\u043F\u0441?
+      \u042F \u0432\u043E\u0442 \u0436\u0438\u043B\u0430 \u0432\u0441\u044E \u0436\u0438\u0437\u043D\u044C
+      \u043D\u0435 \u0432\u0435\u0434\u0430\u044F \u043D\u0438 \u043E \u043A\u0430\u043A\u0438\u0445
+      \u043F\u0443\u043F\u0441\u0430\u0445, \u044F \u0434\u0430\u0436\u0435 \u043D\u0435
+      \u043F\u043E\u0434\u043E\u0437\u0440\u0435\u0432\u0430\u043B\u0430, \u043D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E
+      \u044D\u0442\u043E \u0445\u043E\u0440\u043E\u0448\u043E - \u043F\u0443\u043F\u0441\u0438\u0442\u044C.
+      \u041A\u0443\u0440\u0438\u0442\u0430 \u0443\u0436\u0435 \u043E\u0442\u043F\u0443\u043F\u0441\u0438\u043B
+      \u0441\u0432\u043E\u0435, \u0442\u0435\u043F\u0435\u0440\u044C \u043C\u043E\u044F
+      \u043E\u0447\u0435\u0440\u0435\u0434\u044C. \u041E\u043D \u0434\u0430\u0436\u0435
+      \u043D\u0435 \u043F\u043E\u0439\u043C\u0435\u0442, \u0447\u0442\u043E \u043A\u043E\u0433\u0434\u0430-\u0442\u043E
+      \u0431\u044B\u043B \u043F\u0443\u043F\u0441\u043E\u043C."
+  - speaker: "\u041A\u0441\u044E\u0448\u0430"
+    text: "\u041D\u0443 \u0443\u0436 \u043D\u0435\u0442! \u042F \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u044E
+      \u0442\u0435\u0431\u044F, \u044F \u0432\u0435\u0440\u043D\u0443 \u043F\u0443\u043F\u0441\u043E\u0432\u043E\u0441\u0442\u044C
+      \u041A\u0443\u0440\u0438\u0442\u0435! "
+  - speaker: "\u0410\u0440\u0431\u0435\u043D\u0438\u043D\u0430"
+    text: "\u0425\u0430, \u0432\u043E \u043C\u043D\u0435 \u0433\u043E\u0440\u0430\u0437\u0434\u043E
+      \u0431\u043E\u043B\u044C\u0448\u0435 \u043F\u0443\u043F\u0441\u043E\u0432\u043E\u0441\u0442\u0438,
+      \u0447\u0435\u043C \u0432 \u0432\u0430\u0441 \u043E\u0431\u043E\u0438\u0445.
+      \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439, \u043D\u043E \u043D\u0435
+      \u043F\u043B\u0430\u0447\u044C, \u043A\u043E\u0433\u0434\u0430 \u043F\u043E\u0439\u043C\u0435\u0448\u044C,
+      \u0447\u0442\u043E \u0442\u044B \u0441\u0430\u043C\u0430 \u043B\u0438\u0448\u0438\u043B\u0430\u0441\u044C
+      \u0441\u0432\u043E\u0435\u0439 \u043F\u0443\u043F\u0441\u043E\u0432\u043E\u0441\u0442\u0438
+      \u0432 \u043F\u043E\u043F\u044B\u0442\u043A\u0430\u0445 \u0441\u043F\u0430\u0441\u0442\u0438
+      \u041A\u0443\u0440\u0438\u0442\u0443."
+--- !u!1001 &860000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.0625
+      objectReference: {fileID: 0}
+    - target: {fileID: 830000261, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 830000262, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300002, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'idleFrames.Array.data[0]'
+      value: 
+      objectReference: {fileID: 21300002, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'idleFrames.Array.data[1]'
+      value: 
+      objectReference: {fileID: 21300010, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'idleFrames.Array.data[2]'
+      value: 
+      objectReference: {fileID: 21300018, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'idleFrames.Array.data[3]'
+      value: 
+      objectReference: {fileID: 21300026, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[0]'
+      value: 
+      objectReference: {fileID: 21300002, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[1]'
+      value: 
+      objectReference: {fileID: 21300004, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[2]'
+      value: 
+      objectReference: {fileID: 21300006, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[3]'
+      value: 
+      objectReference: {fileID: 21300008, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[4]'
+      value: 
+      objectReference: {fileID: 21300010, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[5]'
+      value: 
+      objectReference: {fileID: 21300012, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[6]'
+      value: 
+      objectReference: {fileID: 21300014, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[7]'
+      value: 
+      objectReference: {fileID: 21300016, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[8]'
+      value: 
+      objectReference: {fileID: 21300018, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[9]'
+      value: 
+      objectReference: {fileID: 21300020, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[10]'
+      value: 
+      objectReference: {fileID: 21300022, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[11]'
+      value: 
+      objectReference: {fileID: 21300024, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[12]'
+      value: 
+      objectReference: {fileID: 21300026, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[13]'
+      value: 
+      objectReference: {fileID: 21300028, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[14]'
+      value: 
+      objectReference: {fileID: 21300030, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    - target: {fileID: 830000265, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
+      propertyPath: 'walkFrames.Array.data[15]'
+      value: 
+      objectReference: {fileID: 21300032, guid: 8371cf466e074f3a935606193cef18c9, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd934c6fac6147cab49caa06617fb33e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

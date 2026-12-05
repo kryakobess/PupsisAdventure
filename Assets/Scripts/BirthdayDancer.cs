@@ -78,9 +78,6 @@ namespace PupsGame
             new("Малышка Мю", new(71.0f,-5.75f), new(.92f,-.48f), 1.24f, 1.38f,.38f,
                 new(-.28f,0,0,-17), new(-.11f,.05f,.33f,28), new(.12f,.16f,.09f,17),
                 new(.32f,.03f,0,-12), new(.17f,-.11f,.39f,-26), new(-.08f,-.09f,.08f,7)),
-            new("Снусмумрик", new(72.9f,5.58f), new(4.51f,2.09f), 1.63f, 3.7f,.23f,
-                new(-.35f,0,0,-10), new(-.11f,.11f,.03f,4), new(.13f,.18f,0,10),
-                new(.39f,.05f,.055f,16), new(.12f,-.08f,0,0), new(-.17f,-.12f,.05f,-8)),
             new("Чайная фея", new(73.75f,-3.97f), new(.4f,1.8f), .88f, 2.55f,.22f,
                 new(-.72f,0,1f,-31), new(-.31f,.47f,1.6f,-5), new(.51f,.24f,1.67f,27),
                 new(.71f,-.3f,1.2f,36), new(.1f,-.52f,.72f,-15), new(-.5f,-.35f,.8f,-28))
@@ -160,7 +157,7 @@ namespace PupsGame
                 return;
             }
             float clapping = cheering >= 0f ? Mathf.Max(0f, Mathf.Sin(cheering * 4.7f + index * .63f)) : 0f;
-            Draw(dance.gathering, clapping * .12f + (index == 13 ? .69f : 0f),
+            Draw(dance.gathering, clapping * .12f + (frames.Length == 6 ? .69f : 0f),
                 Mathf.Sin(seconds * 3f + index) * clapping * 7f, North, clapping > .45f ? 1 : 0, seconds);
         }
 
@@ -189,7 +186,7 @@ namespace PupsGame
                 ? (heading.x < 0 ? West : East) : (heading.y < 0 ? South : North);
             int stride = (int)(seconds * 7f) % 3 + 1;
             float step = Mathf.Sin(seconds * 23f + index);
-            Draw(position, index == 13 ? .72f : Mathf.Abs(step) * .10f, step * 6f, along, stride, seconds);
+            Draw(position, frames.Length == 6 ? .72f : Mathf.Abs(step) * .10f, step * 6f, along, stride, seconds);
         }
 
         private void Draw(Vector2 feet, float lift, float tilt, int direction, int frame, float time)

@@ -74926,13 +74926,6 @@ MonoBehaviour:
     - {fileID: 21300012, guid: 46bcee6932af4625865f64e90d34ec57, type: 3}
     - {fileID: 21300014, guid: 46bcee6932af4625865f64e90d34ec57, type: 3}
     - {fileID: 21300016, guid: 46bcee6932af4625865f64e90d34ec57, type: 3}
-  - idle: {fileID: 21300000, guid: 8322658fdd5a577b926a4973aad4cdb4, type: 3}
-    frames: []
-    danceFrames:
-    - {fileID: 21300002, guid: 972d032f53514749bc75a0f20c17cbd8, type: 3}
-    - {fileID: 21300004, guid: 972d032f53514749bc75a0f20c17cbd8, type: 3}
-    - {fileID: 21300006, guid: 972d032f53514749bc75a0f20c17cbd8, type: 3}
-    - {fileID: 21300008, guid: 972d032f53514749bc75a0f20c17cbd8, type: 3}
   - idle: {fileID: 21300002, guid: 3467980d0a33410b83e185fd994f4a09, type: 3}
     frames:
     - {fileID: 21300002, guid: 3467980d0a33410b83e185fd994f4a09, type: 3}
