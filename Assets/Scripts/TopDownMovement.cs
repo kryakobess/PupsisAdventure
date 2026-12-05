@@ -76,6 +76,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             if (controlsLocked)
                 return;
 

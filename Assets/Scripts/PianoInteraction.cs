@@ -97,7 +97,7 @@ namespace PupsGame
                 heroine.sprite = playingPoses[0];
                 pianoAudio.Play();
                 yield return null;
-                while (pianoAudio.isPlaying)
+                while (pianoAudio.isPlaying || AudioListener.pause)
                 {
                     int frame = Mathf.FloorToInt(pianoAudio.time / PoseSeconds) % playingPoses.Length;
                     heroine.sprite = playingPoses[frame];

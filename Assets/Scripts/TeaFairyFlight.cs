@@ -24,14 +24,14 @@ namespace PupsGame
         {
             teapotOpening = opening;
             gameObject.SetActive(true);
-            startedAt = Time.unscaledTime;
+            startedAt = Time.time;
             nextTrailSample = startedAt;
             Vector2 origin = view.WorldToViewportPoint(teapotOpening);
             for (int i = 0; i < trail.Length; i++)
                 trail[i] = origin;
         }
 
-        internal void Intensify() => flourishAt = Time.unscaledTime;
+        internal void Intensify() => flourishAt = Time.time;
 
         private void Awake()
         {
@@ -64,7 +64,7 @@ namespace PupsGame
 
         private void LateUpdate()
         {
-            float time = Time.unscaledTime;
+            float time = Time.time;
             float age = time - startedAt;
             float energize = flourishAt < 0f ? 0f : Mathf.Clamp01((time - flourishAt) / .8f);
             float emergence = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / 1.25f));

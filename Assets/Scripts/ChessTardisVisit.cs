@@ -73,7 +73,7 @@ namespace PupsGame
             if (flashing)
             {
                 Color color = normalColor;
-                color.a *= .68f + .32f * Mathf.Cos(Time.unscaledTime * 5f);
+                color.a *= .68f + .32f * Mathf.Cos(Time.time * 5f);
                 tardis.color = color;
             }
         }

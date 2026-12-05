@@ -41,6 +41,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (AudioListener.pause)
+                return;
+
             if (pausedForForeground)
             {
                 if (foreground != null && foreground.isPlaying)
@@ -51,7 +54,7 @@ namespace PupsGame
                 source.UnPause();
             }
 
-            if (intro != null && source.clip == intro && intro != track && !source.isPlaying && !AudioListener.pause)
+            if (intro != null && source.clip == intro && intro != track && !source.isPlaying)
             {
                 source.clip = track;
                 source.loop = loop;
@@ -62,7 +65,7 @@ namespace PupsGame
             float target = pianoPlaying ? 0f : trackVolume;
             float fadeSeconds = pianoPlaying ? FadeOutSeconds : FadeInSeconds;
             float fadeVolume = Mathf.Max(source.volume, trackVolume);
-            source.volume = Mathf.MoveTowards(source.volume, target, Time.unscaledDeltaTime * fadeVolume / fadeSeconds);
+            source.volume = Mathf.MoveTowards(source.volume, target, Time.deltaTime * fadeVolume / fadeSeconds);
         }
 
         internal void SetPianoPlaying(bool playing)

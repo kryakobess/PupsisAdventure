@@ -89,6 +89,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             if (player == null)
                 return;
             if (!Powered)
@@ -177,6 +180,9 @@ namespace PupsGame
 
         private void OnGUI()
         {
+            if (GameMenu.BlocksGameplayInput && Event.current.type != EventType.Repaint)
+                return;
+
             if (player == null || Event.current.type != EventType.Repaint)
                 return;
 

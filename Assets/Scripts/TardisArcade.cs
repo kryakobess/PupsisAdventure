@@ -167,6 +167,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             Keyboard keyboard = Keyboard.current;
             horizontal = keyboard == null ? 0f
                 : (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f)

@@ -203,7 +203,7 @@ namespace PupsGame
         private IEnumerator Fade(float from, float to)
         {
             const float seconds = .4f;
-            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.deltaTime)
             {
                 player.SetActivityScreen(Mathf.SmoothStep(from, to, elapsed / seconds));
                 yield return null;

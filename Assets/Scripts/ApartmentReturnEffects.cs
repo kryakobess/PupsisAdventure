@@ -91,7 +91,7 @@ namespace PupsGame
         internal void DrawEnergy(Vector2 first, Vector2? second, Vector2 hands, Color tint, float intensity,
             bool returning = false)
         {
-            float time = Time.unscaledTime;
+            float time = Time.time;
             Paint(sparks[0], first, .95f, tint, .52f * intensity);
             Paint(sparks[1], second.GetValueOrDefault(), .95f, tint, second.HasValue ? .52f * intensity : 0f);
             Paint(sparks[2], hands, 1.2f, tint, (.68f + .12f * Mathf.Sin(time * 5f)) * intensity);

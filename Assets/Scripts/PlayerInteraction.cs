@@ -35,6 +35,7 @@ namespace PupsGame
 
         internal Font PixelFont => pixelFont;
         internal bool IsBusy => busy;
+        internal bool HandlesActivityEscape => busy && dialogueLines == null && finishActivity != null;
 
         private void Awake()
         {
@@ -44,6 +45,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             var keyboard = Keyboard.current;
             if (busy)
             {
@@ -196,7 +200,7 @@ namespace PupsGame
         private void ShowLine(int index)
         {
             dialogueIndex = index;
-            lineStartedAt = Time.unscaledTime;
+            lineStartedAt = Time.time;
             showFullLine = false;
             int next = FindNextLine(dialogueLines, index + 1);
             lastDialogueLine = next < 0;
@@ -212,7 +216,7 @@ namespace PupsGame
             if (showFullLine)
                 return length;
 
-            return Mathf.Min(length, Mathf.FloorToInt((Time.unscaledTime - lineStartedAt) * dialogueCharactersPerSecond));
+            return Mathf.Min(length, Mathf.FloorToInt((Time.time - lineStartedAt) * dialogueCharactersPerSecond));
         }
 
         private static int FindNextLine(DialogueLine[] lines, int start)
@@ -228,6 +232,9 @@ namespace PupsGame
 
         private void OnGUI()
         {
+            if (GameMenu.BlocksGameplayInput && Event.current.type != EventType.Repaint)
+                return;
+
             string prompt = busy ? activityPrompt : nearby != null ? nearby.Prompt : null;
             bool showingChoices = ShowingChoices;
             if ((!showingChoices && Event.current.type != EventType.Repaint) ||

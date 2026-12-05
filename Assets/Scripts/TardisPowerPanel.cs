@@ -66,6 +66,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             var mouse = Mouse.current;
             if (player == null || mouse == null || !mouse.leftButton.wasPressedThisFrame)
                 return;
@@ -99,6 +102,9 @@ namespace PupsGame
 
         private void OnGUI()
         {
+            if (GameMenu.BlocksGameplayInput && Event.current.type != EventType.Repaint)
+                return;
+
             if (player == null || Event.current.type != EventType.Repaint)
                 return;
 

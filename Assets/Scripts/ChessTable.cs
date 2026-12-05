@@ -65,6 +65,7 @@ namespace PupsGame
         private int selected = -1;
         private float botMoveAt;
         private GUIStyle textStyle;
+        internal bool IsBoardOpen => player != null;
 
         public override string Prompt => tournament?.Outcome switch
         {
@@ -116,6 +117,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             if (player == null)
                 return;
 
@@ -136,7 +140,7 @@ namespace PupsGame
             }
 
             if (!tournament.PlayerTurn && tournament.Outcome == Result.Playing &&
-                Time.unscaledTime >= botMoveAt && tournament.PlayBot(random))
+                Time.time >= botMoveAt && tournament.PlayBot(random))
             {
                 OnMovePlayed();
                 return;
@@ -215,7 +219,7 @@ namespace PupsGame
         {
             selected = -1;
             promotions.Clear();
-            botMoveAt = Time.unscaledTime + .4f;
+            botMoveAt = Time.time + .4f;
         }
 
         private void Play(Move move)

@@ -44,7 +44,7 @@ namespace PupsGame
         {
             panOrigin = from.position;
             target = to;
-            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.deltaTime)
             {
                 panWeight = Mathf.SmoothStep(0f, 1f, elapsed / seconds);
                 yield return null;

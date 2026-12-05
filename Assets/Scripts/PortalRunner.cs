@@ -89,6 +89,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             var keys = Keyboard.current;
             if (keys == null || Locked)
                 return;

@@ -383,13 +383,16 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             player.Locked = LocationTransition.IsActive || openingAt >= 0f;
             if (openingAt >= 0f)
             {
                 float passage = Mathf.Clamp01((Time.time - openingAt) / .7f);
                 scenery.OpenDoor(door, passage);
                 if (passage >= 1f && !LocationTransition.IsActive)
-                    if (!LocationTransition.Load(nextScene, 1.05f))
+                    if (!LocationTransition.Advance(nextScene, 1.05f))
                         openingAt = -1f;
                 return;
             }

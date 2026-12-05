@@ -75,7 +75,7 @@ namespace PupsGame
             {
                 float targetVolume = outdoors ? rainVolume : 0f;
                 ambience.volume = Mathf.MoveTowards(ambience.volume, targetVolume,
-                    rainVolume * Time.unscaledDeltaTime / 0.45f);
+                    rainVolume * Time.deltaTime / 0.45f);
             }
             if (rain.activeSelf != outdoors)
                 rain.SetActive(outdoors);

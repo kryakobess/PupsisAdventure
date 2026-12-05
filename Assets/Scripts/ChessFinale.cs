@@ -97,7 +97,7 @@ namespace PupsGame
         private IEnumerator FadeOutMusic(float seconds)
         {
             float volume = music.volume;
-            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.deltaTime)
             {
                 music.volume = Mathf.Lerp(volume, 0f, elapsed / seconds);
                 yield return null;

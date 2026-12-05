@@ -43,7 +43,7 @@ namespace PupsGame
             if (stranger.TryGetComponent(out NpcDirectionalAnimation animation))
                 animation.FaceDown();
             yield return new WaitUntil(() => dialogueFinished);
-            LocationTransition.Load(nextScene);
+            LocationTransition.Advance(nextScene);
         }
 
         private IEnumerator WalkTo(Transform stranger, Vector2 point)

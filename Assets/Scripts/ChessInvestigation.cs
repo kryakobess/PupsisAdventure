@@ -170,8 +170,8 @@ namespace PupsGame
             yield return BringTeapot();
             yield return ShowDialogue(FairyDialogue);
             fairy.Intensify();
-            yield return new WaitForSecondsRealtime(1.1f);
-            if (!LocationTransition.Load(nextLocation, 2f))
+            yield return new WaitForSeconds(1.1f);
+            if (!LocationTransition.Advance(nextLocation, 2f))
             {
                 fairy.gameObject.SetActive(false);
                 actor.EndActivity();
@@ -236,7 +236,7 @@ namespace PupsGame
 
             Color color = tardis.color;
             const float vanishSeconds = .7f;
-            for (float elapsed = 0f; elapsed < vanishSeconds; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < vanishSeconds; elapsed += Time.deltaTime)
             {
                 float alpha = (1f - elapsed / vanishSeconds) * (.7f + .3f * Mathf.Cos(elapsed * 32f));
                 tardis.color = new Color(color.r, color.g, color.b, alpha);

@@ -130,6 +130,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             if (player == null)
                 return;
             if (!Powered)
@@ -138,7 +141,7 @@ namespace PupsGame
                 return;
             }
 
-            float now = Time.unscaledTime;
+            float now = Time.time;
             if (sequence.Completed)
             {
                 if (now >= dialogueAt)
@@ -187,6 +190,9 @@ namespace PupsGame
 
         private void OnGUI()
         {
+            if (GameMenu.BlocksGameplayInput && Event.current.type != EventType.Repaint)
+                return;
+
             if (player == null || Event.current.type != EventType.Repaint)
                 return;
 
@@ -203,7 +209,7 @@ namespace PupsGame
             Fill(new Rect(24f, 45f, 472f, 2f), Brass);
             Label(new Rect(24f, 53f, 472f, 20f), "Пройдите круг против часовой стрелки", Cream, 12);
 
-            bool showingFeedback = Time.unscaledTime < feedbackUntil;
+            bool showingFeedback = Time.time < feedbackUntil;
             DrawRing(fault && showingFeedback ? sequence.LampForKey(lastKey) : -1);
             Vector2 pointer = Mouse.current != null ? PanelPointer(Mouse.current) : new Vector2(-1f, -1f);
             for (int key = 0; key < TardisTemporalSequence.LampCount; key++)
@@ -271,7 +277,7 @@ namespace PupsGame
         private void DrawButton(int key, bool selected, Vector2 pointer)
         {
             Rect rect = ButtonRect(key);
-            bool hovered = !sequence.Completed && !(fault && Time.unscaledTime < feedbackUntil) && rect.Contains(pointer);
+            bool hovered = !sequence.Completed && !(fault && Time.time < feedbackUntil) && rect.Contains(pointer);
             Plate(rect, selected || hovered ? new Color(0.39f, 0.26f, 0.14f) : new Color(0.20f, 0.15f, 0.11f));
             Color color = selected ? (fault ? Fault : Teal) : Cream;
             const float pixelSize = 3f;

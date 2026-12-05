@@ -26,7 +26,7 @@ namespace PupsGame
         private IEnumerator Sit()
         {
             yield return Fade(0f, 1f);
-            seatedAt = Time.unscaledTimeAsDouble;
+            seatedAt = Time.timeAsDouble;
             sitter.SetActivityExit("встать", StandUp);
 
             int displayedSeconds = -1;
@@ -53,7 +53,7 @@ namespace PupsGame
 
         private IEnumerator ReturnToRoom(string result)
         {
-            yield return new WaitForSecondsRealtime(ResultSeconds);
+            yield return new WaitForSeconds(ResultSeconds);
             yield return Fade(1f, 0f, result);
             sitter.EndActivity();
             sitter = null;
@@ -62,7 +62,7 @@ namespace PupsGame
 
         private IEnumerator Fade(float from, float to, string text = null)
         {
-            for (float elapsed = 0f; elapsed < FadeSeconds; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < FadeSeconds; elapsed += Time.deltaTime)
             {
                 sitter.SetActivityScreen(Mathf.SmoothStep(from, to, elapsed / FadeSeconds), text);
                 yield return null;
@@ -72,7 +72,7 @@ namespace PupsGame
 
         private int ElapsedSeconds()
         {
-            return (int)((Time.unscaledTimeAsDouble - seatedAt) * SimulatedSecondsPerSecond);
+            return (int)((Time.timeAsDouble - seatedAt) * SimulatedSecondsPerSecond);
         }
 
         private static string FormatTime(int seconds)

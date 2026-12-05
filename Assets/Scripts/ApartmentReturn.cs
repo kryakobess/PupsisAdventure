@@ -223,7 +223,7 @@ namespace PupsGame
             confrontation = zone.AddComponent<ApartmentConfrontation>();
             confrontation.Talk = TalkToArbenina;
             walkAnimation.FaceRight();
-            siphonStartedAt = Time.unscaledTime;
+            siphonStartedAt = Time.time;
             body.simulated = true;
             player.EndActivity();
         }
@@ -235,7 +235,7 @@ namespace PupsGame
 
             Vector2 source = kurita.transform.position + Vector3.up * .28f;
             Vector2 hands = arbenina.position + new Vector3(.43f, .96f);
-            float strength = Mathf.InverseLerp(0f, .45f, Time.unscaledTime - siphonStartedAt);
+            float strength = Mathf.InverseLerp(0f, .45f, Time.time - siphonStartedAt);
             effects.DrawEnergy(source, null, hands, EnergyColor, strength);
         }
 
@@ -350,7 +350,7 @@ namespace PupsGame
             });
             cameraFollow.SetShakeOffset(Vector2.zero);
             effects.Clear();
-            if (!LocationTransition.Load(nextScene, 1.4f))
+            if (!LocationTransition.Advance(nextScene, 1.4f))
                 player.EndActivity();
         }
 
@@ -381,7 +381,7 @@ namespace PupsGame
 
         private static IEnumerator Animate(float seconds, Action<float> update)
         {
-            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.deltaTime)
             {
                 update(Mathf.SmoothStep(0f, 1f, elapsed / seconds));
                 yield return null;

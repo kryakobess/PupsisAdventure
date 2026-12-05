@@ -490,7 +490,7 @@ namespace PupsGame
                 yield return null;
             }
 
-            LocationTransition.Load("ScooterRide", .8f);
+            LocationTransition.Advance("ScooterRide", .8f);
         }
 
         private IEnumerator WalkToScooter(Transform actor, Vector2 destination)
@@ -556,7 +556,7 @@ namespace PupsGame
 
         private IEnumerator Fade(float from, float to, float seconds = .22f)
         {
-            for (float time = 0; time < seconds; time += Time.unscaledDeltaTime)
+            for (float time = 0; time < seconds; time += Time.deltaTime)
             {
                 player.SetActivityScreen(Mathf.Lerp(from, to, time / seconds));
                 yield return null;
@@ -599,6 +599,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             if (!keypad || Keyboard.current == null)
                 return;
             var keyboard = Keyboard.current;
@@ -615,6 +618,9 @@ namespace PupsGame
 
         private void OnGUI()
         {
+            if (GameMenu.BlocksGameplayInput && Event.current.type != EventType.Repaint)
+                return;
+
             if (!keypad)
                 return;
             var style = new GUIStyle(GUI.skin.button) { font = player.PixelFont, fontSize = 15, wordWrap = true };

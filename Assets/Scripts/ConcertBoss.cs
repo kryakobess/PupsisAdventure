@@ -125,7 +125,7 @@ namespace PupsGame
                 yield return null;
 
             sound.StartMusic();
-            for (float t = 0; t < 1.05f; t += Time.unscaledDeltaTime)
+            for (float t = 0; t < 1.05f; t += Time.deltaTime)
             {
                 art.Burst(Stage, t / 1.05f, Pink, 1f);
                 yield return null;
@@ -149,6 +149,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             if (art == null)
                 return;
             FrameArena();
@@ -172,7 +175,7 @@ namespace PupsGame
                 TickFight(dt, input, keys != null && keys.spaceKey.wasPressedThisFrame,
                     mouse != null && mouse.leftButton.isPressed);
             }
-            art.Tick(Time.unscaledTime, Shielded, hits, damageFlash);
+            art.Tick(Time.time, Shielded, hits, damageFlash);
             Sprite pose = arbenina;
             if (castingAttack >= 0)
                 pose = spellFrames[Mathf.Min(spellFrames.Length - 1, (int)(castElapsed / SpellDuration * spellFrames.Length))];
@@ -448,7 +451,7 @@ namespace PupsGame
             castingAttack = next;
             castElapsed = 0f;
             song = Songs[next];
-            songUntil = Time.unscaledTime + 1.22f;
+            songUntil = Time.time + 1.22f;
             rhythm = finale ? Random.Range(1.72f, 2.48f)
                 : phase == Phase.Shielded ? Random.Range(2.74f, 3.55f) : Random.Range(3.25f, 4.12f);
         }
@@ -509,7 +512,7 @@ namespace PupsGame
         private IEnumerator CreateWeapon()
         {
             yield return Speak(weaponDialogue);
-            for (float t = 0; t < .62f; t += Time.unscaledDeltaTime)
+            for (float t = 0; t < .62f; t += Time.deltaTime)
             {
                 art.Burst(position + Vector2.up * .65f, t / .62f, Cyan, .68f);
                 yield return null;
@@ -523,14 +526,14 @@ namespace PupsGame
         private IEnumerator Retry()
         {
             player.SetActivityScreen(.27f, "Силы кончились");
-            yield return new WaitForSecondsRealtime(1.1f);
+            yield return new WaitForSeconds(1.1f);
             if (!LocationTransition.Load(SceneManager.GetActiveScene().name, .6f))
                 player.EndActivity();
         }
 
         private IEnumerator Win()
         {
-            for (float t = 0; t < .75f; t += Time.unscaledDeltaTime)
+            for (float t = 0; t < .75f; t += Time.deltaTime)
             {
                 art.Burst(bossCenter, t / .75f, Pink, .64f);
                 yield return null;
@@ -538,14 +541,14 @@ namespace PupsGame
             art.Burst(Stage, 1, Pink, 0f);
             yield return Speak(ending);
             Vector2 release = bossCenter;
-            for (float t = 0; t < 1.3f; t += Time.unscaledDeltaTime)
+            for (float t = 0; t < 1.3f; t += Time.deltaTime)
             {
                 float progress = t / 1.3f;
                 art.Burst(release, progress, Pink, 2.8f);
                 yield return null;
             }
             art.Burst(release, 1f, Pink, 0f);
-            if (LocationTransition.Load(nextScene, .55f))
+            if (LocationTransition.Advance(nextScene, .55f))
                 yield break;
             player.EndActivity();
             victoryDone = true;
@@ -560,6 +563,9 @@ namespace PupsGame
 
         private void OnGUI()
         {
+            if (GameMenu.BlocksGameplayInput && Event.current.type != EventType.Repaint)
+                return;
+
             if (Event.current.type != EventType.Repaint || art == null)
                 return;
 
@@ -598,7 +604,7 @@ namespace PupsGame
                 string controls = Armed ? "WASD · ПРОБЕЛ · ЛКМ" : "WASD · ПРОБЕЛ";
                 Ink(new Rect((width - 280) * .5f, height - 45, 280, 27), new Color(.06f, .035f, .125f, .90f));
                 GUI.Label(new Rect((width - 280) * .5f, height - 45, 280, 27), controls, centreStyle);
-                if (Time.unscaledTime < songUntil)
+                if (Time.time < songUntil)
                 {
                     Ink(new Rect((width - 286) * .5f, 29, 286, 31), new Color(.06f, .035f, .125f, .91f));
                     GUI.Label(new Rect((width - 286) * .5f, 29, 286, 31), song, centreStyle);

@@ -18,8 +18,12 @@ namespace PupsGame
 
         public static bool Load(string sceneName) => Load(sceneName, FadeOutSeconds);
 
+        internal static bool Advance(string sceneName, float fadeOutSeconds = FadeOutSeconds) =>
+            Load(sceneName, fadeOutSeconds, saveCheckpoint: true);
+
         internal static bool Load(string sceneName, float fadeOutSeconds,
-            Texture2D openingImage = null, float openingSeconds = 0f, AudioClip openingSound = null)
+            Texture2D openingImage = null, float openingSeconds = 0f, AudioClip openingSound = null,
+            bool saveCheckpoint = false)
         {
             if (current != null)
                 return false;
@@ -33,11 +37,13 @@ namespace PupsGame
             current = new GameObject("Location Transition").AddComponent<LocationTransition>();
             current.openingImage = openingImage;
             DontDestroyOnLoad(current.gameObject);
-            current.StartCoroutine(current.ChangeScene(sceneName, fadeOutSeconds, openingSeconds, openingSound));
+            current.StartCoroutine(current.ChangeScene(sceneName, fadeOutSeconds, openingSeconds, openingSound,
+                saveCheckpoint));
             return true;
         }
 
-        private IEnumerator ChangeScene(string sceneName, float fadeOutSeconds, float openingSeconds, AudioClip openingSound)
+        private IEnumerator ChangeScene(string sceneName, float fadeOutSeconds, float openingSeconds, AudioClip openingSound,
+            bool saveCheckpoint)
         {
             if (openingImage != null)
             {
@@ -57,6 +63,8 @@ namespace PupsGame
             }
             yield return Fade(0f, 1f, fadeOutSeconds);
             openingImage = null;
+            if (saveCheckpoint)
+                GameProgress.Save(sceneName);
             AsyncOperation loading = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
             yield return new WaitForSecondsRealtime(BlackScreenSeconds);
             yield return loading;

@@ -106,6 +106,9 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             if (LocationTransition.IsActive)
                 return;
 
@@ -182,7 +185,7 @@ namespace PupsGame
                 DrawRide();
                 yield return null;
             }
-            LocationTransition.Load(nextScene, 1.5f);
+            LocationTransition.Advance(nextScene, 1.5f);
         }
 
         private static int Axis(bool positive, bool negative) => (positive ? 1 : 0) - (negative ? 1 : 0);

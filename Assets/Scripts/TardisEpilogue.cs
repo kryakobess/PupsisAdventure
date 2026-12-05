@@ -91,7 +91,7 @@ namespace PupsGame
             projection.sortingOrder = core.sortingOrder + 1;
 
             const float fadeTime = 0.65f;
-            for (float elapsed = 0f; elapsed < fadeTime; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < fadeTime; elapsed += Time.deltaTime)
             {
                 projection.color = new Color(Hologram.r, Hologram.g, Hologram.b, Hologram.a * Mathf.SmoothStep(0f, 1f, elapsed / fadeTime));
                 yield return null;
@@ -115,11 +115,11 @@ namespace PupsGame
                 alarmMaterial = new Material(alarmShader);
                 core.sharedMaterial = alarmMaterial;
             }
-            impactTime = Time.unscaledTime;
+            impactTime = Time.time;
             alarmActive = true;
 
             const float shakeTime = 0.58f;
-            for (float elapsed = 0f; elapsed < shakeTime; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < shakeTime; elapsed += Time.deltaTime)
             {
                 float strength = 0.26f * (1f - elapsed / shakeTime);
                 Vector2 direction = new(Mathf.Cos(elapsed * 61f), 0.5f * Mathf.Sin(elapsed * 83f));
@@ -127,7 +127,7 @@ namespace PupsGame
                 yield return null;
             }
             cameraFollow.SetShakeOffset(Vector2.zero);
-            yield return new WaitForSecondsRealtime(0.4f);
+            yield return new WaitForSeconds(0.4f);
             if (!player.TryShowDialogue(finalDialogue, StartHandOff))
                 StartHandOff();
         }
@@ -148,7 +148,7 @@ namespace PupsGame
             {
                 if (choice != 0)
                     return;
-                if (LocationTransition.Load(nextScene))
+                if (LocationTransition.Advance(nextScene))
                     interactor.BeginActivity();
                 else if (!LocationTransition.IsActive)
                     interactor.ShowDialogue("Следующая локация недоступна.");
@@ -164,7 +164,7 @@ namespace PupsGame
             if (!alarmActive)
                 return;
 
-            float pulse = 0.5f + 0.5f * Mathf.Cos((Time.unscaledTime - impactTime) * 2f * Mathf.PI * 1.5f);
+            float pulse = 0.5f + 0.5f * Mathf.Cos((Time.time - impactTime) * 2f * Mathf.PI * 1.5f);
             if (alarmMaterial != null)
                 alarmMaterial.SetFloat(AlarmPulse, Mathf.Lerp(0.3f, 1f, pulse));
             projection.color = Color.Lerp(new Color(0.52f, 0.11f, 0.09f, 0.64f), new Color(1f, 0.41f, 0.35f, 0.84f), pulse);

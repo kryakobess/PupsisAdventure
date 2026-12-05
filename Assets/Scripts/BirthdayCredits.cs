@@ -118,7 +118,7 @@ namespace PupsGame
                 lamp.pointLightOuterRadius = 4.9f;
                 danceLights[i] = lamp;
             }
-            startedAt = Time.unscaledTime;
+            startedAt = Time.time;
             Update();
         }
 
@@ -126,7 +126,7 @@ namespace PupsGame
         {
             if (dancers == null || IsFinished)
                 return;
-            float sceneTime = Time.unscaledTime - startedAt;
+            float sceneTime = Time.time - startedAt;
             if (sceneTime < IntroDuration)
                 return;
             elapsed = Mathf.Min(Duration, sceneTime - IntroDuration);
@@ -164,7 +164,7 @@ namespace PupsGame
                     power += sample * sample;
                 float level = Mathf.Clamp01(Mathf.Sqrt(power / musicSamples.Length) * 5f);
                 float response = level > musicPulse ? 17f : 5f;
-                musicPulse = Mathf.Lerp(musicPulse, level, 1f - Mathf.Exp(-response * Time.unscaledDeltaTime));
+                musicPulse = Mathf.Lerp(musicPulse, level, 1f - Mathf.Exp(-response * Time.deltaTime));
             }
             for (int i = 0; i < danceLights.Length; i++)
             {
@@ -216,7 +216,7 @@ namespace PupsGame
             Matrix4x4 previous = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(zoom, zoom, 1f));
             float width = Screen.width / zoom, height = Screen.height / zoom;
-            float sceneTime = Time.unscaledTime - startedAt;
+            float sceneTime = Time.time - startedAt;
             if (sceneTime < IntroDuration)
             {
                 DrawTitle(width, height, sceneTime);

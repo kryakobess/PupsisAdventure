@@ -111,22 +111,22 @@ namespace PupsGame
             yield return Speak(afterKiss);
 
             fairy.Begin((Vector2)kettle.bounds.center + new Vector2(.04f, .15f));
-            yield return new WaitForSecondsRealtime(1.15f);
+            yield return new WaitForSeconds(1.15f);
             yield return Speak(fairyPlan);
             movement.SetFacing(Vector2.left);
             fairy.Intensify();
             portal = new ApartmentValleyPortal(transform, effects, PortalPlace, moominhouse, spruce);
             yield return Animate(2.1f, t =>
             {
-                portal.Draw(t, Time.unscaledTime);
+                portal.Draw(t, Time.time);
                 effects.Burst(PortalPlace, Green, t, 1.28f);
             });
             effects.Clear();
             fairy.enabled = false;
             cameraFollow.enabled = false;
             IsReadyForCredits = true;
-            yield return new WaitForSecondsRealtime(1.5f);
-            LocationTransition.Load("Location11", .75f);
+            yield return new WaitForSeconds(1.5f);
+            LocationTransition.Advance("Location11", .75f);
         }
 
         private IEnumerator Kiss(TopDownMovement movement)
@@ -145,15 +145,15 @@ namespace PupsGame
             var pose = effects.MakeSprite("Ксюша и Курита — поцелуй", kissFrames[0], KissCenter,
                 Mathf.Max(heroine.sortingOrder, kurita.sortingOrder) + 1);
             heroine.enabled = kurita.enabled = false;
-            yield return new WaitForSecondsRealtime(.20f);
+            yield return new WaitForSeconds(.20f);
             pose.sprite = kissFrames[1];
-            yield return new WaitForSecondsRealtime(.78f);
+            yield return new WaitForSeconds(.78f);
             pose.sprite = kissFrames[2];
-            yield return new WaitForSecondsRealtime(.34f);
+            yield return new WaitForSeconds(.34f);
             pose.enabled = false;
             Destroy(pose.gameObject);
             heroine.enabled = kurita.enabled = true;
-            yield return new WaitForSecondsRealtime(.25f);
+            yield return new WaitForSeconds(.25f);
         }
 
         private IEnumerator WalkKsyusha(TopDownMovement movement, Vector2 target, float seconds)
@@ -223,7 +223,7 @@ namespace PupsGame
             yield return EnterTardis(arbenina);
             yield return EnterTardis(doctor);
             tardis.sprite = closedTardis;
-            yield return new WaitForSecondsRealtime(.28f);
+            yield return new WaitForSeconds(.28f);
             yield return Materialize(true);
         }
 
@@ -287,7 +287,7 @@ namespace PupsGame
 
         private static IEnumerator Animate(float seconds, Action<float> draw)
         {
-            for (float time = 0f; time < seconds; time += Time.unscaledDeltaTime)
+            for (float time = 0f; time < seconds; time += Time.deltaTime)
             {
                 draw(Mathf.SmoothStep(0f, 1f, time / seconds));
                 yield return null;

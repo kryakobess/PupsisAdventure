@@ -49,7 +49,7 @@ namespace PupsGame
             Vector3 originalEnd = new(0f, -1.97f, 0f);
             original.transform.localRotation = Quaternion.identity;
             const float entranceTime = 1.55f;
-            for (float elapsed = 0f; elapsed < entranceTime; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < entranceTime; elapsed += Time.deltaTime)
             {
                 float progress = Mathf.SmoothStep(0f, 1f, elapsed / entranceTime);
                 original.transform.localPosition = Vector3.Lerp(originalStart, originalEnd, progress);
@@ -71,7 +71,7 @@ namespace PupsGame
 
             Vector3 fallEnd = new(0.45f, -halfHeight - 1f, 0f);
             const float fallTime = 2.65f;
-            for (float elapsed = 0f; elapsed < fallTime; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < fallTime; elapsed += Time.deltaTime)
             {
                 float progress = elapsed / fallTime;
                 original.transform.localPosition = Vector3.Lerp(originalEnd, fallEnd, progress * progress);
@@ -81,7 +81,7 @@ namespace PupsGame
             }
             original.transform.localPosition = fallEnd;
             original.color = Color.white;
-            if (!LocationTransition.Load(nextScene))
+            if (!LocationTransition.Advance(nextScene))
             {
                 Destroy(visitor.gameObject);
                 IsPlaying = false;
@@ -124,7 +124,7 @@ namespace PupsGame
             Vector3 start = source + Vector3.down * 0.55f;
             Vector3 end = target + Vector3.up * 0.33f;
             const float travelTime = 0.54f;
-            for (float elapsed = 0f; elapsed < travelTime; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < travelTime; elapsed += Time.deltaTime)
             {
                 pair.localPosition = Vector3.Lerp(start, end, elapsed / travelTime);
                 yield return null;
@@ -134,10 +134,13 @@ namespace PupsGame
 
         private void Update()
         {
+            if (GameMenu.BlocksGameplayInput)
+                return;
+
             if (!IsPlaying)
                 return;
 
-            animationTime += Time.unscaledDeltaTime;
+            animationTime += Time.deltaTime;
             int frame = (int)(animationTime * 9f) % rotation.Length;
             original.sprite = rotation[frame];
             if (visitor != null)
