@@ -108,7 +108,7 @@ namespace PupsGame
         }
 
         private void RegisterDoctor(Interactable person) =>
-            RegisterWitness(person, Doctor, "На веранде уже был след от ТАРДИС, когда прилетел я. И часы в доме на мгновение пошли назад.");
+            RegisterWitness(person, Doctor, "Все что я знаю это то, что ТАРДИС зафиксировала здесь временную аномалию. Ты должна пристально приглядеться к каждому участнику турнира. Кто угодно может быть причиной этой аномалии.");
 
         private void RegisterWitness(Interactable person, string name, string testimony)
         {
