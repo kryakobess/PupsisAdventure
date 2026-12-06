@@ -11,8 +11,8 @@ namespace PupsGame
         private static readonly (string Name, int Depth, double MistakeChance)[] Opponents =
         {
             ("Арбенина", 1, .72),
-            ("Nyota", 1, .44),
-            ("Муми-папа", 2, .24)
+            ("Nyota", 2, .25),
+            ("Муми-папа", 3, .10)
         };
 
         private readonly Dictionary<ulong, int> positions = new();

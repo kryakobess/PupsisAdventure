@@ -23,18 +23,20 @@ namespace PupsGame
         [SerializeField] private Costume[] costumes;
 
         private const string GameTitle = "Pupsis Adventure";
-        private const float TitleHold = 10f;
-        private const float TitleFade = 1.5f;
-        private const float IntroDuration = TitleHold + TitleFade;
-        private const float WalkOutAt = 136f;
-        private const float ChangeViewAt = 147f;
-        private const float SaluteAt = 156f;
+        private const float TitleBlinkAt = 18f;
+        private const float DanceAt = 25f;
+        private const float BurstDuration = 1.55f;
+        private const float WalkOutAt = 110f;
+        private const float ChangeViewAt = 121f;
         private const float MessageAt = 171f;
         private const float Duration = 180f;
         private static readonly Vector2 IndoorDoor = new(70f, -9.68f);
         private static readonly Vector2 OutsideDoor = new(3f, 3.34f);
         private static readonly Vector2 SkyCenter = new(-.72f, 8.25f);
         private static readonly Color Night = new(.42f, .51f, .77f);
+        private static readonly Color TitleBackground = new(.045f, .032f, .08f);
+        private static readonly Color DeepPink = new(1f, .29f, .61f);
+        private static readonly Color PalePink = new(1f, .76f, .91f);
         private static readonly Vector2[] DanceLightCenters =
         {
             new(73.6f, -5f), new(79f, -3.1f), new(71.4f, 3.95f)
@@ -55,10 +57,11 @@ namespace PupsGame
 
         private static readonly Shot[] Shots =
         {
-            new(0, 74, -4, 5.85f), new(11, 73.1f, -4.86f, 3.35f),
-            new(29, 78.65f, -2.73f, 3.35f), new(46, 71.25f, 4.20f, 2.85f),
-            new(65, 74.78f, -4.65f, 3.6f), new(83, 70.68f, 3.7f, 3.5f),
-            new(101, 78.5f, -3f, 3.52f), new(118, 73.2f, -4.5f, 4.25f),
+            new(DanceAt, 74.7f, -.15f, 7.25f),
+            new(40f, 73.1f, -4.86f, 3.35f),
+            new(55f, 78.65f, -2.73f, 3.35f),
+            new(70f, 71.25f, 4.20f, 2.85f),
+            new(85f, 74.7f, -.15f, 7.25f),
             new(WalkOutAt, 70.6f, -7.95f, 4.8f)
         };
 
@@ -70,8 +73,8 @@ namespace PupsGame
             ("МУМИ-ДОЛИНА", new[] { "Муми-тролль", "Фрекен Снорк", "Муми-мама", "Муми-папа",
                 "Малышка Мю", "Снусмумрик" }),
             ("ШАХМАТНЫЙ ТУРНИР", new[] { "Арбенина", "Nyota", "Муми-папа" }),
-            ("МУЗЫКА", new[] { "Fleur — Сегодня", "Диана Арбенина — Заново", "Moomin Music",
-                "SergePavkinMusic", "Pathway to the Stars", "Wiggle Until You Giggle" }),
+            ("МУЗЫКА", new[] { "Мельница — Прощай", "Прощай (минус)", "Диана Арбенина — Заново",
+                "Moomin Music", "Wiggle Until You Giggle" }),
             ("ШАХМАТНЫЕ ФИГУРЫ", new[] { "Brian Provan (Arsonide)", "OpenGameArt · CC0 1.0" }),
             ("СПАСИБО", new[] { "Что были с нами!" })
         };
@@ -79,12 +82,13 @@ namespace PupsGame
         private BirthdayDancer[] dancers;
         private BirthdayFireworks fireworks;
         private GUIStyle title, heading, line;
-        private float startedAt;
+        private double musicStartedAt = double.PositiveInfinity;
+        private Texture2D burstGlow, burstRing;
         private AudioSource soundtrack;
         private readonly Light2D[] danceLights = new Light2D[DanceLightCenters.Length];
         private readonly float[] musicSamples = new float[512];
         private float roomIntensity, musicPulse;
-        private float elapsed;
+        private float elapsed, lastOutdoorArrival;
 
         public bool IsFinished => elapsed >= Duration;
 
@@ -92,8 +96,11 @@ namespace PupsGame
         {
             dancers = new BirthdayDancer[costumes.Length];
             for (int i = 0; i < costumes.Length; i++)
+            {
                 dancers[i] = new BirthdayDancer(transform, i, costumes[i].idle, costumes[i].frames,
                     costumes[i].danceFrames);
+                lastOutdoorArrival = Mathf.Max(lastOutdoorArrival, dancers[i].OutdoorArrivalTime);
+            }
             var dessert = new GameObject("Торт на шахматном столе").AddComponent<SpriteRenderer>();
             dessert.transform.SetParent(transform, false);
             Bounds table = chessTable.bounds;
@@ -106,7 +113,8 @@ namespace PupsGame
             soundtrack.clip = music;
             soundtrack.loop = true;
             soundtrack.volume = .30f;
-            soundtrack.Play();
+            burstGlow = CreateBurstTexture(false);
+            burstRing = CreateBurstTexture(true);
             roomIntensity = roomLight.intensity;
             for (int i = 0; i < danceLights.Length; i++)
             {
@@ -118,35 +126,43 @@ namespace PupsGame
                 lamp.pointLightOuterRadius = 4.9f;
                 danceLights[i] = lamp;
             }
-            startedAt = Time.time;
-            Update();
         }
 
         private void Update()
         {
             if (dancers == null || IsFinished)
                 return;
-            float sceneTime = Time.time - startedAt;
-            if (sceneTime < IntroDuration)
+            if (double.IsPositiveInfinity(musicStartedAt))
+            {
+                if (LocationTransition.IsActive || AudioListener.pause)
+                    return;
+                musicStartedAt = AudioSettings.dspTime + .08;
+                soundtrack.PlayScheduled(musicStartedAt);
+            }
+            elapsed = Mathf.Clamp((float)(AudioSettings.dspTime - musicStartedAt), 0f, Duration);
+            if (elapsed < DanceAt)
                 return;
-            elapsed = Mathf.Min(Duration, sceneTime - IntroDuration);
-            bool outside = elapsed >= ChangeViewAt;
+            float danceTime = elapsed - DanceAt;
+            float outdoorTime = elapsed - ChangeViewAt;
+            float saluteTime = outdoorTime - lastOutdoorArrival;
+            bool outside = outdoorTime >= 0f;
             for (int i = 0; i < dancers.Length; i++)
             {
                 if (outside)
-                    dancers[i].Outside(elapsed - ChangeViewAt, OutsideDoor, elapsed - SaluteAt);
+                    dancers[i].Outside(outdoorTime, OutsideDoor, saluteTime);
                 else if (elapsed >= WalkOutAt)
-                    dancers[i].Leave(elapsed - WalkOutAt, elapsed, IndoorDoor);
+                    dancers[i].Leave(elapsed - WalkOutAt, danceTime, IndoorDoor);
                 else
-                    dancers[i].Dance(elapsed);
+                    dancers[i].Dance(danceTime);
             }
             Frame(outside);
             LightDancefloor();
             if (outside)
             {
-                roomLight.color = Color.Lerp(Color.white, Night, Mathf.InverseLerp(0f, 6f, elapsed - ChangeViewAt));
-                fireworks.Shade(view, Mathf.InverseLerp(0f, 7f, elapsed - ChangeViewAt));
-                fireworks.Draw(elapsed - SaluteAt, MessageAt - SaluteAt);
+                roomLight.color = Color.Lerp(Color.white, Night, Mathf.InverseLerp(0f, 6f, outdoorTime));
+                fireworks.Shade(view, Mathf.InverseLerp(0f, 7f, outdoorTime));
+                if (saluteTime >= 0f)
+                    fireworks.Draw(saluteTime, MessageAt - ChangeViewAt - lastOutdoorArrival);
             }
             if (elapsed >= Duration - 3f)
                 soundtrack.volume = .30f * (1f - Mathf.InverseLerp(Duration - 3f, Duration, elapsed));
@@ -216,35 +232,103 @@ namespace PupsGame
             Matrix4x4 previous = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(zoom, zoom, 1f));
             float width = Screen.width / zoom, height = Screen.height / zoom;
-            float sceneTime = Time.time - startedAt;
-            if (sceneTime < IntroDuration)
+            var screen = new Rect(0f, 0f, width, height);
+            if (elapsed < DanceAt)
             {
-                DrawTitle(width, height, sceneTime);
-                GUI.matrix = previous;
-                return;
+                DrawTitle(screen);
             }
-            float alpha = SidebarOpacity();
-            if (alpha > 0f)
-                DrawCredits(width, height, alpha);
-            float blackout = Mathf.Max(1f - Mathf.InverseLerp(0f, 1.15f, elapsed),
-                1f - Mathf.Clamp01(Mathf.Abs(elapsed - ChangeViewAt) / 1.1f));
-            if (blackout > 0f)
-                Fill(new Rect(0f, 0f, width, height), new Color(.045f, .032f, .08f, blackout));
+            else
+            {
+                float alpha = SidebarOpacity();
+                if (alpha > 0f)
+                    DrawCredits(width, height, alpha);
+                float blackout = 1f - Mathf.Clamp01(Mathf.Abs(elapsed - ChangeViewAt) / 1.1f);
+                if (blackout > 0f)
+                    Fill(screen, new Color(TitleBackground.r, TitleBackground.g, TitleBackground.b, blackout));
+                if (elapsed < DanceAt + BurstDuration)
+                    DrawTitleBurst(screen, elapsed - DanceAt);
+            }
             GUI.matrix = previous;
         }
 
-        private void DrawTitle(float width, float height, float sceneTime)
+        private void DrawTitle(Rect screen)
         {
-            var screen = new Rect(0f, 0f, width, height);
-            Fill(screen, new Color(.045f, .032f, .08f));
+            Fill(screen, TitleBackground);
             title ??= new GUIStyle(GUI.skin.label)
             {
                 font = font, alignment = TextAnchor.MiddleCenter
             };
-            title.fontSize = Mathf.Max(1, Mathf.FloorToInt(Mathf.Min(height * .115f, width * .074f)));
-            float opacity = 1f - Mathf.SmoothStep(0f, 1f, (sceneTime - TitleHold) / TitleFade);
-            title.normal.textColor = new Color(.98f, .92f, .86f, opacity);
+            title.fontSize = Mathf.Max(1, Mathf.FloorToInt(Mathf.Min(screen.height * .115f, screen.width * .054f)));
+            float shimmer = .5f + .5f * Mathf.Cos(elapsed * 2.1f);
+            float brightness = 1f;
+            if (elapsed >= TitleBlinkAt)
+            {
+                float blinkTime = elapsed - TitleBlinkAt;
+                float pulse = .5f + .5f * Mathf.Cos((blinkTime * 1.05f + blinkTime * blinkTime * .065f) * 2f * Mathf.PI);
+                brightness = Mathf.Lerp(.11f, 1f, Mathf.SmoothStep(0f, 1f, pulse));
+            }
+            var glow = DeepPink;
+            glow.a = .23f * brightness;
+            DrawBurstTexture(burstGlow, screen.center, new Vector2(screen.width * .88f, screen.height * .48f), glow);
+            Color text = Color.Lerp(DeepPink, PalePink, shimmer);
+            text.a = brightness;
+            title.normal.textColor = text;
             GUI.Label(screen, GameTitle, title);
+        }
+
+        private void DrawTitleBurst(Rect screen, float age)
+        {
+            float fade = 1f - Mathf.SmoothStep(0f, 1f, age / BurstDuration);
+            float reach = screen.size.magnitude;
+            var wash = DeepPink;
+            wash.a = .84f * Mathf.Exp(-age * 5.6f);
+            Fill(screen, wash);
+            var core = PalePink;
+            core.a = .89f * Mathf.Exp(-age * 3.5f);
+            DrawBurstTexture(burstGlow, screen.center, Vector2.one * reach * (.32f + age * 1.8f), core);
+            var wave = PalePink;
+            wave.a = .82f * fade;
+            DrawBurstTexture(burstRing, screen.center, Vector2.one * reach * (.045f + age * 1.95f), wave);
+
+            for (int i = 0; i < 76; i++)
+            {
+                float angle = i * 2.399963f;
+                Vector2 direction = new(Mathf.Cos(angle), Mathf.Sin(angle));
+                float distance = reach * age * (.19f + i % 11 * .044f);
+                Vector2 position = screen.center + direction * distance;
+                float size = (3f + i % 6 * 2.1f) * fade;
+                var tint = Color.Lerp(DeepPink, PalePink, i % 5 * .25f);
+                tint.a = fade;
+                Fill(new Rect(position.x - size * .5f, position.y - size * .5f, size, size), tint);
+            }
+        }
+
+        private static Texture2D CreateBurstTexture(bool ring)
+        {
+            const int size = 96;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp
+            };
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float radius = (new Vector2(x, y) / (size - 1f) * 2f - Vector2.one).magnitude;
+                float alpha = ring
+                    ? 1f - Mathf.SmoothStep(0f, 1f, Mathf.Abs(radius - .82f) / .16f)
+                    : 1f - Mathf.SmoothStep(0f, 1f, radius);
+                texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+            }
+            texture.Apply(false, true);
+            return texture;
+        }
+
+        private static void DrawBurstTexture(Texture texture, Vector2 center, Vector2 size, Color tint)
+        {
+            Color before = GUI.color;
+            GUI.color = tint;
+            GUI.DrawTexture(new Rect(center - size * .5f, size), texture);
+            GUI.color = before;
         }
 
         private void DrawCredits(float width, float height, float opacity)
@@ -266,7 +350,7 @@ namespace PupsGame
             float totalHeight = 0f;
             foreach (var section in Credits)
                 totalHeight += 95f + section.lines.Length * 32f;
-            float y = Mathf.Lerp(height * .71f, -totalHeight + height * .32f, Mathf.InverseLerp(0f, 165f, elapsed));
+            float y = Mathf.Lerp(height * .71f, -totalHeight + height * .32f, Mathf.InverseLerp(DanceAt, 165f, elapsed));
             foreach (var section in Credits)
             {
                 GUI.Label(new Rect(0, y, clip.width, 42f), section.title, heading);
@@ -289,6 +373,11 @@ namespace PupsGame
             GUI.color = before;
         }
 
-        private void OnDestroy() => fireworks?.Dispose();
+        private void OnDestroy()
+        {
+            fireworks?.Dispose();
+            Destroy(burstGlow);
+            Destroy(burstRing);
+        }
     }
 }

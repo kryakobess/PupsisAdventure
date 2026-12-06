@@ -139,13 +139,16 @@ namespace PupsGame
                 WalkPath(indoorRoute, door, progress, seconds);
         }
 
+        private float OutdoorDepartureTime => .42f + .24f * index;
+        internal float OutdoorArrivalTime => OutdoorDepartureTime + 3.9f;
+
         internal void Outside(float seconds, Vector2 door, float cheering)
         {
-            float departure = .42f + .24f * index;
+            float departure = OutdoorDepartureTime;
             actor.enabled = seconds >= departure;
             if (!actor.enabled)
                 return;
-            float time = Mathf.InverseLerp(departure, departure + 3.9f, seconds);
+            float time = Mathf.InverseLerp(departure, OutdoorArrivalTime, seconds);
             if (time < 1f)
             {
                 Vector2 firstStep = door + new Vector2(0f, -1.1f);
