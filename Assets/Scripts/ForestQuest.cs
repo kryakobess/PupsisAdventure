@@ -35,7 +35,6 @@ namespace PupsGame
         [SerializeField] private Room guardhouse, generatorHouse, shed;
         [SerializeField] private Transform kurita, doctor, stranger, crashedTardis, secondTardis;
         [SerializeField] private SpriteRenderer secondTardisSprite;
-        [SerializeField] private GameObject bloodyJohnSignature;
         [SerializeField] private Sprite closedTardis, openTardis, seatedHeroine;
         [SerializeField] private Sprite unconsciousKurita;
         [SerializeField] private SpriteRenderer crashedTardisSprite;
@@ -198,21 +197,6 @@ namespace PupsGame
                 yield return null;
             }
             secondTardis.gameObject.SetActive(false);
-            bloodyJohnSignature.transform.position = secondTardis.position;
-            SpriteRenderer signature = bloodyJohnSignature.GetComponent<SpriteRenderer>();
-            Color revealedColor = signature.color;
-            Color fadingColor = revealedColor;
-            fadingColor.a = 0f;
-            signature.color = fadingColor;
-            bloodyJohnSignature.SetActive(true);
-            const float signatureFadeSeconds = 1f;
-            for (float elapsed = 0f; elapsed < signatureFadeSeconds; elapsed += Time.deltaTime)
-            {
-                fadingColor.a = Mathf.SmoothStep(0f, revealedColor.a, elapsed / signatureFadeSeconds);
-                signature.color = fadingColor;
-                yield return null;
-            }
-            signature.color = revealedColor;
 
             doctor.rotation = doctorRotation;
             heroine.transform.localScale = normalScale;
