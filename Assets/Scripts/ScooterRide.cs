@@ -29,6 +29,7 @@ namespace PupsGame
         private const float GapWidth = HalfWidth, RampY = RoadCenter, RampLaunchLead = .62f;
         private const float HorizontalSpeed = 2.65f;
         private const float SimulationStep = 1f / 120f;
+        private const int MaxLives = 3;
         private static readonly Color WarningColor = new(1f, .68f, .27f);
         private static readonly int DistanceId = Shader.PropertyToID("_Distance");
         private static readonly int DawnId = Shader.PropertyToID("_Dawn");
@@ -49,6 +50,7 @@ namespace PupsGame
         private SpriteRenderer bikeShadow;
         private SpriteRenderer[] riders;
         private Sprite pixel;
+        private HealingCandy candy;
         private Material scenery;
         private SceneBackgroundMusic music;
         private Vector2 position, velocity;
@@ -82,6 +84,8 @@ namespace PupsGame
             };
             bikeShadow = Block(transform, "Scooter shadow", Vector2.zero, new Vector2(1.25f, .12f),
                 new Color(.045f, .05f, .08f, .52f), -15);
+            if (GameProgress.IsNormal)
+                candy = new HealingCandy(transform, 85, .85f, .55f, 6f);
             ResetRide();
         }
 
@@ -94,7 +98,8 @@ namespace PupsGame
             elapsed = 0d;
             distance = jumpRemaining = jumpHeight = invulnerability = breakIn = restartIn = 0f;
             nextEvent = 0;
-            lives = 3;
+            lives = MaxLives;
+            candy?.Reset();
             speed = StartSpeed;
             finished = rampJump = false;
             endingStarted = false;
@@ -166,6 +171,7 @@ namespace PupsGame
             {
                 dialogueIndex = -1;
                 finished = true;
+                candy?.Hide();
                 StartCoroutine(Depart());
             }
         }
@@ -222,6 +228,13 @@ namespace PupsGame
                     Destroy(obstacle.View.gameObject);
                     obstacles.RemoveAt(i);
                 }
+            }
+            if (candy != null)
+            {
+                Vector2 rider = position + Vector2.up * (jumpHeight + .30f);
+                Vector2 spawn = new(HalfWidth - .4f, Mathf.Clamp(position.y + .32f, RoadBottom + .55f, RoadTop));
+                if (candy.Tick(dt, lives, MaxLives, rider, spawn, Vector2.left * speed * .62f))
+                    lives++;
             }
         }
 
@@ -470,6 +483,7 @@ namespace PupsGame
 
         private void OnDestroy()
         {
+            candy?.Dispose();
             Destroy(pixel);
             Destroy(scenery);
         }

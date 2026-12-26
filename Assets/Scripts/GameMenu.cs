@@ -8,7 +8,7 @@ namespace PupsGame
     [DefaultExecutionOrder(-1000)]
     internal sealed class GameMenu : MonoBehaviour
     {
-        private enum Page { Home, Pause, Settings, ConfirmNew, ConfirmLoad, ConfirmExit }
+        private enum Page { Home, Chapters, Difficulty, Pause, Settings, ConfirmStart, ConfirmLoad, ConfirmExit }
 
         private const string VolumeKey = "pups.audio.volume";
         private const string MutedKey = "pups.audio.muted";
@@ -22,12 +22,27 @@ namespace PupsGame
         {
             new(960, 540), new(1280, 720), new(1600, 900), new(1920, 1080), new(2560, 1440)
         };
+        private static readonly (string Title, string Scene)[] Chapters =
+        {
+            ("Квартирка", GameProgress.FirstLevel),
+            ("ТАРДИС", "TardisQuest"),
+            ("Космическая баталия", "TardisArcade"),
+            ("Маленький Пурих", "Location04"),
+            ("Коровкина Дорога", "ScooterRide"),
+            ("Шахматный Турнир", "Location06"),
+            ("На грани", "Location07"),
+            ("Маски сорваны", "Location08"),
+            ("Заново", "Location09"),
+            ("Пупсеж", "Location10")
+        };
         private readonly List<Vector2Int> resolutions = new();
         private Page page;
         private bool home, paused, muted, fullscreen;
         private float volume, previousTimeScale;
         private bool previousAudioPause;
         private int resolution;
+        private (string Title, string Scene) selectedStart;
+        private GameDifficulty selectedDifficulty;
         private string savedLevel, notice;
         private Font pixelFont;
         private GUIStyle title, heading, body, button, toggle;
@@ -80,7 +95,8 @@ namespace PupsGame
         {
             if (LocationTransition.IsActive || Keyboard.current?.escapeKey.wasPressedThisFrame != true)
                 return;
-            if (page == Page.Settings || page == Page.ConfirmNew || page == Page.ConfirmLoad || page == Page.ConfirmExit)
+            if (page == Page.Chapters || page == Page.Difficulty || page == Page.Settings ||
+                page == Page.ConfirmStart || page == Page.ConfirmLoad || page == Page.ConfirmExit)
                 Back();
             else if (paused)
                 Resume();
@@ -150,13 +166,18 @@ namespace PupsGame
 
         private void Back()
         {
-            page = home ? Page.Home : Page.Pause;
+            page = page switch
+            {
+                Page.ConfirmStart => Page.Difficulty,
+                Page.Difficulty when selectedStart.Title != null => Page.Chapters,
+                _ => home ? Page.Home : Page.Pause
+            };
             blockInputFrame = Time.frameCount;
         }
 
-        private void GoTo(string scene, bool newGame = false)
+        private void GoTo(string scene, bool saveCheckpoint = false, GameDifficulty? difficulty = null)
         {
-            if (!LocationTransition.Load(scene, .4f, saveCheckpoint: newGame))
+            if (!LocationTransition.Load(scene, .4f, saveCheckpoint: saveCheckpoint, difficulty: difficulty))
                 return;
             Back();
         }
@@ -185,6 +206,8 @@ namespace PupsGame
             InitStyles();
             var panel = home ? new Rect(width * .066f, height * .50f - 230f, 410f, 460f)
                              : new Rect((width - 508f) * .5f, (height - 460f) * .5f, 508f, 460f);
+            if (page == Page.Chapters)
+                panel.width = 684f;
             if (page != Page.Home)
             {
                 Fill(panel, new Color(.10f, .077f, .15f, .98f));
@@ -195,6 +218,8 @@ namespace PupsGame
             switch (page)
             {
                 case Page.Home: DrawHome(panel.width); break;
+                case Page.Chapters: DrawChapters(panel.width); break;
+                case Page.Difficulty: DrawDifficulty(panel.width); break;
                 case Page.Pause: DrawPause(panel.width); break;
                 case Page.Settings: DrawSettings(panel.width); break;
                 default: DrawConfirmation(panel.width); break;
@@ -234,15 +259,64 @@ namespace PupsGame
                 GoTo(savedLevel);
             if (Row(width, ref y, "Новая игра"))
             {
-                if (savedLevel == null)
-                    GoTo(GameProgress.FirstLevel, newGame: true);
-                else
-                    page = Page.ConfirmNew;
+                selectedStart = (null, GameProgress.FirstLevel);
+                page = Page.Difficulty;
             }
+            if (Row(width, ref y, "Выбрать главу"))
+                page = Page.Chapters;
             if (Row(width, ref y, "Настройки"))
                 OpenSettings();
             if (Row(width, ref y, "Выход"))
                 Quit();
+        }
+
+        private void DrawChapters(float width)
+        {
+            GUI.Label(new Rect(0f, 6f, width, 42f), "Выбор главы", heading);
+            const float gap = 16f;
+            float columnWidth = (width - gap) / 2f;
+            int rows = (Chapters.Length + 1) / 2;
+            for (int i = 0; i < Chapters.Length; i++)
+            {
+                var chapter = Chapters[i];
+                float x = i / rows * (columnWidth + gap);
+                float y = 62f + i % rows * 52f;
+                if (!DrawButton(new Rect(x, y, columnWidth, 44f), chapter.Title))
+                    continue;
+
+                selectedStart = chapter;
+                page = Page.Difficulty;
+                return;
+            }
+
+            if (DrawButton(new Rect(0f, 338f, columnWidth, 44f), "Назад"))
+                Back();
+        }
+
+        private void DrawDifficulty(float width)
+        {
+            GUI.Label(new Rect(0f, 6f, width, 65f), "Выбор сложности", heading);
+            float y = 75f;
+            if (Row(width, ref y, "Нормальная"))
+                ChooseDifficulty(GameDifficulty.Normal);
+            GUI.Label(new Rect(16f, y - 1f, width - 16f, 65f),
+                "Конфеты, звуковая отвёртка и помощь феи.", body);
+            y += 62f;
+            if (Row(width, ref y, "Сложная"))
+                ChooseDifficulty(GameDifficulty.Hard);
+            GUI.Label(new Rect(16f, y - 1f, width - 16f, 55f), "Исходные правила игры.", body);
+            y += 62f;
+            if (Row(width, ref y, "Назад"))
+                Back();
+        }
+
+        private void ChooseDifficulty(GameDifficulty difficulty)
+        {
+            selectedDifficulty = difficulty;
+            if (savedLevel == null)
+                GoTo(selectedStart.Scene, saveCheckpoint: true, difficulty: difficulty);
+            else
+                page = Page.ConfirmStart;
         }
 
         private void DrawPause(float width)
@@ -304,7 +378,8 @@ namespace PupsGame
         {
             string message = page switch
             {
-                Page.ConfirmNew => "Начать новую игру? Текущее сохранение будет заменено.",
+                Page.ConfirmStart when selectedStart.Title == null => "Начать новую игру? Текущее сохранение будет заменено.",
+                Page.ConfirmStart => $"Начать главу «{selectedStart.Title}»? Текущее сохранение будет заменено.",
                 Page.ConfirmLoad => "Загрузить последнее сохранение? Текущий уровень будет закрыт.",
                 _ => "Выйти в главное меню? Текущий уровень будет закрыт."
             };
@@ -312,8 +387,8 @@ namespace PupsGame
             float y = 92f;
             if (Row(width, ref y, "Подтвердить"))
             {
-                if (page == Page.ConfirmNew)
-                    GoTo(GameProgress.FirstLevel, newGame: true);
+                if (page == Page.ConfirmStart)
+                    GoTo(selectedStart.Scene, saveCheckpoint: true, difficulty: selectedDifficulty);
                 else if (page == Page.ConfirmLoad && savedLevel != null)
                     GoTo(savedLevel);
                 else if (page == Page.ConfirmExit)

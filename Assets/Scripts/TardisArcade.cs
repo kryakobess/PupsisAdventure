@@ -91,6 +91,7 @@ namespace PupsGame
         private AudioSource damageAudio;
         private AudioSource shotAudio;
         private GUIStyle label;
+        private HealingCandy candy;
         private RunState state;
         private Weapon weapon;
         private double weaponExpiresAt;
@@ -128,6 +129,8 @@ namespace PupsGame
             damageAudio = CreateSoundSource(damageSound, 0.60f);
             shotAudio = CreateSoundSource(shotSound, 0.12f);
             CreateSky();
+            if (GameProgress.IsNormal)
+                candy = new HealingCandy(transform, 5, .76f, .54f, 4.5f);
             ResetRun();
         }
 
@@ -218,13 +221,22 @@ namespace PupsGame
             TickEnemies(step);
             if (state == RunState.Flying)
                 TickShots(step);
-            if (state == RunState.Flying)
-                TickPickups(step);
+            if (state != RunState.Flying)
+                return;
+            TickPickups(step);
+            if (candy != null)
+            {
+                Vector2 at = tardis.transform.localPosition;
+                Vector2 spawn = new(Mathf.Clamp(at.x + (at.x < 0f ? 2.1f : -2.1f), -5.6f, 5.6f), 2.7f);
+                if (candy.Tick(step, lives, StartingLives, at, spawn, Vector2.down * 1.85f))
+                    lives++;
+            }
         }
 
         private void ResetRun()
         {
             ClearEntities();
+            candy?.Reset();
             damageAudio.Stop();
             shotAudio.Stop();
             state = RunState.Flying;
@@ -258,6 +270,7 @@ namespace PupsGame
                 flightTime = LevelDuration;
                 state = RunState.Cleared;
                 ClearEntities();
+                candy?.Hide();
                 tardis.enabled = true;
                 if (epilogue != null)
                     epilogue.Begin(tardis, rotation, pixel, HalfHeight);
@@ -471,6 +484,7 @@ namespace PupsGame
             if (lives == 0)
             {
                 state = RunState.Lost;
+                candy?.Hide();
                 retryIn = 2f;
                 tardis.enabled = false;
             }
@@ -543,6 +557,7 @@ namespace PupsGame
 
         private void OnDestroy()
         {
+            candy?.Dispose();
             if (rotation != null)
                 foreach (Sprite sprite in rotation) Destroy(sprite);
             if (ships != null)

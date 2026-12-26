@@ -42,6 +42,9 @@ namespace PupsGame
         private int current;
         private float hintUntil;
         private float openingAt = -1f;
+        private const float FairyCooldown = 120f;
+        private bool fairyCanHelp;
+        private float fairyReadyAt;
         private const float VoidBelow = -8.5f;
         private const float VoidAbove = 24f;
         private Vector2 cameraSpeed;
@@ -52,12 +55,15 @@ namespace PupsGame
         private Color Accent => Colors[Mathf.Max(0, anchors.Count - 1)];
         private bool NearDoor => Mathf.Abs(player.Position.x - doorX) < 1.45f &&
                                  Mathf.Abs(player.Position.y - .74f) < 1.35f;
+        private bool NearFairy => fairyCanHelp && current + 1 < anchors.Count &&
+                                  (player.Position - scenery.FairyPosition).sqrMagnitude <= 2.7f * 2.7f;
 
         private void Awake()
         {
             normalViewSize = view.orthographicSize;
             surface = new PhysicsMaterial2D("Portal stone") { friction = 0f, bounciness = 0f };
             scenery = new PortalScenery(transform, view, backdrop, fairyFlight);
+            fairyCanHelp = GameProgress.IsNormal;
             var actor = new GameObject("Ksyusha");
             actor.transform.SetParent(transform, false);
             player = actor.AddComponent<PortalRunner>();
@@ -416,8 +422,25 @@ namespace PupsGame
                     SetCheckpoint(current + 1);
             }
             var keys = Keyboard.current;
-            if (NearDoor && keys != null && keys.eKey.wasPressedThisFrame)
+            if (keys?.eKey.wasPressedThisFrame != true)
+                return;
+
+            if (NearDoor)
                 openingAt = Time.time;
+            else
+                TryFairyTransfer();
+        }
+
+        private bool TryFairyTransfer()
+        {
+            if (!NearFairy || Time.time < fairyReadyAt)
+                return false;
+
+            SetCheckpoint(current + 1);
+            player.Respawn(anchors[current].Spawn);
+            ResetFrame();
+            fairyReadyAt = Time.time + FairyCooldown;
+            return true;
         }
 
         private Vector2 Frame(out float size)
@@ -479,6 +502,16 @@ namespace PupsGame
 
             string message = NearDoor && openingAt < 0f ? "E — открыть дверь"
                 : Time.time < hintUntil ? anchors[current].Hint : null;
+            if (NearFairy && !player.Locked && !NearDoor)
+            {
+                int seconds = Mathf.Max(0, Mathf.CeilToInt(fairyReadyAt - Time.time));
+                string help = seconds == 0 ? "E — перенестись с феей"
+                    : $"Фея восстановит силы через {seconds / 60}:{seconds % 60:00}";
+                float box = Mathf.Min(width - 34, 670);
+                float y = height - (message == null ? 72 : 124);
+                Panel(new Rect((width - box) * .5f, y, box, 47), .91f);
+                GUI.Label(new Rect((width - box) * .5f + 15, y, box - 30, 47), help, caption);
+            }
             if (message != null)
             {
                 float box = Mathf.Min(width - 34, 670);

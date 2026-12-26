@@ -11,6 +11,7 @@ namespace PupsGame
         private const float TileSize = 54f;
         private static readonly Rect Grid = new(189f, 91f, TileSize * Size, TileSize * Size);
         private static readonly Rect CloseButton = new(508f, 383f, 118f, 27f);
+        private static readonly Rect ScrewdriverButton = new(22f, 383f, 330f, 27f);
 
         private static readonly Color Brass = new(0.49f, 0.32f, 0.17f);
         private static readonly Color Gold = new(1f, 0.75f, 0.37f);
@@ -25,12 +26,26 @@ namespace PupsGame
         private PlayerInteraction player;
         private GUIStyle textStyle;
         private bool crewOperating;
+        private TardisSignalDecoder decoder;
+        internal TardisScrewdriver Screwdriver { get; private set; }
+        private bool RouteToDecoder => decoder != null && !decoder.HasDecodedSignal;
+        private bool CanSkipRouting => Screwdriver != null &&
+            !(RouteToDecoder ? DecoderPowered : ControlCenterPowered);
 
         public override string Prompt => crewOperating ? null : base.Prompt;
         internal bool ControlCenterPowered => circuit.ControlCenterPowered;
         internal bool DecoderPowered => circuit.DecoderPowered;
         internal int SignalIndex { get; private set; }
         internal string SignalProgress => $"{SignalIndex + 1}/{TardisPowerCircuit.SignalCount}";
+
+        private void Awake()
+        {
+            if (GameProgress.IsNormal)
+            {
+                Screwdriver = new TardisScrewdriver();
+                decoder = FindAnyObjectByType<TardisSignalDecoder>();
+            }
+        }
 
         internal void PrepareSignal(int index)
         {
@@ -77,6 +92,12 @@ namespace PupsGame
             if (CloseButton.Contains(pointer))
             {
                 Close();
+                return;
+            }
+            if (CanSkipRouting && ScrewdriverButton.Contains(pointer))
+            {
+                if (Screwdriver.TryUse())
+                    circuit.RoutePower(SignalIndex, RouteToDecoder);
                 return;
             }
 
@@ -129,6 +150,8 @@ namespace PupsGame
             Label(new Rect(21f, 323f, 147f, 20f), "Парные провода", Muted, 10);
             Label(new Rect(21f, 342f, 147f, 18f), "изолированы", Muted, 10);
             DrawCloseButton(pointer);
+            if (CanSkipRouting)
+                Screwdriver.Draw(ScrewdriverButton, pointer, player.PixelFont);
 
             GUI.color = previousColor;
             GUI.matrix = previousMatrix;

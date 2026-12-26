@@ -47,6 +47,14 @@ namespace PupsGame
             }
         };
 
+        // Each layout has a route to the control center and a separate route to the decoder.
+        private static readonly (string Control, string Decoder)[] Routes =
+        {
+            ("2111112203000021102012103", "2112113203030021112012110"),
+            ("1211110130323010312100201", "1123111010323000312000200"),
+            ("1201100200300020200310310", "1203100110301130210310011")
+        };
+
         private readonly int[] first = new int[Size * Size];
         private readonly int[] second = new int[Size * Size];
         private readonly int[] live = new int[Size * Size];
@@ -61,12 +69,19 @@ namespace PupsGame
 
         internal TardisPowerCircuit() => SetSignal(0);
 
-        internal void SetSignal(int index)
+        internal void SetSignal(int index) => Configure(index, null);
+
+        internal void RoutePower(int index, bool toDecoder) =>
+            Configure(index, toDecoder ? Routes[index].Decoder : Routes[index].Control);
+
+        private void Configure(int index, string route)
         {
             layout = Layouts[index];
             for (int i = 0; i < layout.Length; i++)
             {
                 var (kind, turns) = layout[i];
+                if (route != null)
+                    turns = route[i] - '0';
                 first[i] = kind switch
                 {
                     TileKind.Fork => West | North | East,

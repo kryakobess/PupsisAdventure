@@ -209,6 +209,8 @@ namespace PupsGame
             leaf.color = new Color(1, 1, 1, 1f - open);
         }
 
+        internal Vector2 FairyPosition => fairy.transform.position;
+
         internal void ResetFairy(Vector2 spawn)
         {
             fairy.transform.position = spawn + new Vector2(-1.8f, 1.0f);

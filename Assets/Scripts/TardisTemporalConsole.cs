@@ -15,6 +15,7 @@ namespace PupsGame
         private const float Height = 434f;
         private const float RingRadius = 75f;
         private const int GlyphSize = 5;
+        private static readonly Rect ScrewdriverButton = new(98f, 401f, 324f, 25f);
         private static readonly Vector2 RingCenter = new(260f, 177f);
         private static readonly Color Brass = new(0.49f, 0.32f, 0.17f);
         private static readonly Color Cream = new(1f, 0.91f, 0.73f);
@@ -154,10 +155,24 @@ namespace PupsGame
             }
 
             Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.leftButton.wasPressedThisFrame || (fault && now < feedbackUntil))
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame)
                 return;
 
             Vector2 pointer = PanelPointer(mouse);
+            if (PowerPanel.Screwdriver != null && ScrewdriverButton.Contains(pointer))
+            {
+                if (PowerPanel.Screwdriver.TryUse())
+                {
+                    sequence.Complete();
+                    fault = false;
+                    feedbackUntil = 0f;
+                    ScheduleDialogue(now);
+                }
+                return;
+            }
+            if (fault && now < feedbackUntil)
+                return;
+
             for (int key = 0; key < TardisTemporalSequence.LampCount; key++)
             {
                 if (!ButtonRect(key).Contains(pointer))
@@ -167,12 +182,15 @@ namespace PupsGame
                 fault = !sequence.Press(key);
                 feedbackUntil = now + (fault ? 0.55f : 0.15f);
                 if (sequence.Completed)
-                {
-                    dialogueAt = now + 0.45f;
-                    player.SetActivityExit(null, null);
-                }
+                    ScheduleDialogue(now);
                 return;
             }
+        }
+
+        private void ScheduleDialogue(float now)
+        {
+            dialogueAt = now + 0.45f;
+            player.SetActivityExit(null, null);
         }
 
         private static float Scale => Mathf.Min(Screen.width / (Width + 24f), Screen.height / (Height + 24f));
@@ -218,8 +236,11 @@ namespace PupsGame
             string status = sequence.Completed ? "Контур восстановлен"
                 : fault && showingFeedback ? "Сбой. Начните заново"
                 : "Выберите символ   /   Esc — выход";
-            Label(new Rect(20f, 384f, 480f, 27f), status,
+            bool showScrewdriver = !sequence.Completed && PowerPanel.Screwdriver != null;
+            Label(new Rect(20f, showScrewdriver ? 372f : 384f, 480f, 27f), status,
                 sequence.Completed ? Teal : fault && showingFeedback ? Fault : Muted, 12);
+            if (showScrewdriver)
+                PowerPanel.Screwdriver.Draw(ScrewdriverButton, pointer, player.PixelFont);
 
             GUI.matrix = previousMatrix;
             GUI.color = previousColor;
@@ -337,6 +358,12 @@ namespace PupsGame
         internal bool Completed => LitCount == LampCount;
         internal int LampForKey(int key) => ClockwiseLampByKey[signalIndex][key];
         internal bool IsLit(int lamp) => (litMask & (1 << lamp)) != 0;
+
+        internal void Complete()
+        {
+            litMask = (1 << LampCount) - 1;
+            LitCount = LampCount;
+        }
 
         internal void SetSignal(int index)
         {

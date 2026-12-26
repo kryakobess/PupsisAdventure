@@ -23,7 +23,7 @@ namespace PupsGame
 
         internal static bool Load(string sceneName, float fadeOutSeconds,
             Texture2D openingImage = null, float openingSeconds = 0f, AudioClip openingSound = null,
-            bool saveCheckpoint = false)
+            bool saveCheckpoint = false, GameDifficulty? difficulty = null)
         {
             if (current != null)
                 return false;
@@ -38,12 +38,12 @@ namespace PupsGame
             current.openingImage = openingImage;
             DontDestroyOnLoad(current.gameObject);
             current.StartCoroutine(current.ChangeScene(sceneName, fadeOutSeconds, openingSeconds, openingSound,
-                saveCheckpoint));
+                saveCheckpoint, difficulty));
             return true;
         }
 
         private IEnumerator ChangeScene(string sceneName, float fadeOutSeconds, float openingSeconds, AudioClip openingSound,
-            bool saveCheckpoint)
+            bool saveCheckpoint, GameDifficulty? difficulty)
         {
             if (openingImage != null)
             {
@@ -64,7 +64,7 @@ namespace PupsGame
             yield return Fade(0f, 1f, fadeOutSeconds);
             openingImage = null;
             if (saveCheckpoint)
-                GameProgress.Save(sceneName);
+                GameProgress.Save(sceneName, difficulty);
             AsyncOperation loading = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
             yield return new WaitForSecondsRealtime(BlackScreenSeconds);
             yield return loading;

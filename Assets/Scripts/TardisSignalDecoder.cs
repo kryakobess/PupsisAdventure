@@ -20,6 +20,7 @@ namespace PupsGame
         private static readonly Vector2 PhaseDial = new(76f, 339f);
         private static readonly Vector2 LengthDial = new(385f, 339f);
         private static readonly Rect CloseButton = new(480f, 386f, 144f, 29f);
+        private static readonly Rect ScrewdriverButton = new(24f, 386f, 325f, 29f);
 
         private static readonly Color Brass = new(0.49f, 0.32f, 0.17f);
         private static readonly Color Cream = new(1f, 0.91f, 0.73f);
@@ -112,6 +113,15 @@ namespace PupsGame
             }
             if (HasDecodedSignal)
                 return;
+            if (PowerPanel.Screwdriver != null && ScrewdriverButton.Contains(pointer))
+            {
+                if (PowerPanel.Screwdriver.TryUse())
+                {
+                    (phaseIndex, lengthIndex) = Target;
+                    RedrawScope();
+                }
+                return;
+            }
 
             if (DialContains(PhaseDial, pointer))
                 phaseIndex = (phaseIndex + 1) % PhaseSteps;
@@ -215,6 +225,11 @@ namespace PupsGame
             {
                 Label(new Rect(24f, 383f, 432f, 18f), "СИГНАЛ ЗАХВАЧЕН", SignalColor, 13);
                 Label(new Rect(24f, 402f, 432f, 18f), "Верните питание центру управления", Cream, 10);
+            }
+            else if (PowerPanel.Screwdriver != null)
+            {
+                PowerPanel.Screwdriver.Draw(ScrewdriverButton, pointer, player.PixelFont);
+                Label(new Rect(355f, 384f, 117f, 34f), "Совместите\nдве волны", Cream, 10);
             }
             else
                 Label(new Rect(24f, 386f, 432f, 29f), "Совместите две волны", Cream, 14);

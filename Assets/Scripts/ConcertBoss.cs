@@ -54,6 +54,7 @@ namespace PupsGame
         private ConcertArt art;
         private ConcertCombat combat;
         private ConcertSound sound;
+        private HealingCandy candy;
         private TopDownMovement walking;
         private SpriteRenderer heroine;
         private int lives = MaxLives;
@@ -120,6 +121,8 @@ namespace PupsGame
             art = new ConcertArt(transform, hall, arbenina, Dancefloor, Stage);
             combat = new ConcertCombat(art, Stage);
             sound = new ConcertSound(gameObject, soundtrack);
+            if (GameProgress.IsNormal)
+                candy = new HealingCandy(transform, 17, 1f, .71f, 14f);
             FrameArena();
             while (LocationTransition.IsActive)
                 yield return null;
@@ -233,6 +236,14 @@ namespace PupsGame
                 ApplyHits(combat.BossHits);
             if (!Fighting)
                 return;
+            if (candy != null)
+            {
+                float x = position.x + (position.x < 0f ? 2.7f : -2.7f);
+                float y = Mathf.Clamp(position.y + (position.y < -2f ? 1.25f : -1.25f),
+                    Dancefloor.yMin + .5f, Dancefloor.yMax - 1.1f);
+                if (candy.Tick(delta, lives, MaxLives, hero, new Vector2(x, y), Vector2.zero))
+                    lives++;
+            }
             if (phase == Phase.Survival)
             {
                 survival = Mathf.Min(SurvivalSeconds, survival + delta);
@@ -496,6 +507,7 @@ namespace PupsGame
 
         private void StopForSceneBeat()
         {
+            candy?.Hide();
             combat.Clear();
             castingAttack = -1;
             bossMoving = false;
@@ -634,6 +646,7 @@ namespace PupsGame
 
         private void OnDestroy()
         {
+            candy?.Dispose();
             art?.Dispose();
             sound?.Dispose();
         }
